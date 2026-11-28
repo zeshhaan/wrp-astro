@@ -56,10 +56,13 @@ export const serviceCards: Card[] = [
     line: 'Clear, self-healing TPU film engineered to protect against high-impact stone chips, sand abrasion, and severe GCC heat.',
   }),
   fromService('polish', {
-    name: 'Paint Correction & Polish',
-    line: 'Multi-stage machine polishing to remove swirl marks, heavy scratches, and oxidation, measured with paint depth gauges.',
+    name: 'Body Polishing & Paint Correction',
+    line: 'A 20-step decontamination wash, paint correction and a protective sealant wax.',
     linkLabel: 'Learn more about paint correction and polish',
   }),
+  fromService('borophene-coating'),
+  fromService('interior-deep-cleaning'),
+  fromService('vehicle-wrapping'),
   fromService('ceramic-coating', {
     line: 'Hydrophobic nano-ceramic glass layer providing ultra-high gloss, chemical resistance, and effortless maintenance washing.',
     width: 1179,
@@ -68,7 +71,7 @@ export const serviceCards: Card[] = [
   {
     key: 'detailing',
     name: 'Detailing',
-    line: 'Level 3 interior and exterior detailing: iron decontamination, carpet steam extraction, engine bay deep clean, and 6-month sealant.',
+    line: 'Level 3 interior and exterior detailing: iron decontamination, carpet extraction, engine bay deep clean, and 6-month sealant.',
     price: `From ${aed(300)}`,
     from: 300,
     href: '/services/premium-car-wash/',
@@ -79,22 +82,20 @@ export const serviceCards: Card[] = [
     height: 1269,
   },
   fromService('leather-upholstery', {
-    line: 'Custom seat covers, hand-stitched leather upholstery, and custom-fitted floor mats crafted in our mezzanine design lab.',
+    line: 'Leather replacement, seat restoration and custom stitching for seats, headliners, door panels and dashboards.',
     width: 1199,
     height: 800,
   }),
   // "Window Tinting" on the card for the homepage keyword; the service itself stays "Window Film".
   fromService('window-film', {
     name: 'Window Tinting',
-    // The brief's line claims "up to 99% of UV rays and solar heat"; held back until the film's
-    // total solar heat figure is confirmed (the service page says up to 80%).
-    line: 'Nano-ceramic window tint that helps reduce solar heat, UV exposure and glare.',
+    line: 'Up to 98% infrared rejection, at least 99% UV block and up to six years of warranty.',
     linkLabel: 'Learn more about window tinting',
     width: 1024,
     height: 1024,
   }),
   fromService('premium-car-wash', {
-    line: 'Safe-touch wash with pH-neutral shampoos, scratch-free microfiber, and filtered deionized rinse water sealed with ceramic spray.',
+    line: 'Three hand-wash levels for sedans and SUVs. Levels 2 and 3 add ceramic sealant protection.',
     image: '/portfolio/team-washing-subaru-sti-foam',
     alt: 'WRP team hand washing a blue Subaru WRX STI covered in foam',
     height: 1471,
@@ -134,6 +135,9 @@ export const serviceOptions = [
   'Detailing',
   'Polish & paint correction',
   'Ceramic coating',
+  'Borophene coating',
+  'Vehicle wrapping film',
+  'Interior deep cleaning',
   'Leather & upholstery',
   'Window tinting',
   'Premium car wash',
@@ -208,7 +212,7 @@ export const whyPoints = [
   },
   {
     title: 'Proper films, real warranties',
-    body: 'Avery Dennison and STEK paint protection film with up to 10 years of warranty. Ceramic coatings carry 2 to 7 years.',
+    body: 'PPF warranties start at five years and vary by film. Ceramic coatings carry 2 to 7 years.',
     quote: 'I choose avery dennison ppf for my car.',
     author: 'Salim Sali',
   },
@@ -248,14 +252,14 @@ export const whyPhotos = [
 export const stats = [
   { value: proof.rating, label: 'Google rating' },
   { value: proof.reviewCountDisplay, label: 'Google reviews' },
-  { value: '10 yrs', label: 'Longest PPF warranty' },
+  { value: '5 yrs', label: 'PPF warranties start here' },
   { value: '6 days', label: 'Open Sat–Thu' },
 ];
 
 // Word for word from the content brief (Linear WRP-139), in sentence case.
 export const aboutChecklist = [
   'Official STEK paint protection film (self-healing technology)',
-  'Up to 10-year manufacturer & installation warranty',
+  'PPF warranty from five years, depending on the film',
   'Multi-layer 9H ceramic coatings with 2 to 7-year defense',
   'Safe-touch hand washes using filtered deionized water',
 ];

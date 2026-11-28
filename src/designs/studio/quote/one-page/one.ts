@@ -7,7 +7,7 @@
  */
 import { latinDigits, quoteLabel, quoteNumber } from '../labels';
 import { actions } from 'astro:actions';
-import { panels, ppfPresets, tintOptions, wrapParts, type BodyType, type CarViewerHandle, type CarViewerOptions, type GlassId, type PanelId, type ViewerMode } from '../panels';
+import { panels, ppfPresets, wrapParts, type BodyType, type CarViewerHandle, type CarViewerOptions, type GlassId, type PanelId, type ViewerMode } from '../panels';
 import {
   aed,
   bookableDays,
@@ -130,6 +130,7 @@ function applyState() {
   check('polish', S.polish.condition);
   check('washLevel', S.wash.level ? String(S.wash.level) : null);
   check('tint', S.tint.option);
+  check('tintShade', S.tint.shade);
   S.interior.items.forEach((i) => check('interiorItem', i));
   check('interiorMaterial', S.interior.material);
   S.wrap.parts.forEach((p) => check('wrapPart', p));
@@ -187,7 +188,7 @@ function onChange(e: Event) {
       S.ppf.preset = matchPreset();
       break;
     case 'ppfFinish':
-      S.ppf.finish = v as 'gloss' | 'matte';
+      S.ppf.finish = v as QuoteState['ppf']['finish'];
       break;
     case 'ppfFilm':
       S.ppf.film = v as 'avery' | 'stek' | 'recommend';
@@ -209,6 +210,10 @@ function onChange(e: Event) {
       break;
     case 'tint':
       S.tint.option = v;
+      setView('tint');
+      break;
+    case 'tintShade':
+      S.tint.shade = v;
       setView('tint');
       break;
     case 'interiorItem':
@@ -420,9 +425,8 @@ function followSection(t: Element) {
 }
 
 function viewerOptions(): CarViewerOptions {
-  const tint = tintOptions.find((t) => t.id === S.tint.option);
+  // The preview illustrates relative shade only. Installed VLT depends on film and glass.
   const tintGlass = new Set<GlassId>(['side-glass-l', 'side-glass-r', 'rear-glass']);
-  if (tint?.id === 'ultimate') tintGlass.add('windscreen');
   const preset = ppfPresets.find((p) => p.id === S.ppf.preset);
   return {
     locale: C.locale,
@@ -430,7 +434,7 @@ function viewerOptions(): CarViewerOptions {
     mode: view,
     selected: new Set(view === 'ppf' ? S.ppf.panels : view === 'wrap' ? S.wrap.parts : []),
     partial: new Set(view === 'ppf' && preset?.partial ? preset.partial.filter((p) => !S.ppf.panels.includes(p)) : []),
-    tintVlt: tint?.vlt ?? 50,
+    tintVlt: S.tint.shade ? 100 - Number(S.tint.shade) : 50,
     tintGlass,
     paint: paintChips.find((p) => p.id === S.paint)?.hex ?? '#d9dadc',
     wrapColor: wrapFinishes.find((f) => f.id === S.wrap.finish)?.hex,

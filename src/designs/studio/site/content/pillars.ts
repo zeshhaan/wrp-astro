@@ -18,7 +18,7 @@ export const pillars: Record<string, PillarCopy> = {
     "hero": {
       "eyebrow": "THE FIRST PILLAR",
       "h1": "W is for Wrap",
-      "lede": "Transform your vehicle's appearance with premium vinyl wrapping. From subtle elegance to bold statements, we bring your vision to life."
+      "lede": "Vehicle wrapping starts from AED 4,999. The 3–4 mil film resists heat, stains and minor scratches and carries a three-year warranty."
     },
     "intro": {
       "h2": "Vehicle Transformation",
@@ -55,6 +55,8 @@ export const pillars: Record<string, PillarCopy> = {
       "cards": [
         {
           "title": "Full Color Change",
+          "href": "/services/vehicle-wrapping/",
+          "label": "Explore wrapping film",
           "desc": "Complete vehicle transformation with premium vinyl. Choose from matte, gloss, satin, or metallic finishes. Perfect for creating a unique look while protecting your factory paint.",
           "featured": false
         },
@@ -447,7 +449,7 @@ export const pillars: Record<string, PillarCopy> = {
     "hero": {
       "eyebrow": "الركيزة الأولى",
       "h1": "W تعني غلّف",
-      "lede": "غيّر لون سيارتك أو غلّف السقف والمرايا فقط. نساعدك على اختيار لون الفينيل ودرجة لمعانه قبل أن نبدأ التركيب."
+      "lede": "يبدأ تغليف السيارات من ٤٬٩٩٩ درهماً. يقاوم الفيلم بسماكة ٣ إلى ٤ مِل الحرارة والبقع والخدوش البسيطة، ويأتي بضمان ثلاث سنوات."
     },
     "intro": {
       "h2": "تحوّل بصري كامل",
@@ -484,6 +486,8 @@ export const pillars: Record<string, PillarCopy> = {
       "cards": [
         {
           "title": "تغيير اللون بالكامل",
+          "href": "/services/vehicle-wrapping/",
+          "label": "تفاصيل فيلم التغليف",
           "desc": "تحويل كامل لشكل السيارة باستخدام فينيل فاخر. اختر بين اللامع أو المطفي أو الساتان أو التشطيبات الخاصة لتحصل على مظهر مختلف بالكامل مع الحفاظ على الطلاء الأصلي تحت التغليف.",
           "featured": false
         },

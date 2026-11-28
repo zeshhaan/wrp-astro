@@ -7,8 +7,8 @@ import type { Locale } from '@/i18n/translations';
 import { latinDigits, quoteAmount, quoteLabel, quoteNumber } from './labels';
 import { bodyTypes, panels, tintOptions, type BodyType, type PanelId } from './panels';
 
-export type ServiceId = 'ppf' | 'ceramic' | 'polish' | 'wash' | 'tint' | 'interior' | 'wrap';
-export const serviceOrder: ServiceId[] = ['ppf', 'ceramic', 'polish', 'wash', 'tint', 'interior', 'wrap'];
+export type ServiceId = 'ppf' | 'ceramic' | 'polish' | 'wash' | 'tint' | 'interior' | 'wrap' | 'borophene' | 'cleaning' | 'vinyl';
+export const serviceOrder: ServiceId[] = ['ppf', 'ceramic', 'polish', 'wash', 'tint', 'interior', 'wrap', 'borophene', 'cleaning', 'vinyl'];
 
 export type ScreenId = 'car' | 'services' | 'helper' | ServiceId | 'when' | 'you' | 'review' | 'done';
 
@@ -33,7 +33,7 @@ export type Catalog = {
   ceramic: { packages: { id: string; name: string; features: string[] }[]; facts: string[] };
   polish: { packages: { name: string; features: string[] }[] };
   wash: { levels: { level: 1 | 2 | 3; name: string; tagline: string; sedan: number; suv: number; features: string[] }[] };
-  tint: { options: { id: string; name: string; vlt: number; heat: string; note: string; features: string[] }[] };
+  tint: { options: { id: string; name: string; features: string[] }[] };
   contact: {
     whatsapp: string;
     hours: string;
@@ -57,6 +57,7 @@ export const interiorItems = [
   { id: 'upholstery', label: 'Full seat upholstery', note: 'Seats re-covered, door panels too if you like.' },
   { id: 'repair', label: 'Seat repair & stitching', note: 'Worn bolsters, tears and split seams.' },
   { id: 'trim', label: 'Steering, dashboard or door panels', note: 'Re-trimmed to match.' },
+  { id: 'headliner', label: 'Headliner restoration', note: 'Renew the interior roof lining.' },
   { id: 'mats', label: 'Custom floor mats', note: '2D, 5D or 7D, made to measure.' },
 ] as const;
 
@@ -96,11 +97,11 @@ export type QuoteState = {
   paint: string | null;
   paintOther: string;
   services: ServiceId[];
-  ppf: { preset: string | null; panels: PanelId[]; finish: 'gloss' | 'matte'; film: 'avery' | 'stek' | 'recommend'; ceramicTop: boolean };
+  ppf: { preset: string | null; panels: PanelId[]; finish: 'gloss' | 'matte' | 'colour'; film: 'avery' | 'stek' | 'recommend'; ceramicTop: boolean };
   ceramic: { pkg: string; wheelsGlass: boolean };
   polish: { condition: string | null };
   wash: { level: 1 | 2 | 3 | null };
-  tint: { option: string | null };
+  tint: { option: string | null; shade: string | null };
   interior: { items: string[]; material: string | null };
   wrap: { parts: PanelId[]; finish: string; chromeDelete: boolean };
   when: { day: string | null; slot: string | null; handover: 'drop' | 'collect'; area: string };
@@ -125,7 +126,7 @@ export function freshState(): QuoteState {
     ceramic: { pkg: 'recommend', wheelsGlass: false },
     polish: { condition: null },
     wash: { level: null },
-    tint: { option: null },
+    tint: { option: null, shade: null },
     interior: { items: [], material: null },
     wrap: { parts: [], finish: 'matte-black', chromeDelete: false },
     when: { day: null, slot: null, handover: 'drop', area: '' },
@@ -245,7 +246,8 @@ export function lines(s: QuoteState, c: Catalog, verbose = false): Line[] {
               : ar ? `عدد الأجزاء المحددة للتغطية: ${quoteNumber(s.ppf.panels.length, locale)}` : `Custom coverage, ${s.ppf.panels.length} panels`,
           );
         else detail.push(ar ? 'لم تُحدَّد التغطية' : 'Coverage to choose');
-        detail.push(ar ? (s.ppf.finish === 'matte' ? 'لمسة مطفية' : 'لمسة لامعة') : `${s.ppf.finish === 'matte' ? 'Matte' : 'Gloss'} finish`);
+        const finishes = { gloss: ar ? 'لمسة لامعة' : 'Gloss finish', matte: ar ? 'لمسة مطفية' : 'Matte finish', colour: ar ? 'فيلم ملوّن' : 'Colour film' };
+        detail.push(finishes[s.ppf.finish]);
         const film = { avery: ar ? 'فيلم Avery Dennison' : 'Avery Dennison film', stek: ar ? 'فيلم STEK' : 'STEK film', recommend: ar ? 'نوع الفيلم حسب توصيتكم' : 'Film: recommend for me' };
         detail.push(film[s.ppf.film]);
         if (s.ppf.ceramicTop) detail.push((ar ? 'إضافة سيراميك فوق الفيلم' : '+ ceramic coating on the film'));
@@ -277,10 +279,12 @@ export function lines(s: QuoteState, c: Catalog, verbose = false): Line[] {
       }
       case 'tint': {
         const o = c.tint.options.find((t) => t.id === s.tint.option) ?? tintOptions.find((t) => t.id === s.tint.option);
-        if (o) detail.push(ar ? `${label(o.name)}، نفاذ الضوء ${quoteNumber(o.vlt, locale)}٪` : `${o.name}, ${o.vlt}% VLT`);
+        if (o) detail.push(label(o.name));
+        if (s.tint.shade) detail.push(ar ? `درجة التظليل ${quoteNumber(Number(s.tint.shade), locale)}٪` : `${s.tint.shade}% shade`);
         break;
       }
       case 'interior': {
+        if (s.interior.items.length && s.interior.items.every((item) => ['mats', 'seat-covers'].includes(item))) amount = null;
         detail.push(...interiorItems.filter((i) => s.interior.items.includes(i.id)).map((i) => label(i.label)));
         const m = interiorMaterials.find((x) => x.id === s.interior.material);
         if (m && m.id !== 'unsure') detail.push(label(m.label));
