@@ -142,7 +142,7 @@ export const services: Service[] = [
     href: '/services/borophene-coating/',
     name: 'Borophene Coating',
     short: 'Borophene',
-    line: 'A water-repellent coating for paint, glass and wheels that helps resist scratches and chemical contaminants.',
+    line: 'Borophene coating can be a type of ceramic coating. It repels water and helps protect paint, glass and wheels from light scratches and chemicals.',
     from: 1399,
     time: 'Confirmed after inspection',
     minutes: 0,
