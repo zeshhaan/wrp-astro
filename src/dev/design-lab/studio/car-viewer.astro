@@ -7,7 +7,7 @@
 export const prerender = true;
 
 import DesignShell from '@/designs/shared/DesignShell.astro';
-import { bodyTypes, panels, ppfPresets, tintOptions, wrapParts } from '@/designs/studio/quote/panels';
+import { bodyTypes, panels, ppfPresets, wrapParts } from '@/designs/studio/quote/panels';
 
 const paints = [
   { name: 'Studio grey', hex: '#8d9299' },
@@ -89,9 +89,9 @@ const paints = [
         <legend>Window film</legend>
         <div class="cv__row">
           {
-            tintOptions.map((t) => (
-              <button type="button" class="cv__chip cv__chip--btn" data-vlt={t.vlt}>
-                {t.name} · {t.vlt}%
+            [30, 50, 70].map((shade) => (
+              <button type="button" class="cv__chip cv__chip--btn" data-vlt={100 - shade}>
+                {shade}% shade
               </button>
             ))
           }

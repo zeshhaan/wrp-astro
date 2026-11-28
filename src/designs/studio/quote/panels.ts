@@ -104,14 +104,11 @@ export const ppfPresets: { id: string; name: string; panels: PanelId[]; partial?
 /** Wrap & styling parts customers ask for (a recent review: matte black bonnet + spoiler). */
 export const wrapParts: PanelId[] = ['bonnet', 'roof', 'mirror-l', 'mirror-r', 'spoiler', 'boot', 'a-pillar-l', 'a-pillar-r'];
 
-/**
- * Window film options, from src/content/services/window-film.mdx.
- * `vlt` = visible light transmission used by the tint preview (higher = lighter).
- */
-export const tintOptions: { id: string; name: string; vlt: number; heat: string; note: string }[] = [
-  { id: 'classic', name: 'Classic Ceramic', vlt: 50, heat: '60% heat rejection', note: '50% VLT, UAE compliant. All side and rear windows.' },
-  { id: 'premium', name: 'Premium Ceramic', vlt: 35, heat: '75% heat rejection', note: 'Multiple shade options. We confirm the shade with you.' },
-  { id: 'ultimate', name: 'Ultimate Ceramic', vlt: 30, heat: '85% heat rejection', note: 'Darkest legal shade. Windshield film included.' },
+// Keep these ids stable for saved quotes. Shade is chosen separately.
+export const tintOptions = [
+  { id: 'classic', name: 'Classic Ceramic' },
+  { id: 'premium', name: 'Premium Ceramic' },
+  { id: 'ultimate', name: 'Ultimate Ceramic' },
 ];
 
 /**

@@ -116,19 +116,15 @@ const imgBase = (src: string) => src.replace(/\.(jpe?g|png|webp|avif)$/i, '');
 
 // Same values as the live page (OG card, schema price range, quick answer, crumbs).
 const ogImage = `/og/service/${slug}.jpg`;
-const hasRealPricing = startingPrice || (packages && packages.length > 0);
-const lowPrice = hasRealPricing ? startingPrice || Math.min(...packages!.map((p) => p.price)) : undefined;
-const highPrice = hasRealPricing
-  ? packages && packages.length > 0
-    ? Math.max(...packages.map((p) => Math.max(p.price, p.priceSuv ?? p.price)))
-    : lowPrice! * 4
+const displayedPackages = showPackages ? packages ?? [] : [];
+const lowPrice = startingPrice ?? (displayedPackages.length ? Math.min(...displayedPackages.map((p) => p.price)) : undefined);
+const highPrice = displayedPackages.length
+  ? Math.max(...displayedPackages.map((p) => Math.max(p.price, p.priceSuv ?? p.price)))
   : undefined;
 const quickAnswerDescription = description ? `${description.charAt(0).toLowerCase()}${description.slice(1).replace(/\.$/, '')}` : title;
-const quickAnswer = ar
+const quickAnswer = service.data.quickAnswer ?? (ar
   ? `${description.replace(/[.، ]+$/, '')}. ${startingPrice ? `تبدأ الأسعار من ${num(startingPrice.toLocaleString())} د.إ.` : 'نحدّد السعر بعد معاينة السيارة.'}`
-  : service.data.quickAnswer
-    ? service.data.quickAnswer
-    : `${title} at WRP Detailing Studio in Dubai is for owners who want ${quickAnswerDescription}.${startingPrice ? ` Pricing starts from AED ${startingPrice.toLocaleString()}.` : ''}`;
+  : `${title} at WRP Detailing Studio in Dubai is for owners who want ${quickAnswerDescription}.${startingPrice ? ` Pricing starts from AED ${startingPrice.toLocaleString()}.` : ''}`);
 const quickLabel = ar ? 'إجابة سريعة' : w.quickAnswer;
 const getQuote = ar ? t(locale, 'services.getQuote') : w.getQuote;
 const siteUrl = Astro.site?.toString().replace(/\/$/, '') || 'https://wrpdetailing.ae';

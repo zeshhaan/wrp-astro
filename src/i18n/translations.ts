@@ -127,7 +127,7 @@ export const translations = {
 
     // Homepage - Hero
     'home.heroTitle': "Dubai's Paint\nProtection Experts",
-    'home.heroSubtitle': '10-Year Warranty. Precision Installation. Flawless Results.',
+    'home.heroSubtitle': 'PPF Warranties From 5 Years. Precision Installation. Flawless Results.',
     'home.hero.getQuote': 'GET A QUOTE',
     'home.hero.viewPortfolio': 'VIEW PORTFOLIO',
     'home.hero.from': 'from',
@@ -404,7 +404,7 @@ export const translations = {
 
     // Homepage - Hero
     'home.heroTitle': 'خبراء حماية الطلاء\nفي دبي',
-    'home.heroSubtitle': 'ضمان ١٠ سنوات. تركيب دقيق. نتائج مثالية.',
+    'home.heroSubtitle': 'ضمان أفلام الحماية يبدأ من خمس سنوات. تركيب دقيق. نتائج مثالية.',
     'home.hero.getQuote': 'احصل على عرض سعر',
     'home.hero.viewPortfolio': 'عرض الأعمال',
     'home.hero.from': 'من',

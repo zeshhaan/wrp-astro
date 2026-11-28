@@ -2,7 +2,7 @@
  * Server-side: everything the quote flow shows, read from data.ts and the
  * localized service .mdx files, flattened to plain JSON for the client.
  *
- * Price rules (same as the live site): only data.ts `from` prices and the wash
+ * Price rules (same as the live site): only published service starting prices and the wash
  * levels (the one page with showPackages: true) are shown. Package prices in the
  * PPF / ceramic / polish / tint .mdx are NOT shown; we use their names and
  * inclusions only.
@@ -43,15 +43,16 @@ export async function buildCatalog(locale: Locale = 'en'): Promise<Catalog> {
 
   const svc = (id: ServiceId, slug: string | null, over: Partial<Catalog['services'][number]> = {}) => {
     const s = slug ? bySlug(slug) : null;
+    const entry = slug ? mdx(prefix + slug) : null;
     const service = {
       id,
       name: s?.name ?? '',
       short: s?.short ?? '',
-      from: s?.from ?? null,
+      from: entry?.startingPrice ?? null,
       time: s?.time ?? 'Confirmed after inspection',
       minutes: s?.minutes ?? 0,
       href: s?.href ?? '/contact-us/',
-      line: s?.line ?? '',
+      line: entry?.description ?? '',
       ...over,
     };
     return { ...service, name: label(service.name), time: label(service.time) };
@@ -63,24 +64,26 @@ export async function buildCatalog(locale: Locale = 'en'): Promise<Catalog> {
     tagline: washCopy.packages?.[i]?.tagline ?? p.tagline ?? '',
     sedan: p.price,
     suv: (p as { priceSuv?: number }).priceSuv ?? p.price,
-    features: p.features,
+    features: washCopy.packages?.[i]?.features ?? p.features,
   }));
 
   return {
     locale,
     services: [
-      svc('ppf', 'paint-protection-film', { name: 'Paint protection film', short: 'PPF', line: 'Clear, self-healing film that takes the stone chips.' }),
-      svc('ceramic', 'ceramic-coating', { name: 'Ceramic coating', line: 'A hard glass layer that keeps the gloss and sheds dirt.' }),
-      svc('polish', 'polish', { name: 'Polish & correction', short: 'Polish', line: 'Swirls and haze out, measured with a paint-depth gauge.' }),
+      svc('ppf', 'paint-protection-film', { name: 'Paint protection film', short: 'PPF' }),
+      svc('ceramic', 'ceramic-coating', { name: 'Ceramic coating' }),
+      svc('polish', 'polish', { name: 'Polish & correction', short: 'Polish' }),
       svc('wash', 'premium-car-wash', {
         name: 'Detailing & premium wash',
         short: 'Detailing',
-        line: 'Hand wash to full Level 3 detail, inside and out.',
       }),
-      svc('tint', 'window-film', { name: 'Window tint', short: 'Tint', line: 'Nano-ceramic film for heat, glare and privacy.' }),
-      svc('interior', 'leather-upholstery', { name: 'Seats, upholstery & mats', short: 'Interior', line: 'Seat covers, stitched upholstery and fitted mats.' }),
+      svc('tint', 'window-film', { name: 'Window tint', short: 'Tint' }),
+      svc('interior', 'leather-upholstery', { name: 'Upholstery & restoration', short: 'Interior' }),
+      svc('borophene', 'borophene-coating'),
+      svc('cleaning', 'interior-deep-cleaning'),
+      svc('vinyl', 'vehicle-wrapping'),
       svc('wrap', null, {
-        name: 'Wrap & styling',
+        name: 'Partial wrap & styling',
         short: 'Wrap',
         from: null,
         line: 'Matte-black bonnet, roof or spoiler, chrome delete.',
@@ -106,7 +109,7 @@ export async function buildCatalog(locale: Locale = 'en'): Promise<Catalog> {
     },
     wash: { levels: washLevels },
     tint: {
-      options: tintOptions.map((o) => ({ ...o, name: label(o.name), heat: label(o.heat), note: label(o.note), features: feat(tint, o.name) })),
+      options: tintOptions.map((o) => ({ ...o, name: label(o.name), features: feat(tint, o.name) })),
     },
     contact: {
       whatsapp: contact.whatsapp,

@@ -8,7 +8,7 @@ const SITE_URL = 'https://wrpdetailing.ae';
 const SITE = {
   title: 'WRP Detailing Studio - Premium Car Detailing in Dubai',
   description:
-    "WRP Detailing Studio is a premium automotive detailing studio in Al Qusais, Dubai for Paint Protection Film (PPF), ceramic coating, window tinting, paint correction, upholstery, and premium car wash services.",
+    "WRP Detailing Studio is a premium automotive detailing studio in Al Qusais, Dubai for Paint Protection Film (PPF), ceramic and borophene coatings, vehicle wrapping, window tinting, body polishing, upholstery restoration, interior deep cleaning and premium car washes.",
 };
 
 const STATIC_PAGES = [
@@ -188,11 +188,13 @@ function serviceToMarkdown(fm) {
   if (startingPrice) parts.push('', `Starting from AED ${startingPrice}`);
 
   const packages = extractYamlArray(fm, 'packages');
+  const showPrices = extractField(fm, 'showPackages') === 'true';
   if (packages.length) {
     parts.push('', '### Packages', '');
     for (const pkg of packages) {
       const badge = pkg.badge ? ` (${pkg.badge})` : '';
-      parts.push(`**${pkg.name}**${badge} — AED ${pkg.price}`);
+      const rate = pkg.priceSuv ? `Sedan AED ${pkg.price} / SUV AED ${pkg.priceSuv}` : `AED ${pkg.price}`;
+      parts.push(`**${pkg.name}**${badge}${showPrices ? ` — ${rate}` : ''}`);
       if (Array.isArray(pkg.features)) {
         for (const feature of pkg.features) parts.push(`- ${feature}`);
       }
@@ -317,7 +319,7 @@ const fullSections = [
   '',
   '- WRP Detailing Studio is a Dubai-based automotive detailing and protection studio.',
   '- The studio serves English and Arabic audiences.',
-  '- Primary commercial topics are PPF, ceramic coating, tint, paint correction, upholstery, and premium wash services.',
+  '- Primary commercial topics are PPF, vehicle wrapping, ceramic and borophene coatings, tint, body polishing, upholstery restoration, interior deep cleaning and premium wash services.',
   '- The site includes service pages, educational blog content, portfolio case studies, reviews, and bilingual core pages.',
   '',
   '## Core pages',

@@ -1,6 +1,6 @@
 # WRP Detailing Studio - Premium Car Detailing in Dubai
 
-> WRP Detailing Studio is a premium automotive detailing studio in Al Qusais, Dubai for Paint Protection Film (PPF), ceramic coating, window tinting, paint correction, upholstery, and premium car wash services.
+> WRP Detailing Studio is a premium automotive detailing studio in Al Qusais, Dubai for Paint Protection Film (PPF), ceramic and borophene coatings, vehicle wrapping, window tinting, body polishing, upholstery restoration, interior deep cleaning and premium car washes.
 
 ## Entity facts
 
@@ -33,11 +33,14 @@
 
 ## Services
 
+- [Borophene Coating](https://wrpdetailing.ae/services/borophene-coating/): A hydrophobic coating for paint, glass and wheels that deepens gloss and makes dirt and water easier to wash off.
 - [Ceramic Coating](https://wrpdetailing.ae/services/ceramic-coating/): Nano-ceramic technology that creates a durable, hydrophobic shield, delivering long-lasting gloss and protection
-- [Leather & Upholstery](https://wrpdetailing.ae/services/leather-upholstery/): Custom seat covers, premium floor mats, and full seat upholstery for luxury vehicles in Dubai. Genuine leather, synthetic leather, and fabric options tailored to your vehicle.
-- [Paint Protection Film (PPF)](https://wrpdetailing.ae/services/paint-protection-film/): Protect your vehicle with our premium Paint Protection Film (PPF) service. Our self-healing PPF provides long-lasting protection against scratches, stone chips, and road hazards.
+- [Interior Deep Cleaning](https://wrpdetailing.ae/services/interior-deep-cleaning/): A full cabin inspection, deep cleaning and extraction for seats and carpets, with treatment for stains and odours.
+- [Upholstery & Restoration](https://wrpdetailing.ae/services/leather-upholstery/): Leather replacement, seat restoration and custom stitching, from headliners, door panels and dashboards to complete interior transformations.
+- [Paint Protection Film (PPF)](https://wrpdetailing.ae/services/paint-protection-film/): Choose gloss, matte or colour PPF in 7.5–8.5 mil film. It resists heat, scratches and yellowing, repels water, and self-heals light surface marks. Film warranties start at five years.
 - [Car Polish & Paint Correction](https://wrpdetailing.ae/services/polish/): Expert car polish and paint correction that restores your vehicle's finish to showroom perfection
 - [Premium Car Wash](https://wrpdetailing.ae/services/premium-car-wash/): Hand-wash perfection using luxury-grade products and techniques that preserve your vehicle's finish
+- [Vehicle Wrapping](https://wrpdetailing.ae/services/vehicle-wrapping/): Wrapping film from AED 4,999, with a thickness of 3–4 mil and a three-year warranty.
 - [Window Tinting & Window Film](https://wrpdetailing.ae/services/window-film/): Protect your car from the intense UAE summer heat. Premium nano-ceramic window film at WRP Detailing studio, Dubai. Signal-safe, 99% UV block. Packages from AED 599.
 
 ## Blog
@@ -87,11 +90,14 @@
 - [الخصوصية](https://wrpdetailing.ae/ar/privacy/): سياسة الخصوصية باللغة العربية.
 - [الشروط والأحكام](https://wrpdetailing.ae/ar/terms/): الشروط والأحكام باللغة العربية.
 - [شكر وتقدير](https://wrpdetailing.ae/ar/credits/): النماذج ثلاثية الأبعاد وصور العملاء والخطوط والبرمجيات مفتوحة المصدر المستخدمة في الموقع.
+- [طلاء البوروفين](https://wrpdetailing.ae/ar/services/borophene-coating/): طبقة طاردة للماء تعزّز لمعان طلاء السيارة وتسهّل تنظيف الأوساخ عن الطلاء والزجاج والجنوط.
 - [طلاء السيراميك](https://wrpdetailing.ae/ar/services/ceramic-coating/): نضع طبقة سيراميك على الطلاء تساعد على طرد الماء وتسهّل إزالة الأوساخ عند الغسيل، فتحافظ السيارة على لمعانها.
-- [الجلود والتنجيد](https://wrpdetailing.ae/ar/services/leather-upholstery/): نفصّل أغطية المقاعد والدعّاسات، ونعيد تنجيد المقاعد بالجلد الطبيعي أو الصناعي أو القماش الذي تختاره.
-- [فيلم حماية الطلاء (PPF)](https://wrpdetailing.ae/ar/services/paint-protection-film/): نركّب فيلماً شفافاً فوق طلاء السيارة ليحميه من الحصى والخدوش الخفيفة ويحافظ على لونه الأصلي.
+- [التنظيف العميق للمقصورة](https://wrpdetailing.ae/ar/services/interior-deep-cleaning/): فحص كامل للمقصورة وتنظيف عميق للمقاعد والسجاد بطريقة الاستخلاص، مع معالجة البقع والروائح.
+- [تنجيد المقصورة وترميمها](https://wrpdetailing.ae/ar/services/leather-upholstery/): تبديل الجلد وترميم المقاعد وخياطة حسب الطلب، مع تجديد بطانة السقف وألواح الأبواب ولوحة القيادة أو إعادة تنجيد المقصورة بالكامل.
+- [فيلم حماية الطلاء (PPF)](https://wrpdetailing.ae/ar/services/paint-protection-film/): فيلم بسماكة ٧٫٥ إلى ٨٫٥ مِل بتشطيبات لامعة ومطفية وملوّنة، وضمان يبدأ من خمس سنوات. يقاوم الحرارة والاصفرار ويطرد الماء، وتلتئم الخدوش السطحية الخفيفة ذاتياً.
 - [تلميع السيارة وتصحيح الطلاء](https://wrpdetailing.ae/ar/services/polish/): نفحص الطلاء تحت الإضاءة لنحدّد إن كان يكفيه تلميع خفيف أو يحتاج إلى تصحيح أعمق لإزالة آثار الغسيل والخدوش السطحية.
 - [غسيل سيارات فاخر](https://wrpdetailing.ae/ar/services/premium-car-wash/): نغسل الهيكل والجنوط يدوياً ونُجفّف السيارة بعناية. اختر مستوى التنظيف الذي تحتاجه سيارتك من الداخل والخارج.
+- [تغليف السيارات بالفينيل](https://wrpdetailing.ae/ar/services/vehicle-wrapping/): تغليف بالفينيل ابتداءً من ٤٬٩٩٩ درهماً، بسماكة ٣ إلى ٤ مِل وضمان ثلاث سنوات.
 - [تظليل النوافذ وأفلام الزجاج](https://wrpdetailing.ae/ar/services/window-film/): يخفّف تظليل الزجاج حرارة الشمس والوهج داخل السيارة. نساعدك على اختيار درجة مريحة في النهار وواضحة في الليل.
 - [ما هي فوائد تركيب فيلم حماية الطلاء (PPF) لسيارتك؟](https://wrpdetailing.ae/ar/blog/benefits-of-ppf-dubai/): الفوائد الحقيقية لفيلم حماية الطلاء في دبي: الحماية من رشقات الحصى، ومقاومة الأشعة فوق البنفسجية، والشفاء الذاتي، والسطح الطارد للماء، والحفاظ على قيمة إعادة البيع.
 - [تلميع السيارة مقابل تصحيح الطلاء: ما الذي يحتاجه طلاء سيارتك فعلاً](https://wrpdetailing.ae/ar/blog/car-polish-vs-paint-correction-guide/): افهم الفرق الحقيقي بين تلميع السيارة وتصحيح الطلاء، ومتى يكون كل منهما ضرورياً، وكيف تختار الأسلوب المناسب في دبي.

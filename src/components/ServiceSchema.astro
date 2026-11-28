@@ -10,8 +10,6 @@ interface Props {
 
 const { serviceName, serviceType, description, lowPrice, highPrice, serviceUrl } = Astro.props;
 
-const hasPricing = lowPrice != null && highPrice != null;
-
 const schema: Record<string, unknown> = {
   '@context': 'https://schema.org',
   '@type': 'Service',
@@ -42,12 +40,12 @@ const schema: Record<string, unknown> = {
   ],
 };
 
-if (hasPricing) {
+if (lowPrice != null) {
   schema.offers = {
     '@type': 'AggregateOffer',
     url: serviceUrl,
     lowPrice: lowPrice.toString(),
-    highPrice: highPrice.toString(),
+    ...(highPrice != null && { highPrice: highPrice.toString() }),
     priceCurrency: 'AED',
     availability: 'https://schema.org/InStock',
   };

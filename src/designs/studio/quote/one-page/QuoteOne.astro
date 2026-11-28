@@ -157,6 +157,13 @@ const panelGroups = [
           </section>
 
           <!-- 3. Details per service (shown for chosen services) -->
+          {catalog.services.filter((s) => ['borophene', 'cleaning', 'vinyl'].includes(s.id)).map((s) => (
+            <section class="qo-sec" aria-labelledby={`qo-${s.id}-h`} data-qo-service={s.id} data-qo-mode="look" hidden>
+              <h2 class="qo-h2" id={`qo-${s.id}-h`}>{s.name}</h2>
+              <p class="qo-help">{s.line}</p>
+            </section>
+          ))}
+
           <section class="qo-sec" id="qo-ppf" aria-labelledby="qo-ppf-h" data-qo-service="ppf" data-qo-mode="ppf" hidden>
             <h2 class="qo-h2" id="qo-ppf-h"><span class="qo-n">·</span>{svc('ppf').name}</h2>
             <fieldset class="qo-field">
@@ -202,6 +209,7 @@ const panelGroups = [
               <div class="qo-chips">
                 <label class="qo-chip"><input class="visually-hidden" type="radio" name="ppfFinish" value="gloss" /><span>{t("Gloss", "لامع")}</span></label>
                 <label class="qo-chip"><input class="visually-hidden" type="radio" name="ppfFinish" value="matte" /><span>{t("Matte (satin)", "مطفي (ساتان)")}</span></label>
+                <label class="qo-chip"><input class="visually-hidden" type="radio" name="ppfFinish" value="colour" /><span>{t("Colour", "ملوّن")}</span></label>
               </div>
             </fieldset>
             <fieldset class="qo-field">
@@ -302,13 +310,20 @@ const panelGroups = [
                       <input class="visually-hidden" type="radio" name="tint" value={o.id} />
                       <span class="qo-opt__top">
                         <span class="qo-opt__name">{o.name}</span>
-                        <span class="qo-opt__price">{ar ? `نفاذ الضوء ${quoteNumber(o.vlt, locale)}٪` : `${o.vlt}% VLT`}</span>
                       </span>
-                      <span class="qo-opt__meta">{o.heat}. {o.note}</span>
                     </label>
                   ))
                 }
               </div>
+            </fieldset>
+            <fieldset class="qo-field">
+              <legend class="qo-legend">{t("Preferred shade", "درجة التظليل المطلوبة")} <span class="qo-optional">{t("optional", "اختياري")}</span></legend>
+              <div class="qo-chips">
+                {[30, 50, 70].map((shade) => (
+                  <label class="qo-chip"><input class="visually-hidden" type="radio" name="tintShade" value={shade} /><span>{quoteNumber(shade, locale)}{ar ? '٪' : '%'}</span></label>
+                ))}
+              </div>
+              <p class="qo-help">{t("Up to 98% infrared rejection, at least 99% UV block and a warranty of up to six years. We confirm the film and suitable glass before fitting.", "عزل للأشعة تحت الحمراء يصل إلى ٩٨٪، وحجب لما لا يقل عن ٩٩٪ من الأشعة فوق البنفسجية، وضمان يصل إلى ست سنوات. نؤكد نوع الفيلم والزجاج المناسب قبل التركيب.")}</p>
             </fieldset>
           </section>
 

@@ -1,12 +1,12 @@
 # WRP Detailing Studio - Premium Car Detailing in Dubai
 
-> WRP Detailing Studio is a premium automotive detailing studio in Al Qusais, Dubai for Paint Protection Film (PPF), ceramic coating, window tinting, paint correction, upholstery, and premium car wash services.
+> WRP Detailing Studio is a premium automotive detailing studio in Al Qusais, Dubai for Paint Protection Film (PPF), ceramic and borophene coatings, vehicle wrapping, window tinting, body polishing, upholstery restoration, interior deep cleaning and premium car washes.
 
 ## Entity facts
 
 - WRP Detailing Studio is a Dubai-based automotive detailing and protection studio.
 - The studio serves English and Arabic audiences.
-- Primary commercial topics are PPF, ceramic coating, tint, paint correction, upholstery, and premium wash services.
+- Primary commercial topics are PPF, vehicle wrapping, ceramic and borophene coatings, tint, body polishing, upholstery restoration, interior deep cleaning and premium wash services.
 - The site includes service pages, educational blog content, portfolio case studies, reviews, and bilingual core pages.
 
 ## Core pages
@@ -48,6 +48,21 @@
 
 ---
 
+## Borophene Coating
+
+> A hydrophobic coating for paint, glass and wheels that deepens gloss and makes dirt and water easier to wash off.
+URL: https://wrpdetailing.ae/services/borophene-coating/
+
+Borophene helps resist light scratches, abrasion, UV exposure and chemical contaminants. Water beads on the treated surface, which helps reduce water spotting.
+
+Starting from AED 1399
+### Frequently Asked Questions
+
+**Q: Which surfaces can I have coated?**
+A: Tell us whether you want the paint, glass, wheels or a combination. We confirm the surfaces included in your quote.
+
+---
+
 ## Ceramic Coating
 
 > Nano-ceramic technology that creates a durable, hydrophobic shield, delivering long-lasting gloss and protection
@@ -61,21 +76,21 @@ Starting from AED 1399
 
 ### Packages
 
-**Silver Shield** — AED 2800
+**Silver Shield**
 - Single-layer 9H coating
 - Paint correction (1-stage)
 - 2-year warranty
 - Hydrophobic protection
 - UV & chemical resistance
 
-**Gold Shield** (BEST VALUE) — AED 4800
+**Gold Shield** (BEST VALUE)
 - Dual-layer 10H coating
 - Paint correction (2-stage)
 - 5-year warranty
 - Enhanced gloss & depth
 - Wheels & glass coating included
 
-**Platinum Shield** — AED 7500
+**Platinum Shield**
 - Triple-layer 10H+ coating
 - Paint correction (3-stage)
 - 7-year warranty
@@ -127,14 +142,31 @@ A: Adam’s professional ceramic systems are proven for our climate: reliable cu
 
 ---
 
-## Leather & Upholstery
+## Interior Deep Cleaning
 
-> Custom seat covers, premium floor mats, and full seat upholstery for luxury vehicles in Dubai. Genuine leather, synthetic leather, and fabric options tailored to your vehicle.
+> A full cabin inspection, deep cleaning and extraction for seats and carpets, with treatment for stains and odours.
+URL: https://wrpdetailing.ae/services/interior-deep-cleaning/
+
+We clean the dashboard and panels, detail the vents and hard-to-reach areas, and clean and condition leather. After treating stains and odours, we finish with a vacuum and a final inspection.
+
+Starting from AED 500
+### Frequently Asked Questions
+
+**Q: Can you treat a stain on a seat?**
+A: Yes. Tell us the seat material and where the stain is so we can assess it during the interior inspection.
+
+---
+
+## Upholstery & Restoration
+
+> Leather replacement, seat restoration and custom stitching, from headliners, door panels and dashboards to complete interior transformations.
 URL: https://wrpdetailing.ae/services/leather-upholstery/
 
 Discover the perfect fusion of luxury and refinement with our upholstery collection. Visit our showroom to touch and feel the materials in person — we have ready samples for most running models including Nissan Patrol, Toyota Land Cruiser, and nearly every popular brand and model on the road today.
 
 From custom seat covers and premium floor mats to complete interior re-upholstery, every piece is crafted with precision and tailored to your vehicle's exact specifications. Choose from genuine leather, synthetic leather, microfiber leather, and premium fabric — or let us custom-fit something unique to your taste.
+
+Starting from AED 1800
 
 ### What We Offer
 
@@ -184,10 +216,10 @@ A: Timelines vary based on the scope. Custom seat covers typically take 2-3 days
 
 ## Paint Protection Film (PPF)
 
-> Protect your vehicle with our premium Paint Protection Film (PPF) service. Our self-healing PPF provides long-lasting protection against scratches, stone chips, and road hazards.
+> Choose gloss, matte or colour PPF in 7.5–8.5 mil film. It resists heat, scratches and yellowing, repels water, and self-heals light surface marks. Film warranties start at five years.
 URL: https://wrpdetailing.ae/services/paint-protection-film/
 
-Keep your car looking brand new with the best PPF in Dubai. Made specifically to handle the harsh UAE heat, our premium PPF protects like an invisible shield, protecting your paint from flying stones, scratches, and intense sun damage. You can choose between a classic high-gloss shine or a sleek matte look.
+Keep your car looking brand new with the best PPF in Dubai. Made specifically to handle the harsh UAE heat, our premium PPF protects like an invisible shield, protecting your paint from flying stones, scratches, and intense sun damage. You can choose between a gloss, matte or colour finish.
 
 Plus, our expert team wraps the edges perfectly so you won't even know it's there. With built-in self-healing technology, minor scratches literally disappear in the sun, making it the top choice for anyone looking for the highest quality car PPF Dubai has to offer.
 
@@ -195,21 +227,21 @@ Starting from AED 5999
 
 ### Packages
 
-**Front End Protection** — AED 4500
+**Front End Protection**
 - Full front bumper coverage
 - Hood protection
 - Front fenders
 - Side mirrors
 - Headlight protection
 
-**Track Package** (MOST POPULAR) — AED 12000
+**Track Package** (MOST POPULAR)
 - Everything in Front End
 - Rocker panels
 - Rear bumper & fenders
 - Door edges & handles
 - A-pillars protection
 
-**Full Body Protection** — AED 18000
+**Full Body Protection**
 - Complete vehicle coverage
 - All panels & surfaces
 - Roof & trunk protection
@@ -228,7 +260,7 @@ Starting from AED 5999
 - **Scratches Disappear Naturally**: Minor scratches and swirl marks vanish with heat exposure. For premium self-healing PPF applications, the ambient temperature does the work; light scratches disappear within hours.
 - **Highway Protection**: Our premium PPF Dubai service features a 7.5–8.5 mil thickness to absorb rock chips, road debris, and stone impacts that are unavoidable on UAE highways and construction zones.
 - **Preserves Resale Value**: Get the best PPF in Dubai to lock in factory-perfect paint and secure a higher resale value. Remove the film years later, and your original clear coat looks brand new.
-- **UV & Yellowing Resistance**: We install the best paint protection film in Dubai to resist yellowing and UV degradation over a 10-year warranty period, critical under the intense year-round desert sun.
+- **UV & Yellowing Resistance**: We install the best paint protection film in Dubai to resist yellowing and UV degradation with warranty terms starting at five years, critical under the intense year-round desert sun.
 - **Invisible Protection**: Whether choosing a sleek matte PPF Dubai finish or a full body PPF Dubai clear coat, our optically undetectable protection is virtually invisible once professionally applied.
 - **Hydrophobic Surface**: Experience the best PPF service in Dubai with hydrophobic surfaces that make water bead and roll off, simplifying maintenance and drastically reducing sand buildup in dusty environments.
 
@@ -265,27 +297,29 @@ A: Hand-wash your car with pH-neutral soap, avoid automatic car washes with stif
 > Expert car polish and paint correction that restores your vehicle's finish to showroom perfection
 URL: https://wrpdetailing.ae/services/polish/
 
-Paint correction is the art and science of removing surface imperfections from your vehicle's paint. Through meticulous multi-stage polishing, we eliminate swirl marks, scratches, oxidation, and water spots that accumulate over time—especially in Dubai's harsh environment.
+Body polishing starts with a full 20-step decontamination wash. We then correct the paint and finish it with a protective sealant wax.
 
 Our master technicians use precision tools, paint thickness gauges, and premium compounds to safely restore your paint to its original glory. The result is a mirror-like finish with incredible depth and clarity that makes your vehicle look better than new.
 
+Starting from AED 700
+
 ### Packages
 
-**Single-Stage Polish** — AED 1200
+**Single-Stage Polish**
 - One-step correction process
 - Removes 50-60% of defects
 - Light swirl mark removal
 - Enhanced gloss & clarity
 - 6-8 hours completion
 
-**Two-Stage Correction** (RECOMMENDED) — AED 2400
+**Two-Stage Correction** (RECOMMENDED)
 - Two-step correction process
 - Removes 85-90% of defects
 - Moderate scratch removal
 - Deep gloss enhancement
 - 12-16 hours completion
 
-**Multi-Stage Perfection** — AED 4200
+**Multi-Stage Perfection**
 - Three+ step correction process
 - Removes 95-98% of defects
 - Heavy scratch correction
@@ -349,14 +383,14 @@ Starting from AED 100
 
 ### Packages
 
-**Level 1** — AED 100
+**Level 1** — Sedan AED 100 / SUV AED 120
 - Interior vacuum, wipe down and protection
 - Underbody wash and pre-rinse
 - Non-alkaline pre-wash, then contact wash
 - Rim and tyre faces cleaned
 - Basic trim restore and glass cleaning
 
-**Level 2** (MOST POPULAR) — AED 189
+**Level 2** (MOST POPULAR) — Sedan AED 189 / SUV AED 199
 - Everything in Level 1
 - Alkaline pre-wash for a deeper strip
 - Rims, tyres and arches cleaned in full
@@ -364,7 +398,7 @@ Starting from AED 100
 - Crevice and panel detailing with brushes
 - Ceramic sealant, 2 to 3 months of protection
 
-**Level 3** — AED 300
+**Level 3** — Sedan AED 300 / SUV AED 325
 - Everything in Level 2
 - Acidic wash, then neutralising wash
 - Tar and iron removal
@@ -417,12 +451,27 @@ A: About two to three months on Level 2, and about six months on Level 3. It add
 
 ---
 
+## Vehicle Wrapping
+
+> Wrapping film from AED 4,999, with a thickness of 3–4 mil and a three-year warranty.
+URL: https://wrpdetailing.ae/services/vehicle-wrapping/
+
+The wrap resists heat and stains and helps protect the original paint from minor scratches. Tell us the finish and panels you have in mind so we can confirm coverage for your vehicle.
+
+Starting from AED 4999
+### Frequently Asked Questions
+
+**Q: How does a wrap differ from paint protection film?**
+A: A wrap changes the appearance of your car and provides light scratch protection. For thicker film designed to absorb road debris, see our paint protection film service.
+
+---
+
 ## Window Tinting & Window Film
 
 > Protect your car from the intense UAE summer heat. Premium nano-ceramic window film at WRP Detailing studio, Dubai. Signal-safe, 99% UV block. Packages from AED 599.
 URL: https://wrpdetailing.ae/services/window-film/
 
-Protect your vehicle from the harsh UAE summer with high-performance ceramic window tinting. Our advanced automotive window film uses nano-ceramic technology to deliver extreme heat rejection, UV block, and privacy. We source premium films that stay durable even in extreme temperatures.
+Choose from 30%, 50% and 70% shades. The films block at least 99% of UV and reject up to 98% of infrared radiation, depending on the film. They resist yellowing and reduce glare. Warranty coverage is up to six years.
 
 Experience superior glare control and a significantly cooler cabin with advanced UV-stabilized protection that resists fading, bubbling, and purple discoloration over time.
 
@@ -430,25 +479,25 @@ Starting from AED 599
 
 ### Packages
 
-**Classic Ceramic** — AED 1800
+**Classic Ceramic**
 - 50% VLT (UAE compliant)
 - 99% UV protection
 - 60% heat rejection
 - 5-year warranty
 - All side & rear windows
 
-**Premium Ceramic** (RECOMMENDED) — AED 3200
+**Premium Ceramic** (RECOMMENDED)
 - Multiple shade options
 - 99% UV protection
 - 75% heat rejection
-- Lifetime warranty
+- Warranty up to 6 years
 - Superior clarity & color stability
 
-**Ultimate Ceramic** — AED 5500
+**Ultimate Ceramic**
 - Darkest legal shade
 - 99.9% UV protection
 - 85% heat rejection
-- Lifetime warranty
+- Warranty up to 6 years
 - Windshield film included
 
 
@@ -485,7 +534,7 @@ A: The best window film in Dubai is typically a high-performance nano-ceramic wi
 A: The best window film should provide excellent heat rejection, UV protection, glare reduction, durability, and signal-friendly performance. At WRP, we install premium window film solutions from trusted brands such as Global IR, Access, and Delta, specifically selected for Dubai's extreme weather conditions.
 
 **Q: How much heat can automotive window tinting reduce?**
-A: Premium automotive window tinting can significantly reduce solar heat entering your vehicle. Depending on the film specification, ceramic window films can reject up to 80% of solar heat and block up to 99% of harmful UV rays, helping maintain a cooler and more comfortable cabin.
+A: Our films reject up to 98% of infrared radiation and block at least 99% of UV. Infrared rejection measures one part of sunlight. Total solar heat rejection depends on the selected film and glass.
 
 **Q: Does window film protect my vehicle's interior?**
 A: Yes. Premium window film helps protect leather seats, dashboards, door panels, and other interior surfaces from fading, discoloration, and cracking caused by prolonged UV exposure. This helps preserve your vehicle's appearance and long-term resale value.
@@ -494,7 +543,7 @@ A: Yes. Premium window film helps protect leather seats, dashboards, door panels
 A: Absolutely. Modern automotive window tinting using nano-ceramic technology does not interfere with GPS navigation, Bluetooth connectivity, radio signals, mobile reception, parking sensors, or keyless entry systems, making it ideal for today's advanced vehicles.
 
 **Q: How long does a professional window tinting installation take?**
-A: A professional window tinting installation typically takes between 1 to 3 hours for most sedans and 3 to 4 hours for larger SUVs or luxury vehicles. At WRP, every installation undergoes a detailed quality inspection to ensure a flawless finish.
+A: Allow around 3–5 hours for planning. We confirm fitting time for your car, the windows selected and any old film that needs removing.
 
 **Q: Will the best window film fade, bubble, or turn purple over time?**
 A: No. The best window film products are manufactured using advanced materials designed to resist fading, peeling, bubbling, and discoloration. At WRP, we install premium ceramic window films built to withstand Dubai's intense heat and UV exposure for years.
@@ -504,6 +553,21 @@ A: Yes. A professional window tinting service in Dubai provides long-term benefi
 
 **Q: How do I maintain my window film after installation?**
 A: After installing window film, avoid rolling down windows or cleaning the glass for 3 to 7 days to allow proper curing. Once cured, clean the windows using a soft microfiber cloth and an ammonia-free glass cleaner to maintain clarity and performance.
+
+---
+
+## طلاء البوروفين
+
+> طبقة طاردة للماء تعزّز لمعان طلاء السيارة وتسهّل تنظيف الأوساخ عن الطلاء والزجاج والجنوط.
+URL: https://wrpdetailing.ae/ar/services/borophene-coating/
+
+يساعد طلاء البوروفين على مقاومة الخدوش الخفيفة والاحتكاك والأشعة فوق البنفسجية والملوّثات الكيميائية. وتتجمّع قطرات الماء على السطح فتقلّ آثارها بعد الجفاف.
+
+Starting from AED 1399
+### Frequently Asked Questions
+
+**Q: هل تشمل الخدمة الزجاج والجنوط؟**
+A: يمكن تطبيق البوروفين على الطلاء والزجاج والجنوط. حدّد الأسطح التي تريد معالجتها لنوضّح التغطية والسعر في عرضك.
 
 ---
 
@@ -520,21 +584,21 @@ Starting from AED 1399
 
 ### Packages
 
-**الدرع الفضي** — AED 2800
+**الدرع الفضي**
 - طبقة واحدة 9H
 - تصحيح طلاء (مرحلة واحدة)
 - ضمان سنتين
 - حماية طاردة للماء
 - مقاومة الأشعة فوق البنفسجية والمواد الكيميائية
 
-**الدرع الذهبي** (أفضل قيمة) — AED 4800
+**الدرع الذهبي** (أفضل قيمة)
 - طبقتان 10H
 - تصحيح طلاء (مرحلتان)
 - ضمان 5 سنوات
 - لمعان وعمق معزّز
 - يشمل طلاء الجنوط والزجاج
 
-**الدرع البلاتيني** — AED 7500
+**الدرع البلاتيني**
 - ثلاث طبقات +10H
 - تصحيح طلاء (3 مراحل)
 - ضمان 7 سنوات
@@ -586,14 +650,31 @@ A: أنظمة Adam's الاحترافية مثبتة الكفاءة في منا�
 
 ---
 
-## الجلود والتنجيد
+## التنظيف العميق للمقصورة
 
-> نفصّل أغطية المقاعد والدعّاسات، ونعيد تنجيد المقاعد بالجلد الطبيعي أو الصناعي أو القماش الذي تختاره.
+> فحص كامل للمقصورة وتنظيف عميق للمقاعد والسجاد بطريقة الاستخلاص، مع معالجة البقع والروائح.
+URL: https://wrpdetailing.ae/ar/services/interior-deep-cleaning/
+
+ننظّف لوحة القيادة والألواح وفتحات التهوية والأماكن التي يصعب الوصول إليها، ثم ننظّف الجلد ونرطّبه. بعد معالجة البقع والروائح، نمرّر المكنسة ونفحص المقصورة قبل التسليم.
+
+Starting from AED 500
+### Frequently Asked Questions
+
+**Q: هل تعالجون البقع على المقاعد؟**
+A: نعم. أخبرنا بنوع خامة المقعد وموضع البقعة لنقيّمها عند فحص المقصورة.
+
+---
+
+## تنجيد المقصورة وترميمها
+
+> تبديل الجلد وترميم المقاعد وخياطة حسب الطلب، مع تجديد بطانة السقف وألواح الأبواب ولوحة القيادة أو إعادة تنجيد المقصورة بالكامل.
 URL: https://wrpdetailing.ae/ar/services/leather-upholstery/
 
 اكتشف المزيج المثالي بين الفخامة والأناقة مع مجموعتنا من التنجيد. زُر معرضنا لتلمس وتشاهد الخامات شخصياً — لدينا عيّنات جاهزة لمعظم الموديلات الرائجة بما فيها نيسان باترول وتويوتا لاند كروزر وتقريباً كل ماركة وموديل على الطريق اليوم.
 
 من أغطية المقاعد المخصّصة والدعّاسات الفاخرة إلى إعادة تنجيد المقصورة بالكامل، كل قطعة مصنوعة بدقة ومُفصّلة حسب مواصفات سيارتك تماماً. اختر من الجلد الطبيعي أو الجلد الصناعي أو جلد المايكروفايبر أو الأقمشة الفاخرة — أو دعنا نصنع لك شيئاً فريداً يناسب ذوقك.
+
+Starting from AED 1800
 
 ### ما نقدّمه
 
@@ -643,10 +724,10 @@ A: تختلف المدة حسب نطاق العمل. أغطية المقاعد �
 
 ## فيلم حماية الطلاء (PPF)
 
-> نركّب فيلماً شفافاً فوق طلاء السيارة ليحميه من الحصى والخدوش الخفيفة ويحافظ على لونه الأصلي.
+> فيلم بسماكة ٧٫٥ إلى ٨٫٥ مِل بتشطيبات لامعة ومطفية وملوّنة، وضمان يبدأ من خمس سنوات. يقاوم الحرارة والاصفرار ويطرد الماء، وتلتئم الخدوش السطحية الخفيفة ذاتياً.
 URL: https://wrpdetailing.ae/ar/services/paint-protection-film/
 
-فيلم حماية الطلاء (PPF) هو فيلم شفاف من البولي يوريثان الحراري يُوضع على الأسطح المطلية لسيارتك. هذا الدرع غير المرئي يحمي من رشقات الحصى والخدوش وبقع الحشرات والأشعة فوق البنفسجية القاسية — وهو أمر حيوي في مناخ دبي القاسي.
+فيلم بسماكة ٧٫٥ إلى ٨٫٥ مِل بتشطيبات لامعة ومطفية وملوّنة، وضمان يبدأ من خمس سنوات. يقاوم الحرارة والاصفرار ويطرد الماء، وتلتئم الخدوش السطحية الخفيفة ذاتياً.
 
 يتميّز فيلم PPF الفاخر لدينا بتقنية الشفاء الذاتي التي تُصلح الخدوش البسيطة مع التعرّض للحرارة، مما يحافظ على مظهر سيارتك كأنها خارجة من المعرض لسنوات. إنه الخيار المفضّل لملّاك السيارات الخارقة وهواة جمع السيارات الفاخرة في أنحاء الإمارات.
 
@@ -654,21 +735,21 @@ Starting from AED 5999
 
 ### Packages
 
-**حماية المقدّمة** — AED 4500
+**حماية المقدّمة**
 - تغطية كاملة للصدام الأمامي
 - حماية غطاء المحرّك (الكبوت)
 - الرفارف الأمامية
 - المرايا الجانبية
 - حماية المصابيح الأمامية
 
-**باقة التراك** (الأكثر طلباً) — AED 12000
+**باقة التراك** (الأكثر طلباً)
 - كل ما في حماية المقدّمة
 - ألواح العتبات السفلية
 - الصدام الخلفي والرفارف
 - حواف الأبواب والمقابض
 - حماية الأعمدة الأمامية
 
-**حماية الجسم بالكامل** — AED 18000
+**حماية الجسم بالكامل**
 - تغطية كاملة للسيارة
 - جميع الألواح والأسطح
 - حماية السقف والشنطة
@@ -685,9 +766,9 @@ Starting from AED 5999
 ### Benefits
 
 - **تقنية الشفاء الذاتي**: الخدوش البسيطة وعلامات الدوران تُصلح نفسها بالتعرّض للحرارة. في مناخ دبي، درجة الحرارة المحيطة تقوم بالمهمة — الخدوش الخفيفة تختفي خلال ساعات.
-- **حماية من الصدمات**: سماكة 7.5-8.5 مل تمتص رشقات الحصى وحطام الطريق والأحجار التي لا مفر منها على طرقات الإمارات السريعة ومناطق البناء.
+- **حماية من الصدمات**: سماكة ٧٫٥–٨٫٥ مِل تمتص رشقات الحصى وحطام الطريق والأحجار التي لا مفر منها على طرقات الإمارات السريعة ومناطق البناء.
 - **الحفاظ على قيمة إعادة البيع**: الطلاء الأصلي المثالي تحت الفيلم يعني قيمة إعادة بيع أعلى. أزِل الفيلم بعد سنوات وسيبدو الطلاء كما كان يوم تطبيقه.
-- **مقاومة الاصفرار والأشعة فوق البنفسجية**: الأفلام الفاخرة تقاوم الاصفرار والتلف من الأشعة فوق البنفسجية طوال فترة الضمان البالغة 10 سنوات — أمر حيوي تحت شمس دبي الحارقة على مدار السنة.
+- **مقاومة الاصفرار والأشعة فوق البنفسجية**: الأفلام الفاخرة تقاوم الاصفرار والتلف من الأشعة فوق البنفسجية وتبدأ مدة ضمان الفيلم من خمس سنوات — أمر حيوي تحت شمس دبي الحارقة على مدار السنة.
 - **حماية غير مرئية**: فيلم شفاف بصرياً يكاد يكون غير ملحوظ بعد التركيب. متوفر بخيارات لامعة وماتّ وملوّنة لتتناسب مع لمسة سيارتك النهائية.
 - **سطح طارد للماء**: الماء والملوّثات تتكوّر وتنزلق، مما يسهّل الصيانة ويقلل تراكم الرمال في بيئة دبي المليئة بالغبار.
 
@@ -724,27 +805,29 @@ A: اغسل يدوياً بصابون متعادل الحموضة، وتجنّب
 > نفحص الطلاء تحت الإضاءة لنحدّد إن كان يكفيه تلميع خفيف أو يحتاج إلى تصحيح أعمق لإزالة آثار الغسيل والخدوش السطحية.
 URL: https://wrpdetailing.ae/ar/services/polish/
 
-تصحيح الطلاء هو فن وعلم إزالة عيوب السطح من طلاء سيارتك. من خلال التلميع الدقيق متعدد المراحل، نُزيل علامات الدوران والخدوش والأكسدة وبقع الماء التي تتراكم مع الوقت — خاصة في بيئة دبي القاسية.
+تبدأ خدمة تلميع الهيكل بغسيل من ٢٠ خطوة لإزالة الملوّثات العالقة بالطلاء. ثم نصحّح عيوب الطلاء ونضع طبقة شمع واقية للمحافظة على اللمعان.
 
 فنّيونا المتمرّسون يستخدمون أدوات دقيقة وأجهزة قياس سماكة الطلاء ومركّبات فاخرة لإعادة طلاءك بأمان إلى رونقه الأصلي. النتيجة هي لمعان كالمرآة بعمق ووضوح مذهلين يجعلان سيارتك تبدو أفضل من الجديدة.
 
+Starting from AED 700
+
 ### Packages
 
-**تلميع مرحلة واحدة** — AED 1200
+**تلميع مرحلة واحدة**
 - عملية تصحيح بخطوة واحدة
 - إزالة 50-60% من العيوب
 - إزالة علامات الدوران الخفيفة
 - تحسين اللمعان والوضوح
 - مدة الإنجاز 6-8 ساعات
 
-**تصحيح مرحلتين** (الموصى به) — AED 2400
+**تصحيح مرحلتين** (الموصى به)
 - عملية تصحيح بخطوتين
 - إزالة 85-90% من العيوب
 - إزالة الخدوش المتوسطة
 - تعزيز عميق للمعان
 - مدة الإنجاز 12-16 ساعة
 
-**إتقان متعدد المراحل** — AED 4200
+**إتقان متعدد المراحل**
 - عملية تصحيح بثلاث خطوات أو أكثر
 - إزالة 95-98% من العيوب
 - تصحيح الخدوش العميقة
@@ -808,14 +891,14 @@ Starting from AED 100
 
 ### Packages
 
-**المستوى الأول** — AED 100
+**المستوى الأول** — Sedan AED 100 / SUV AED 120
 - شفط المقصورة ومسحها وحمايتها
 - غسيل أسفل السيارة وشطف أولي
 - غسيل تمهيدي غير قلوي ثم غسيل بالملامسة
 - تنظيف واجهات الجنوط والإطارات
 - تجديد أساسي للزوائد وتنظيف الزجاج
 
-**المستوى الثاني** (الأكثر طلباً) — AED 189
+**المستوى الثاني** (الأكثر طلباً) — Sedan AED 189 / SUV AED 199
 - كل ما في المستوى الأول
 - غسيل تمهيدي قلوي لإزالة أعمق
 - تنظيف كامل للجنوط والإطارات والأقواس
@@ -823,7 +906,7 @@ Starting from AED 100
 - تنظيف الشقوق والألواح بالفرش
 - طبقة سيراميك حامية تدوم من شهرين إلى ثلاثة
 
-**المستوى الثالث** — AED 300
+**المستوى الثالث** — Sedan AED 300 / SUV AED 325
 - كل ما في المستوى الثاني
 - غسيل حمضي ثم غسيل معادِل
 - إزالة القار والحديد
@@ -876,12 +959,27 @@ A: نحو شهرين إلى ثلاثة في المستوى الثاني، ونح
 
 ---
 
+## تغليف السيارات بالفينيل
+
+> تغليف بالفينيل ابتداءً من ٤٬٩٩٩ درهماً، بسماكة ٣ إلى ٤ مِل وضمان ثلاث سنوات.
+URL: https://wrpdetailing.ae/ar/services/vehicle-wrapping/
+
+يقاوم فيلم التغليف الحرارة والبقع ويساعد على حماية الطلاء الأصلي من الخدوش البسيطة. أخبرنا باللون واللمسة النهائية والأجزاء المطلوبة لنحدّد التغطية لسيارتك.
+
+Starting from AED 4999
+### Frequently Asked Questions
+
+**Q: ما الفرق بين التغليف وفيلم حماية الطلاء؟**
+A: يغيّر التغليف مظهر السيارة ويحميها من الخدوش البسيطة. إذا كان هدفك حماية أقوى من تطاير الحصى، فاطّلع على خدمة فيلم حماية الطلاء.
+
+---
+
 ## تظليل النوافذ وأفلام الزجاج
 
 > يخفّف تظليل الزجاج حرارة الشمس والوهج داخل السيارة. نساعدك على اختيار درجة مريحة في النهار وواضحة في الليل.
 URL: https://wrpdetailing.ae/ar/services/window-film/
 
-حلول التظليل وأفلام النوافذ الفاخرة لدينا تستخدم تقنية السيراميك النانوية المتقدّمة لتوفير عزل حراري استثنائي وحماية من الأشعة فوق البنفسجية وخصوصية — أمور أساسية لمناخ دبي القاسي ولملّاك السيارات الفاخرة الباحثين عن الخصوصية.
+تتوفر درجات تظليل ٣٠٪ و٥٠٪ و٧٠٪. تحجب الأفلام ما لا يقل عن ٩٩٪ من الأشعة فوق البنفسجية، ويصل عزل الأشعة تحت الحمراء إلى ٩٨٪ حسب الفيلم. وهي مقاومة للاصفرار وتخفّف الوهج، بضمان يصل إلى ست سنوات.
 
 على عكس التظليل التقليدي، أفلام النوافذ السيراميكية لا تتداخل مع الإشارات الإلكترونية، وتحافظ على رؤية واضحة تماماً، ولا تبهت أو تتحوّل إلى اللون البنفسجي مع الوقت. استمتع بمقصورة أبرد وانعكاسات أقل وأمان مُعزّز.
 
@@ -889,25 +987,25 @@ Starting from AED 599
 
 ### Packages
 
-**سيراميك كلاسيك** — AED 1800
+**سيراميك كلاسيك**
 - نفاذية ضوء 50% (متوافق مع أنظمة الإمارات)
 - حماية 99% من الأشعة فوق البنفسجية
 - عزل حراري 60%
 - ضمان 5 سنوات
 - جميع النوافذ الجانبية والخلفية
 
-**سيراميك بريميوم** (الموصى به) — AED 3200
+**سيراميك بريميوم** (الموصى به)
 - خيارات متعددة لدرجة التعتيم
 - حماية 99% من الأشعة فوق البنفسجية
 - عزل حراري 75%
-- ضمان مدى الحياة
+- ضمان يصل إلى ٦ سنوات
 - وضوح فائق وثبات اللون
 
-**سيراميك ألتيميت** — AED 5500
+**سيراميك ألتيميت**
 - أعلى درجة تعتيم قانونية
 - حماية 99.9% من الأشعة فوق البنفسجية
 - عزل حراري 85%
-- ضمان مدى الحياة
+- ضمان يصل إلى ٦ سنوات
 - يشمل فيلم الزجاج الأمامي
 
 ### Process
@@ -920,16 +1018,16 @@ Starting from AED 599
 ### Frequently Asked Questions
 
 **Q: هل تظليل النوافذ قانوني في دبي والإمارات؟**
-A: نعم، تظليل النوافذ قانوني في الإمارات مع لوائح محددة. تظليل الزجاج الأمامي غير مسموح به عموماً، بينما يمكن تظليل النوافذ الجانبية والخلفية حتى 50% نفاذية ضوء (VLT). نضمن أن جميع تركيباتنا متوافقة مع قوانين المرور ولوائح هيئة الطرق والمواصلات لتجنّب المخالفات.
+A: تختلف الخيارات المناسبة بحسب السيارة وموضع الزجاج. نؤكد معك درجة التظليل المناسبة لكل نافذة قبل التركيب.
 
 **Q: كم من الحرارة يحجب فيلم النوافذ فعلاً في مناخ دبي؟**
-A: أفلام النوافذ السيراميكية الفاخرة تحجب حتى 99% من الأشعة فوق البنفسجية و60-80% من الحرارة الشمسية. في درجات حرارة دبي القصوى، هذا يُترجم إلى مقصورة أبرد بشكل ملحوظ، وحمل أقل على المكيّف، وكفاءة أفضل في استهلاك الوقود. عملاؤنا يُبلّغون عن انخفاض في درجة حرارة المقصورة بمعدل 10-15 درجة مئوية.
+A: تتوفر درجات تظليل ٣٠٪ و٥٠٪ و٧٠٪. تحجب الأفلام ما لا يقل عن ٩٩٪ من الأشعة فوق البنفسجية، ويصل عزل الأشعة تحت الحمراء إلى ٩٨٪ حسب الفيلم. وهي مقاومة للاصفرار وتخفّف الوهج، بضمان يصل إلى ست سنوات.
 
 **Q: ما الفرق بين الفيلم السيراميكي والفيلم العادي؟**
 A: الأفلام السيراميكية تستخدم تقنية السيراميك النانوية التي تحجب الحرارة دون جزيئات معدنية، مما يوفّر عزلاً حرارياً متفوّقاً دون التداخل مع GPS أو الراديو أو إشارات الجوال. الأفلام العادية قد تحتوي على معادن تسبب تداخلاً في الإشارات. الأفلام السيراميكية توفّر أيضاً وضوحاً أفضل ومتانة أكبر ولا تبهت مع الوقت — أمر حيوي تحت شمس دبي الحارقة.
 
 **Q: كم يستغرق تركيب فيلم النوافذ؟**
-A: تركيب فيلم النوافذ الاحترافي يستغرق عادةً 2-4 ساعات للسيدان و4-6 ساعات للسيارات الأكبر أو ذات أشكال النوافذ المعقّدة. ننصح بترك سيارتك لدينا ليوم كامل لضمان التجفيف السليم ومراقبة الجودة في منشأتنا المُكيّفة.
+A: للتخطيط، خصّص نحو ٣ إلى ٥ ساعات. نؤكد مدة التركيب بحسب سيارتك والزجاج المطلوب وأي فيلم قديم يحتاج إلى إزالة.
 
 **Q: هل يُتلف فيلم النوافذ خطوط إذابة الصقيع أو الإلكترونيات؟**
 A: لا، أفلام النوافذ الاحترافية آمنة لجميع إلكترونيات السيارة بما فيها خطوط إذابة الصقيع الخلفية والهوائيات والمستشعرات. عملية التركيب لدينا مُصمّمة خصيصاً لحماية هذه المكوّنات. نستخدم أفلاماً عالية الجودة لا تتداخل مع أي أنظمة إلكترونية في السيارات الفاخرة الحديثة.

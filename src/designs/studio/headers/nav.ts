@@ -93,9 +93,9 @@ export async function getHeaderNav(locale: Locale) {
       return {
         slug,
         name: entry.data.title,
-        short: t(locale, shortKey[slug]),
+        short: shortKey[slug] ? t(locale, shortKey[slug]) : isArabic ? entry.data.title : data.short,
         href: localizeUrl(`/services/${slug}/`, locale),
-        price: data.from ? `${w.from} ${aed(data.from)}` : w.inspection,
+        price: entry.data.startingPrice ? `${w.from} ${aed(entry.data.startingPrice)}` : w.inspection,
         time: isArabic ? '' : data.time,
         line: isArabic ? entry.data.description : data.line,
         image: data.image,
