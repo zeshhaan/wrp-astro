@@ -11,6 +11,9 @@ tags:
   - STEK Force Shield
 author: WRP Detailing Studio
 heroImage: /ppf/mini-cooper/mini-cooper-hero.jpg
+socialImage:
+  src: /og/blog/mini-cooper-stek-ppf-installation.jpg
+  alt: "ميني كوبر حمراء من الأمام بعد تركيب فيلم حماية الطلاء STEK Force Shield في ورشة WRP بدبي."
 relatedServices:
   - paint-protection-film
 ---

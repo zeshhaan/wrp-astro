@@ -23,7 +23,7 @@ type Props = CollectionEntry<'blog'>['data'] & {
   slug: string;
 };
 
-const { title, description, pubDate, updatedDate, heroImage, category, author, readingTime, tags, relatedServices, locale, slug } = Astro.props;
+const { title, description, pubDate, updatedDate, heroImage, socialImage, category, author, readingTime, tags, relatedServices, locale, slug } = Astro.props;
 const isLab = isLabPath(Astro.url.pathname);
 const link = (href: string) => (isLab ? toLab(href) : href);
 const num = (n: string | number) => toLocalNum(n, locale);
@@ -52,7 +52,8 @@ const categoryLabel = (cat: string) => categoryLabels[locale]?.[cat] || cat;
 
 // The live BlogPosting JSON-LD, with the live URL.
 const canonicalURL = `${site}${livePath}`;
-const ogImageURL = new URL(heroImage ?? '/og/site.jpg', site).toString();
+const shareImage = socialImage?.src ?? heroImage;
+const ogImageURL = new URL(shareImage ?? '/og/site.jpg', site).toString();
 const toIsoDate = (d: Date | string) => new Date(d).toISOString().slice(0, 10);
 const topics = (tags || []).map((tag) => ({ '@type': 'Thing', name: tag }));
 const schema = {
@@ -93,7 +94,8 @@ const heroBase = heroImage ? heroImage.replace(/\.(jpe?g|png|webp|avif)$/, '') :
   locale={locale}
   livePath={livePath}
   ogType="article"
-  ogImage={heroImage}
+  ogImage={shareImage}
+  ogImageAlt={socialImage?.alt}
   publishedTime={pubDate}
   modifiedTime={updatedDate}
   author={author}
