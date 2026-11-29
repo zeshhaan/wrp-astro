@@ -3,15 +3,23 @@ title: "Inside WRP Detailing Solutions: Our 7-Step Interior Deep Detailing Proce
 description: "Follow a cabin clean at WRP in Al Qusais, from removing sand in the seat tracks to extracting carpets, treating leather and checking the cabin before handover."
 pubDate: 2026-11-29
 category: guide
+readingTime: 3
+tags:
+  - interior detailing
+  - leather care
+  - seat cleaning
 author: WRP Detailing Studio
-heroImage: /upholstery/custom-car-seat-cover-suv-interior.jpg
+heroImage: /leather-care-hero.jpg
 relatedServices:
+  - interior-deep-cleaning
   - leather-upholstery
 ---
 
 In Dubai’s climate, your vehicle’s cabin faces fine desert sand, high humidity, UV radiation and daily wear. Over time, body oils, spilled drinks and dust settle into leather grain, fabric weaves and tight console crevices. At WRP Detailing Solutions in Al Qusais, we select the cleaning product and technique for each surface.
 
 WRP’s owner, certified by the International Detailing Association (IDA), trains the team. Our shelves carry leather, textile, trim and glass products from [Koch-Chemie](https://www.koch-chemie.com/en/), [CARPRO](https://carpro.global/) and [GYEON](https://gyeonusa.com/). Here is how those products fit into our [interior deep cleaning service](/services/interior-deep-cleaning/).
+
+> **Why start dry?** Sand settles in seat folds and beneath the mats. Vacuuming there first keeps the grit off the leather when we wipe it. At handover we lift the mats again to check that the carpet underneath has dried.
 
 ## 1. Comprehensive interior inspection
 
@@ -23,7 +31,9 @@ We remove the mats and vacuum loose sand from the carpets, seat folds and under-
 
 ## 3. Material-specific chemical cleaning
 
-On finished leather we work a pH-neutral leather cleaner into the grain with a soft horsehair brush, then lift away body oils and residue. Fabric and Alcantara receive a textile cleaner suited to the fibres, with gentle agitation to preserve the nap. We clean plastics and vinyl separately to retain the original matte finish.
+- **Finished leather.** We work a pH-neutral leather cleaner into the grain with a soft horsehair brush, then lift away body oils and residue.
+- **Fabric and Alcantara.** We use a textile cleaner suited to the fibres, with gentle agitation to preserve the nap.
+- **Plastics and vinyl.** We use a dedicated interior cleaner to retain the original matte finish.
 
 ## 4. Controlled water extraction
 

@@ -1,18 +1,28 @@
 ---
 title: "STEK PPF for Mini Cooper: Step-by-Step Workflow by WRP Detailing Solutions"
-description: "See how WRP fits STEK DYNOshield around a Mini Cooper’s rounded headlights, bonnet, wheel arches and hatch, from paint preparation to the final edge check."
+description: "See how WRP fits STEK Force Shield around a Mini Cooper’s rounded headlights, bonnet, wheel arches and hatch, from paint preparation to the final edge check."
 pubDate: 2026-11-29
 category: guide
+readingTime: 3
+tags:
+  - Mini Cooper
+  - paint protection film
+  - STEK Force Shield
 author: WRP Detailing Studio
+heroImage: /ppf/mini-cooper/mini-cooper-hero.jpg
 relatedServices:
   - paint-protection-film
 ---
 
-When a Mini Cooper rolls into our PPF studio in Al Qusais, Dubai, its compact curves present a particular installation challenge. The wheel arches, rounded headlights and short overhangs leave little room for error around the edges. Here is our step-by-step workflow for fitting STEK DYNOshield [paint protection film](/services/paint-protection-film/) to the Mini, from the first prep wash to the final inspection.
+When a Mini Cooper rolls into our PPF studio in Al Qusais, Dubai, its compact curves present a particular installation challenge. The wheel arches, rounded headlights and short overhangs leave little room for error around the edges. Here is our step-by-step workflow for fitting STEK Force Shield [paint protection film](/services/paint-protection-film/) to the Mini, from the first prep wash to the final inspection.
+
+WRP shared this red Mini Cooper on 13 October after fitting full-body STEK Force Shield. The two installation photos and the video below come from that job. We adapted the reel’s cover image to fit the wide page header.
 
 ## 1. Deep chemical decontamination
 
-We start with a foam pre-wash to lift loose grit, then remove bonded iron and tar where they collect on the lower doors, rocker panels and rear bumper. On a Mini with a contrasting roof, we pay particular attention to the rain gutters and window seals. Dust left there can run onto a freshly cleaned panel as soon as the installer wets the film.
+We start with a foam pre-wash to lift loose grit, then remove bonded iron and tar where they collect on the lower doors, rocker panels and rear bumper.
+
+> **WRP technician tip.** On Minis with a contrasting roof, pay particular attention to the rain gutters and window seals. Dust left there can run onto a freshly cleaned panel as soon as the installer wets the film.
 
 ## 2. Precision paint correction and surface prep
 
@@ -24,7 +34,17 @@ We select the year and trim in the plotter software, then check the cut pattern 
 
 ## 4. Squeegee application and slip solution control
 
-Slip solution lets the installer float the film into position before anchoring it. A soft-edged squeegee moves solution from the centre towards the edges. At the rounded headlight surrounds and deep bumper recesses, we distribute tension across the panel. Where the pattern needs relief, we plan its join in a sheltered recess so tension will not pull the corner up later.
+Slip solution lets the installer float the film into position before anchoring it. A soft-edged squeegee moves solution from the centre towards the edges. At the rounded headlight surrounds and deep bumper recesses, we distribute tension across the panel.
+
+Where the pattern needs relief, we plan its join in a sheltered recess so tension will not pull the corner up later.
+
+<figure>
+  <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0.65rem;">
+    <img src="/ppf/mini-cooper/door.webp" width="576" height="1024" loading="lazy" style="width:100%;height:auto;" alt="A WRP installer aligns a clear sheet of film over the red Mini’s door" />
+    <img src="/ppf/mini-cooper/edge.webp" width="576" height="1024" loading="lazy" style="width:100%;height:auto;" alt="Gloved hands finish the clear film beside the black window trim" />
+  </div>
+  <figcaption>Two frames from WRP’s Mini Cooper installation. The first shows the film being positioned on the door. The second shows the installer working the edge beside the window trim.</figcaption>
+</figure>
 
 ## 5. Edge wrapping, tuck-ins and post-heating
 
@@ -34,4 +54,15 @@ We wrap accessible bonnet, sill and hatch edges, then check clearance as panels 
 
 In the inspection bay we look across each panel for trapped debris, remaining moisture and lifted edges. We show the owner where the film ends and explain when to wash the car. If a corner lifts during curing, bring it back for inspection and keep pressure-washer jets away from it. Our [first 30 days after PPF guide](/blog/first-30-days-after-ppf-window-tint-ceramic-coating/) covers the early washes.
 
-[STEK DYNOshield](https://www.stek-usa.com/paint-protection-film/dynoshield/) has a gloss, water-repellent topcoat that can self-heal light surface marks with heat. A deeper cut through the film needs inspection. If you are deciding which panels to cover on your Mini, start with the [front-end and full-body coverage comparison](/blog/ppf-coverage-dubai-front-end-vs-full-body/) and tell us your model year and trim.
+A compatible ceramic sealant is an optional finishing step.
+
+## Watch the Mini Cooper installation
+
+<figure>
+  <video controls playsinline preload="none" width="720" height="1280" style="display:block;width:100%;max-width:26rem;height:auto;margin-inline:auto;" poster="/ppf/mini-cooper/reel-poster.webp" aria-label="WRP technicians fitting full-body STEK Force Shield to a red Mini Cooper">
+    <source src="/ppf/mini-cooper/stek-force-shield.mp4" type="video/mp4" />
+  </video>
+  <figcaption>WRP’s workshop reel follows the red Mini from preparation through film placement to the finished car. <a href="https://www.instagram.com/wrp_ae/reel/Deb21oaibbS/">Watch the original reel with sound on Instagram</a>.</figcaption>
+</figure>
+
+Deciding which panels to protect on your Mini? Our [front-end and full-body coverage comparison](/blog/ppf-coverage-dubai-front-end-vs-full-body/) explains what each option covers.
