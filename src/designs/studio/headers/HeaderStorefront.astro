@@ -37,7 +37,13 @@ interface Props {
 
 const { nav, altHref, quoteHref, phone = 'grid' } = Astro.props;
 const w = nav.words;
-const sides = [nav.services.slice(0, 3), nav.services.slice(3)];
+// The desktop bar has three shortcuts on either side of the logo.
+const desktopSlugs = [
+  'ceramic-coating', 'leather-upholstery', 'paint-protection-film',
+  'polish', 'window-film', 'premium-car-wash',
+];
+const desktopServices = nav.services.filter((service) => desktopSlugs.includes(service.slug));
+const sides = [desktopServices.slice(0, 3), desktopServices.slice(3)];
 ---
 
 <a class="skip" href="#main">{w.skip}</a>
