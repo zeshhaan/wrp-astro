@@ -161,8 +161,8 @@ export const services: Service[] = [
     time: 'Confirmed after inspection',
     minutes: 0,
     facts: ['Seat and carpet extraction', 'Leather cleaning and conditioning', 'Stain and odour treatment'],
-    image: '/service-photos/pajero-interior-deep-cleaning',
-    imageAlt: 'Gloved hands cleaning the beige rear bench of a Mitsubishi Pajero',
+    image: '/service-photos/pajero-rear-seat-cleaning',
+    imageAlt: 'A black-gloved hand wiping a beige leather rear seat with a microfibre cloth',
     pillar: 'Protect',
   },
   {
