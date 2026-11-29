@@ -1612,11 +1612,25 @@ We check the leather seats, fabric upholstery, carpets, headliner, trim and remo
 
 We remove the mats and vacuum loose sand from the carpets, seat folds and under-seat tracks. Soft boar’s-hair brushes loosen grit along seams and air vents. Where there is room, we use compressed air to bring debris within reach of the vacuum. Getting the grit out first keeps it from dragging across the trim during wiping.
 
+<figure>
+  <video controls playsinline preload="none" width="540" height="960" style="display:block;width:100%;max-width:18rem;height:auto;margin-inline:auto;" poster="/interior-detailing/seat-rails.webp" aria-label="Cabin floor and seat rails before cleaning and after fitting the mats">
+    <source src="/interior-detailing/seat-rails.mp4" type="video/mp4" />
+  </video>
+  <figcaption>With the seats out for a floor-mat installation, you can see the grit along the rails. The final shot shows the cleaned floor with the new mats in place. Watch WRP’s full interior cleaning and floor-mat reel.</figcaption>
+</figure>
+
 ## 3. Material-specific chemical cleaning
 
 - **Finished leather.** We work a pH-neutral leather cleaner into the grain with a soft horsehair brush, then lift away body oils and residue.
 - **Fabric and Alcantara.** We use a textile cleaner suited to the fibres, with gentle agitation to preserve the nap.
 - **Plastics and vinyl.** We use a dedicated interior cleaner to retain the original matte finish.
+
+<figure>
+  <video controls playsinline preload="none" width="540" height="960" style="display:block;width:100%;max-width:18rem;height:auto;margin-inline:auto;" poster="/interior-detailing/mercedes-seat.webp" aria-label="A WRP technician cleaning the front seat of a Mercedes-AMG">
+    <source src="/interior-detailing/mercedes-seat.mp4" type="video/mp4" />
+  </video>
+  <figcaption>Watch the technician work along the side bolster, then clean the centre panel of this Mercedes-AMG front seat. Watch the full Mercedes-AMG reel on Instagram.</figcaption>
+</figure>
 
 ## 4. Controlled water extraction
 
@@ -3802,11 +3816,25 @@ URL: https://wrpdetailing.ae/ar/blog/interior-deep-detailing-process-dubai/
 
 نرفع الدعاسات ونشفط الرمل من السجاد وثنيات المقاعد والمجاري المعدنية تحتها. ونستخدم فرشاً ناعمة لفك الغبار من الدرزات وفتحات التكييف، والهواء المضغوط لإخراجه من الزوايا التي يصعب الوصول إليها. إزالة الحبيبات وهي جافة تمنع جرّها على الزخارف عند المسح.
 
+<figure>
+  <video controls playsinline preload="none" width="540" height="960" style="display:block;width:100%;max-width:18rem;height:auto;margin-inline:auto;" poster="/interior-detailing/seat-rails.webp" aria-label="أرضية المقصورة حول مجاري المقاعد قبل التنظيف وبعده">
+    <source src="/interior-detailing/seat-rails.mp4" type="video/mp4" />
+  </video>
+  <figcaption>أثناء تركيب دعاسات جديدة، كشف رفع المقاعد عن الحصى والأوساخ المتجمّعة على طول المجاري. تُظهر اللقطات الموضع قبل التنظيف ثم الأرضية بعد تركيب الدعاسات. شاهد فيديو WRP الكامل عن تنظيف المقصورة وتركيب الدعاسات.</figcaption>
+</figure>
+
 ## ٣. اختيار المنظف بحسب السطح
 
 - **الجلد ذو الطبقة الواقية.** نستخدم له منظفاً متعادل الحموضة وفرشاة ناعمة من شعر الخيل لإزالة زيوت الجسم من النقشة.
 - **القماش والألكانتارا.** ننظفهما برفق حفاظاً على الوبر.
 - **البلاستيك والفينيل.** نختار منظفات تحافظ على مظهرهما المطفي الأصلي.
+
+<figure>
+  <video controls playsinline preload="none" width="540" height="960" style="display:block;width:100%;max-width:18rem;height:auto;margin-inline:auto;" poster="/interior-detailing/mercedes-seat.webp" aria-label="فنّي من WRP ينظّف مسند مقعد مرسيدس AMG">
+    <source src="/interior-detailing/mercedes-seat.mp4" type="video/mp4" />
+  </video>
+  <figcaption>ينظّف الفنّي جانب مسند الظهر ثم الجزء الأوسط من المقعد الأمامي في مرسيدس AMG. شاهد فيديو مرسيدس AMG الكامل على إنستغرام.</figcaption>
+</figure>
 
 ## ٤. استخلاص الأوساخ من الأقمشة
 

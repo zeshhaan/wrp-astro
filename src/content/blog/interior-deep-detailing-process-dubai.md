@@ -29,11 +29,25 @@ We check the leather seats, fabric upholstery, carpets, headliner, trim and remo
 
 We remove the mats and vacuum loose sand from the carpets, seat folds and under-seat tracks. Soft boar’s-hair brushes loosen grit along seams and air vents. Where there is room, we use compressed air to bring debris within reach of the vacuum. Getting the grit out first keeps it from dragging across the trim during wiping.
 
+<figure>
+  <video controls playsinline preload="none" width="540" height="960" style="display:block;width:100%;max-width:18rem;height:auto;margin-inline:auto;" poster="/interior-detailing/seat-rails.webp" aria-label="Cabin floor and seat rails before cleaning and after fitting the mats">
+    <source src="/interior-detailing/seat-rails.mp4" type="video/mp4" />
+  </video>
+  <figcaption>With the seats out for a floor-mat installation, you can see the grit along the rails. The final shot shows the cleaned floor with the new mats in place. <a href="https://www.instagram.com/wrp_ae/reel/DfRyC9FCuv2/">Watch WRP’s full interior cleaning and floor-mat reel</a>.</figcaption>
+</figure>
+
 ## 3. Material-specific chemical cleaning
 
 - **Finished leather.** We work a pH-neutral leather cleaner into the grain with a soft horsehair brush, then lift away body oils and residue.
 - **Fabric and Alcantara.** We use a textile cleaner suited to the fibres, with gentle agitation to preserve the nap.
 - **Plastics and vinyl.** We use a dedicated interior cleaner to retain the original matte finish.
+
+<figure>
+  <video controls playsinline preload="none" width="540" height="960" style="display:block;width:100%;max-width:18rem;height:auto;margin-inline:auto;" poster="/interior-detailing/mercedes-seat.webp" aria-label="A WRP technician cleaning the front seat of a Mercedes-AMG">
+    <source src="/interior-detailing/mercedes-seat.mp4" type="video/mp4" />
+  </video>
+  <figcaption>Watch the technician work along the side bolster, then clean the centre panel of this Mercedes-AMG front seat. <a href="https://www.instagram.com/wrp_ae/reel/DfpBF0ZidjL/">Watch the full Mercedes-AMG reel on Instagram</a>.</figcaption>
+</figure>
 
 ## 4. Controlled water extraction
 

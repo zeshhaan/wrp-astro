@@ -30,11 +30,25 @@ relatedServices:
 
 نرفع الدعاسات ونشفط الرمل من السجاد وثنيات المقاعد والمجاري المعدنية تحتها. ونستخدم فرشاً ناعمة لفك الغبار من الدرزات وفتحات التكييف، والهواء المضغوط لإخراجه من الزوايا التي يصعب الوصول إليها. إزالة الحبيبات وهي جافة تمنع جرّها على الزخارف عند المسح.
 
+<figure>
+  <video controls playsinline preload="none" width="540" height="960" style="display:block;width:100%;max-width:18rem;height:auto;margin-inline:auto;" poster="/interior-detailing/seat-rails.webp" aria-label="أرضية المقصورة حول مجاري المقاعد قبل التنظيف وبعده">
+    <source src="/interior-detailing/seat-rails.mp4" type="video/mp4" />
+  </video>
+  <figcaption>أثناء تركيب دعاسات جديدة، كشف رفع المقاعد عن الحصى والأوساخ المتجمّعة على طول المجاري. تُظهر اللقطات الموضع قبل التنظيف ثم الأرضية بعد تركيب الدعاسات. <a href="https://www.instagram.com/wrp_ae/reel/DfRyC9FCuv2/">شاهد فيديو WRP الكامل عن تنظيف المقصورة وتركيب الدعاسات</a>.</figcaption>
+</figure>
+
 ## ٣. اختيار المنظف بحسب السطح
 
 - **الجلد ذو الطبقة الواقية.** نستخدم له منظفاً متعادل الحموضة وفرشاة ناعمة من شعر الخيل لإزالة زيوت الجسم من النقشة.
 - **القماش والألكانتارا.** ننظفهما برفق حفاظاً على الوبر.
 - **البلاستيك والفينيل.** نختار منظفات تحافظ على مظهرهما المطفي الأصلي.
+
+<figure>
+  <video controls playsinline preload="none" width="540" height="960" style="display:block;width:100%;max-width:18rem;height:auto;margin-inline:auto;" poster="/interior-detailing/mercedes-seat.webp" aria-label="فنّي من WRP ينظّف مسند مقعد مرسيدس AMG">
+    <source src="/interior-detailing/mercedes-seat.mp4" type="video/mp4" />
+  </video>
+  <figcaption>ينظّف الفنّي جانب مسند الظهر ثم الجزء الأوسط من المقعد الأمامي في مرسيدس AMG. <a href="https://www.instagram.com/wrp_ae/reel/DfpBF0ZidjL/">شاهد فيديو مرسيدس AMG الكامل على إنستغرام</a>.</figcaption>
+</figure>
 
 ## ٤. استخلاص الأوساخ من الأقمشة
 
