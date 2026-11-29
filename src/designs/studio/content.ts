@@ -59,7 +59,7 @@ export const serviceCards: Card[] = [
     name: 'Body Polishing & Paint Correction',
     line: 'A 20-step decontamination wash, paint correction and a protective sealant wax.',
     linkLabel: 'Learn more about paint correction and polish',
-    widths: [480, 800, 1000],
+    focus: '50% 30%',
   }),
   fromService('borophene-coating', {
     image: '/service-photos/audi-q8-borophene',
@@ -68,11 +68,7 @@ export const serviceCards: Card[] = [
     widths: [480, 540],
     wideImage: { base: '/service-photos/audi-q8-borophene-wide', widths: [480, 624] },
   }),
-  fromService('interior-deep-cleaning', {
-    image: '/service-photos/cleaning-mercedes-seat',
-    alt: 'A gloved technician cleaning the black insert of a two-tone Mercedes-AMG seat',
-    widths: [480, 720],
-  }),
+  fromService('interior-deep-cleaning', { focus: '50% 30%' }),
   fromService('vehicle-wrapping'),
   fromService('ceramic-coating', {
     line: 'Hydrophobic nano-ceramic glass layer providing ultra-high gloss, chemical resistance, and effortless maintenance washing.',
@@ -116,8 +112,8 @@ export const serviceCards: Card[] = [
     from: null,
     href: '/contact-us/',
     linkLabel: 'Ask about wrap and styling',
-    image: '/review-images/a_khalid_2',
-    alt: 'Close-up of the matte black bonnet wrap against the original white bodywork',
+    image: '/service-photos/matte-bonnet-styling',
+    alt: 'Matte-black bonnet against the white bodywork of a Camaro in the WRP workshop',
   },
   // An illustrative installation image. Enquiries go to the contact form.
   {

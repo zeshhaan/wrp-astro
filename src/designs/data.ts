@@ -105,8 +105,8 @@ export const services: Service[] = [
     time: '1–2 days',
     minutes: 10 * 60,
     facts: ['85–95% of swirls removed', 'Paint depth measured first', 'Single to multi-stage'],
-    image: '/service-photos/bonnet-machine-polishing',
-    imageAlt: 'A WRP technician using a machine polisher on an SUV bonnet',
+    image: '/service-photos/pajero-bonnet-polishing',
+    imageAlt: 'A technician guiding a polishing pad across a white bonnet beside a bottle of polish',
     pillar: 'Reinforce',
   },
   {
@@ -161,8 +161,8 @@ export const services: Service[] = [
     time: 'Confirmed after inspection',
     minutes: 0,
     facts: ['Seat and carpet extraction', 'Leather cleaning and conditioning', 'Stain and odour treatment'],
-    image: '/upholstery/custom-car-seat-cover-suv-interior',
-    imageAlt: 'Seats and trim inside an SUV',
+    image: '/service-photos/pajero-interior-deep-cleaning',
+    imageAlt: 'Gloved hands cleaning the beige rear bench of a Mitsubishi Pajero',
     pillar: 'Protect',
   },
   {
