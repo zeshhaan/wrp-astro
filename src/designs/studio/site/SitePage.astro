@@ -33,7 +33,7 @@ const Content = post ? (await render(post)).Content : undefined;
 // the live blog routes.
 async function relatedServicesOf(entry: CollectionEntry<'blog'>, arabic: boolean) {
   type Id = CollectionEntry<'blog'>['data']['relatedServices'][number];
-  const valid = new Set<Id>(['ceramic-coating', 'paint-protection-film', 'polish', 'window-film', 'premium-car-wash', 'leather-upholstery', 'car-mats', 'graphene-coating']);
+  const valid = new Set<Id>(['ceramic-coating', 'paint-protection-film', 'polish', 'window-film', 'premium-car-wash', 'interior-deep-cleaning', 'leather-upholstery', 'car-mats', 'graphene-coating']);
   const body = entry.body || '';
   const mentioned = (await getCollection('services'))
     .filter((s) => {

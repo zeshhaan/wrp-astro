@@ -26,6 +26,7 @@ const blog = defineCollection({
 				'polish',
 				'window-film',
 				'premium-car-wash',
+				'interior-deep-cleaning',
 				'leather-upholstery',
 				'car-mats',
 				'graphene-coating',
