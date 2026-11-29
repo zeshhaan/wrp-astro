@@ -17,7 +17,22 @@ relatedServices:
 
 حول مصباح ميني كوبر الأمامي، يتبع فيلم الحماية انحناء الطلاء ثم يتجه نحو الشبك وينتهي بمحاذاة الزخرفة، وكل ذلك في مساحة صغيرة. ويختلف شكل غطاء المحرك وفتحات الصدام ومواضع الحساسات بحسب سنة الصنع والفئة. إليك كيف يتعامل فريقنا في القصيص مع هذه التفاصيل عند تركيب [فيلم حماية الطلاء](/ar/services/paint-protection-film/).
 
-نشر الاستوديو صور هذه الميني كوبر الحمراء في ١٣ أكتوبر بعد تركيب فيلم STEK Force Shield على كامل الهيكل. الصورتان والفيديو أدناه من العمل نفسه، أما صورة الغلاف فعدّلنا إطارها ليناسب عرض الصفحة.
+## شاهد خطوات تركيب الفيلم الستّ
+
+<figure class="workshop-overview" id="watch-guide">
+  <video controls playsinline preload="none" width="720" height="840" poster="/workshop-films/mini-ar.webp" aria-label="تركيب فيلم الحماية على ميني كوبر، مع شرح مكتوب بالعربية">
+    <source src="/workshop-films/mini-ar.mp4" type="video/mp4" />
+    <track kind="chapters" src="/workshop-films/mini-ar.vtt" srclang="ar" label="الخطوات" default />
+  </video>
+  <figcaption>دقيقة و٥٠ ثانية · شرح صامت من غسل الطلاء إلى فحص الحواف. <a href="https://www.instagram.com/wrp_ae/reel/Deb21oaibbS/">شاهد فيديو الورشة الأصلي بالصوت</a>.</figcaption>
+</figure>
+
+<div class="workshop-enquiry">
+  <p><strong>تفكّر في حماية طلاء الميني؟</strong> اذكر سنة الصنع وأين تقود السيارة لنساعدك في المقارنة بين حماية المقدّمة وحماية كامل الهيكل.</p>
+  <a class="st-btn st-btn--primary" href="https://wa.me/971547173000?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%20WRP%D8%8C%20%D8%A3%D9%81%D9%83%D9%91%D8%B1%20%D9%81%D9%8A%20%D8%AA%D8%B1%D9%83%D9%8A%D8%A8%20%D9%81%D9%8A%D9%84%D9%85%20STEK%20%D8%B9%D9%84%D9%89%20%D8%B3%D9%8A%D8%A7%D8%B1%D8%AA%D9%8A%20%D9%85%D9%8A%D9%86%D9%8A%20%D9%83%D9%88%D8%A8%D8%B1.%20%D9%87%D9%84%20%D9%8A%D9%85%D9%83%D9%86%D9%83%D9%85%20%D8%AA%D9%88%D8%B6%D9%8A%D8%AD%20%D8%AE%D9%8A%D8%A7%D8%B1%D8%A7%D8%AA%20%D8%AD%D9%85%D8%A7%D9%8A%D8%A9%20%D8%A7%D9%84%D9%85%D9%82%D8%AF%D9%91%D9%85%D8%A9%20%D9%88%D9%83%D8%A7%D9%85%D9%84%20%D8%A7%D9%84%D9%87%D9%8A%D9%83%D9%84%20%D9%88%D8%A3%D8%B3%D8%B9%D8%A7%D8%B1%D9%87%D9%85%D8%A7%D8%9F" target="_blank" rel="noopener">اسأل عن حماية الميني عبر واتساب</a>
+</div>
+
+نشر الاستوديو صور هذه الميني كوبر الحمراء في ١٣ أكتوبر بعد تركيب فيلم STEK Force Shield على كامل الهيكل. الصور ولقطات التركيب أدناه من العمل نفسه، أما صورة الغلاف فعدّلنا إطارها ليناسب عرض الصفحة.
 
 ## ١. تنظيف الطلاء ومجاري السقف والأختام
 
@@ -39,6 +54,20 @@ relatedServices:
 
 إذا احتاج القالب إلى شق لتخفيف الشدّ، نختار موضعاً محمياً داخل التجويف حتى لا ترتفع الزاوية لاحقاً.
 
+<figure class="workshop-detail">
+  <workshop-clip>
+    <video controls muted loop playsinline preload="none" width="540" height="960" poster="/ppf/mini-cooper/door.webp" aria-label="محاذاة الفيلم الشفاف على باب الميني">
+      <source src="/ppf/mini-cooper/door-film.webm" type="video/webm" />
+      <source src="/ppf/mini-cooper/door-film.mp4" type="video/mp4" />
+    </video>
+  </workshop-clip>
+  <figcaption>يحرّك الفنّي الفيلم الرطب حتى يحاذي حافة الباب، ثم يثبّته في موضعه.</figcaption>
+</figure>
+
+## ٥. إنهاء الحواف وأقواس العجلات
+
+نلفّ الفيلم حول الأجزاء التي يمكن الوصول إليها من حواف الغطاء والعتبات والباب الخلفي، ثم نختبر خلوص الأجزاء عند الفتح والإغلاق. وعند كسوة أقواس العجلات نُدخل الفيلم في الفجوة المناسبة بأداة مخصصة من دون تمرير شفرة على الجلدة المطاطية. ونلتزم بإرشادات الشركة المصنّعة عند استخدام الحرارة لتثبيت الحواف.
+
 <figure>
   <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0.65rem;">
     <img src="/ppf/mini-cooper/door.webp" width="576" height="1024" loading="lazy" style="width:100%;height:auto;" alt="فنّي من WRP يحاذي فيلم الحماية الشفاف على باب الميني الأحمر" />
@@ -47,23 +76,12 @@ relatedServices:
   <figcaption>لقطتان من تركيب الفيلم على ميني كوبر في WRP. في الأولى يضبط الفنّي موضع الفيلم على الباب، وفي الثانية يثبّت الحافة بمحاذاة إطار النافذة.</figcaption>
 </figure>
 
-## ٥. إنهاء الحواف وأقواس العجلات
-
-نلفّ الفيلم حول الأجزاء التي يمكن الوصول إليها من حواف الغطاء والعتبات والباب الخلفي، ثم نختبر خلوص الأجزاء عند الفتح والإغلاق. وعند كسوة أقواس العجلات نُدخل الفيلم في الفجوة المناسبة بأداة مخصصة من دون تمرير شفرة على الجلدة المطاطية. ونلتزم بإرشادات الشركة المصنّعة عند استخدام الحرارة لتثبيت الحواف.
-
 ## ٦. الفحص النهائي والعناية بعد التركيب
 
 ننظر إلى كل لوح من زوايا مختلفة بحثاً عن غبار محبوس أو رطوبة متبقية أو حافة مرتفعة. ونُري المالك أين ينتهي الفيلم ومتى يمكنه غسل السيارة. إذا بدأت زاوية بالارتفاع أثناء التثبيت، أبعد عنها تيار الماء المضغوط وأعد السيارة للفحص. يوضح [دليل أول ٣٠ يوماً بعد التركيب](/ar/blog/first-30-days-after-ppf-window-tint-ceramic-coating/) كيفية التعامل مع الغسلات الأولى.
 
 يمكن إضافة مادة حماية سيراميكية متوافقة مع الفيلم بعد التركيب بحسب التشطيب المطلوب.
 
-## شاهد تركيب الفيلم على الميني كوبر
-
-<figure>
-  <video controls playsinline preload="none" width="720" height="1280" style="display:block;width:100%;max-width:26rem;height:auto;margin-inline:auto;" poster="/ppf/mini-cooper/reel-poster.webp" aria-label="فنّيو WRP يركّبون فيلم STEK Force Shield على كامل هيكل ميني كوبر حمراء">
-    <source src="/ppf/mini-cooper/stek-force-shield.mp4" type="video/mp4" />
-  </video>
-  <figcaption>يعرض المقطع مراحل تجهيز الميني الحمراء وتثبيت الفيلم ثم السيارة بعد اكتمال التركيب. <a href="https://www.instagram.com/wrp_ae/reel/Deb21oaibbS/">شاهد المقطع الأصلي بالصوت على إنستغرام</a>.</figcaption>
-</figure>
-
 لتحديد الأجزاء التي تريد حمايتها في سيارتك، راجع [مقارنة حماية المقدمة والحماية الكاملة](/ar/blog/ppf-coverage-dubai-front-end-vs-full-body/).
+
+تريد توصية تناسب استخدامك للميني؟ <a href="https://wa.me/971547173000?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%20WRP%D8%8C%20%D8%A3%D9%81%D9%83%D9%91%D8%B1%20%D9%81%D9%8A%20%D8%AA%D8%B1%D9%83%D9%8A%D8%A8%20%D9%81%D9%8A%D9%84%D9%85%20STEK%20%D8%B9%D9%84%D9%89%20%D8%B3%D9%8A%D8%A7%D8%B1%D8%AA%D9%8A%20%D9%85%D9%8A%D9%86%D9%8A%20%D9%83%D9%88%D8%A8%D8%B1.%20%D9%87%D9%84%20%D9%8A%D9%85%D9%83%D9%86%D9%83%D9%85%20%D8%AA%D9%88%D8%B6%D9%8A%D8%AD%20%D8%AE%D9%8A%D8%A7%D8%B1%D8%A7%D8%AA%20%D8%AD%D9%85%D8%A7%D9%8A%D8%A9%20%D8%A7%D9%84%D9%85%D9%82%D8%AF%D9%91%D9%85%D8%A9%20%D9%88%D9%83%D8%A7%D9%85%D9%84%20%D8%A7%D9%84%D9%87%D9%8A%D9%83%D9%84%20%D9%88%D8%A3%D8%B3%D8%B9%D8%A7%D8%B1%D9%87%D9%85%D8%A7%D8%9F" target="_blank" rel="noopener">اسأل عن حماية الميني عبر واتساب</a>.

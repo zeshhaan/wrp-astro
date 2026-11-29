@@ -1600,6 +1600,21 @@ URL: https://wrpdetailing.ae/blog/interior-deep-detailing-process-dubai/
 
 In Dubai’s climate, your vehicle’s cabin faces fine desert sand, high humidity, UV radiation and daily wear. Over time, body oils, spilled drinks and dust settle into leather grain, fabric weaves and tight console crevices. At WRP Detailing Solutions in Al Qusais, we select the cleaning product and technique for each surface.
 
+## Watch the seven-step cabin clean
+
+<figure class="workshop-overview" id="watch-guide">
+  <video controls playsinline preload="none" width="720" height="840" poster="/workshop-films/cabin-en.webp" aria-label="Interior deep detailing with English on-screen captions">
+    <source src="/workshop-films/cabin-en.mp4" type="video/mp4" />
+    <track kind="chapters" src="/workshop-films/cabin-en.vtt" srclang="en" label="Steps" default />
+  </video>
+  <figcaption>2 min 6 sec · A silent guide with footage from two cabin cleans at WRP’s Al Qusais studio.</figcaption>
+</figure>
+
+<div class="workshop-enquiry">
+  <p><strong>Can that seat mark be cleaned?</strong> Tell us your car model and where the mark is. A photo in daylight, if you have one, helps us advise whether it needs a closer look.</p>
+  Ask about my interior on WhatsApp
+</div>
+
 WRP’s owner, certified by the International Detailing Association (IDA), trains the team. Our shelves carry leather, textile, trim and glass products from [Koch-Chemie](https://www.koch-chemie.com/en/), [CARPRO](https://carpro.global/) and [GYEON](https://gyeonusa.com/). Here is how those products fit into our [interior deep cleaning service](/services/interior-deep-cleaning/).
 
 > **Why start dry?** Sand settles in seat folds and beneath the mats. Vacuuming there first keeps the grit off the leather when we wipe it. At handover we lift the mats again to check that the carpet underneath has dried.
@@ -1612,11 +1627,31 @@ We check the leather seats, fabric upholstery, carpets, headliner, trim and remo
 
 We remove the mats and vacuum loose sand from the carpets, seat folds and under-seat tracks. Soft boar’s-hair brushes loosen grit along seams and air vents. Where there is room, we use compressed air to bring debris within reach of the vacuum. Getting the grit out first keeps it from dragging across the trim during wiping.
 
+<figure class="workshop-detail">
+  <workshop-clip>
+    <video controls muted loop playsinline preload="none" width="540" height="960" poster="/interior-detailing/seat-rails.webp" aria-label="Cabin floor and seat rails before cleaning and after fitting the mats">
+      <source src="/interior-detailing/seat-rails.webm" type="video/webm" />
+      <source src="/interior-detailing/seat-rails.mp4" type="video/mp4" />
+    </video>
+  </workshop-clip>
+  <figcaption>With the seats out for a floor-mat installation, you can see the grit along the rails. The final shot shows the cleaned floor with the new mats in place. Watch WRP’s full interior cleaning and floor-mat reel.</figcaption>
+</figure>
+
 ## 3. Material-specific chemical cleaning
 
 - **Finished leather.** We work a pH-neutral leather cleaner into the grain with a soft horsehair brush, then lift away body oils and residue.
 - **Fabric and Alcantara.** We use a textile cleaner suited to the fibres, with gentle agitation to preserve the nap.
 - **Plastics and vinyl.** We use a dedicated interior cleaner to retain the original matte finish.
+
+<figure class="workshop-detail">
+  <workshop-clip>
+    <video controls muted loop playsinline preload="none" width="540" height="960" poster="/interior-detailing/mercedes-seat.webp" aria-label="A WRP technician cleaning the front seat of a Mercedes-AMG">
+      <source src="/interior-detailing/mercedes-seat.webm" type="video/webm" />
+      <source src="/interior-detailing/mercedes-seat.mp4" type="video/mp4" />
+    </video>
+  </workshop-clip>
+  <figcaption>Watch the technician work along the side bolster, then clean the centre panel of this Mercedes-AMG front seat. Watch the full Mercedes-AMG reel on Instagram.</figcaption>
+</figure>
 
 ## 4. Controlled water extraction
 
@@ -1633,6 +1668,8 @@ Once the leather is clean, we select a compatible conditioner or protective trea
 ## 7. Final quality inspection
 
 Under inspection lighting, we check the seat tracks, cup holders, stitching and the glass once more. We feel the carpet beneath the mats and check the seats for residual moisture before handing back the keys. If a worn bolster or a permanent stain is still visible, we point it out so the owner knows which marks cleaning could address and which may need [upholstery repair](/services/leather-upholstery/).
+
+Still unsure whether your seat needs cleaning or repair? Ask about my interior on WhatsApp.
 
 ---
 
@@ -1891,7 +1928,22 @@ URL: https://wrpdetailing.ae/blog/mini-cooper-stek-ppf-installation/
 
 When a Mini Cooper rolls into our PPF studio in Al Qusais, Dubai, its compact curves present a particular installation challenge. The wheel arches, rounded headlights and short overhangs leave little room for error around the edges. Here is our step-by-step workflow for fitting STEK Force Shield [paint protection film](/services/paint-protection-film/) to the Mini, from the first prep wash to the final inspection.
 
-WRP shared this red Mini Cooper on 13 October after fitting full-body STEK Force Shield. The two installation photos and the video below come from that job. We adapted the reel’s cover image to fit the wide page header.
+## Watch the six-step fitting guide
+
+<figure class="workshop-overview" id="watch-guide">
+  <video controls playsinline preload="none" width="720" height="840" poster="/workshop-films/mini-en.webp" aria-label="Mini Cooper paint protection film installation with English on-screen captions">
+    <source src="/workshop-films/mini-en.mp4" type="video/mp4" />
+    <track kind="chapters" src="/workshop-films/mini-en.vtt" srclang="en" label="Steps" default />
+  </video>
+  <figcaption>1 min 50 sec · A silent guide from the prep wash to the final edge check. Watch WRP’s original reel with sound.</figcaption>
+</figure>
+
+<div class="workshop-enquiry">
+  <p><strong>Thinking about PPF for your Mini?</strong> Tell us the model year and where you drive. We can help you compare front-end and full-body cover.</p>
+  Ask about PPF for my Mini on WhatsApp
+</div>
+
+WRP shared this red Mini Cooper on 13 October after fitting full-body STEK Force Shield. The installation photos and footage below come from that job. We adapted the reel’s cover image to fit the wide page header.
 
 ## 1. Deep chemical decontamination
 
@@ -1913,6 +1965,20 @@ Slip solution lets the installer float the film into position before anchoring i
 
 Where the pattern needs relief, we plan its join in a sheltered recess so tension will not pull the corner up later.
 
+<figure class="workshop-detail">
+  <workshop-clip>
+    <video controls muted loop playsinline preload="none" width="540" height="960" poster="/ppf/mini-cooper/door.webp" aria-label="Aligning the clear film on the Mini Cooper door">
+      <source src="/ppf/mini-cooper/door-film.webm" type="video/webm" />
+      <source src="/ppf/mini-cooper/door-film.mp4" type="video/mp4" />
+    </video>
+  </workshop-clip>
+  <figcaption>Watch the installer move the wet film into alignment on the Mini’s door before fixing it in place.</figcaption>
+</figure>
+
+## 5. Edge wrapping, tuck-ins and post-heating
+
+We wrap accessible bonnet, sill and hatch edges, then check clearance as panels open and close. Along the wheel-arch mouldings, a tucking tool guides the film into a suitable gap without putting a blade against the rubber gasket. We finish the edges using the film maker’s guidance for heat and adhesion.
+
 <figure>
   <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0.65rem;">
     <img src="/ppf/mini-cooper/door.webp" width="576" height="1024" loading="lazy" style="width:100%;height:auto;" alt="A WRP installer aligns a clear sheet of film over the red Mini’s door" />
@@ -1921,26 +1987,15 @@ Where the pattern needs relief, we plan its join in a sheltered recess so tensio
   <figcaption>Two frames from WRP’s Mini Cooper installation. The first shows the film being positioned on the door. The second shows the installer working the edge beside the window trim.</figcaption>
 </figure>
 
-## 5. Edge wrapping, tuck-ins and post-heating
-
-We wrap accessible bonnet, sill and hatch edges, then check clearance as panels open and close. Along the wheel-arch mouldings, a tucking tool guides the film into a suitable gap without putting a blade against the rubber gasket. We finish the edges using the film maker’s guidance for heat and adhesion.
-
 ## 6. Quality control, curing and aftercare
 
 In the inspection bay we look across each panel for trapped debris, remaining moisture and lifted edges. We show the owner where the film ends and explain when to wash the car. If a corner lifts during curing, bring it back for inspection and keep pressure-washer jets away from it. Our [first 30 days after PPF guide](/blog/first-30-days-after-ppf-window-tint-ceramic-coating/) covers the early washes.
 
 A compatible ceramic sealant is an optional finishing step.
 
-## Watch the Mini Cooper installation
-
-<figure>
-  <video controls playsinline preload="none" width="720" height="1280" style="display:block;width:100%;max-width:26rem;height:auto;margin-inline:auto;" poster="/ppf/mini-cooper/reel-poster.webp" aria-label="WRP technicians fitting full-body STEK Force Shield to a red Mini Cooper">
-    <source src="/ppf/mini-cooper/stek-force-shield.mp4" type="video/mp4" />
-  </video>
-  <figcaption>WRP’s workshop reel follows the red Mini from preparation through film placement to the finished car. Watch the original reel with sound on Instagram.</figcaption>
-</figure>
-
 Deciding which panels to protect on your Mini? Our [front-end and full-body coverage comparison](/blog/ppf-coverage-dubai-front-end-vs-full-body/) explains what each option covers.
+
+Want a coverage recommendation for your Mini? Ask about PPF for my Mini on WhatsApp.
 
 ---
 
@@ -3790,6 +3845,21 @@ URL: https://wrpdetailing.ae/ar/blog/interior-deep-detailing-process-dubai/
 
 قد يبدو المقعد نظيفاً بينما تبقى حبيبات الرمل عالقة بين خيوطه. وقد يترك فنجان قهوة مسكوب حلقة على القماش رغم تسرّب جزء من السائل إلى السجاد تحته. في استوديو WRP بالقصيص نسأل أولاً عن موضع الانسكاب وما استُخدم لتنظيفه، ثم نختار المعالجة المناسبة لكل خامة.
 
+## شاهد خطوات تنظيف المقصورة السبع
+
+<figure class="workshop-overview" id="watch-guide">
+  <video controls playsinline preload="none" width="720" height="840" poster="/workshop-films/cabin-ar.webp" aria-label="دليل تنظيف المقصورة مع شرح مكتوب بالعربية">
+    <source src="/workshop-films/cabin-ar.mp4" type="video/mp4" />
+    <track kind="chapters" src="/workshop-films/cabin-ar.vtt" srclang="ar" label="الخطوات" default />
+  </video>
+  <figcaption>دقيقتان و٦ ثوانٍ · شرح صامت يتضمّن لقطات من تنظيف مقصورتين في ورشة WRP بالقصيص.</figcaption>
+</figure>
+
+<div class="workshop-enquiry">
+  <p><strong>هل يمكن تنظيف هذه البقعة عن المقعد؟</strong> اذكر طراز السيارة وموضع البقعة. إن توفرت لديك صورة في ضوء النهار، فهي تساعدنا في تحديد الحاجة إلى فحص أقرب.</p>
+  اسأل عن تنظيف مقصورتك عبر واتساب
+</div>
+
 يدرّب مالك الاستوديو، الحاصل على اعتماد الجمعية الدولية للعناية التفصيلية بالسيارات (IDA)، فريق العمل. ونختار من منتجات [Koch-Chemie](https://www.koch-chemie.com/en/) و[CARPRO](https://carpro.global/) و[GYEON](https://gyeonusa.com/) ما يلائم الجلد أو القماش أو الزجاج. هكذا تسير [خدمة التنظيف الداخلي العميق](/ar/services/interior-deep-cleaning/) لدينا.
 
 > **لماذا نبدأ بالتنظيف الجاف؟** تتجمع حبيبات الرمل في ثنيات المقاعد وتحت الدعاسات. شفطها أولاً يمنع انتقالها إلى الجلد عند المسح. وفي نهاية العمل نرفع الدعاسات مرة أخرى للتأكد من جفاف السجاد تحتها.
@@ -3802,11 +3872,31 @@ URL: https://wrpdetailing.ae/ar/blog/interior-deep-detailing-process-dubai/
 
 نرفع الدعاسات ونشفط الرمل من السجاد وثنيات المقاعد والمجاري المعدنية تحتها. ونستخدم فرشاً ناعمة لفك الغبار من الدرزات وفتحات التكييف، والهواء المضغوط لإخراجه من الزوايا التي يصعب الوصول إليها. إزالة الحبيبات وهي جافة تمنع جرّها على الزخارف عند المسح.
 
+<figure class="workshop-detail">
+  <workshop-clip>
+    <video controls muted loop playsinline preload="none" width="540" height="960" poster="/interior-detailing/seat-rails.webp" aria-label="أرضية المقصورة حول مجاري المقاعد قبل التنظيف وبعده">
+      <source src="/interior-detailing/seat-rails.webm" type="video/webm" />
+      <source src="/interior-detailing/seat-rails.mp4" type="video/mp4" />
+    </video>
+  </workshop-clip>
+  <figcaption>أثناء تركيب دعاسات جديدة، كشف رفع المقاعد عن الحصى والأوساخ المتجمّعة على طول المجاري. تُظهر اللقطات الموضع قبل التنظيف ثم الأرضية بعد تركيب الدعاسات. شاهد فيديو WRP الكامل عن تنظيف المقصورة وتركيب الدعاسات.</figcaption>
+</figure>
+
 ## ٣. اختيار المنظف بحسب السطح
 
 - **الجلد ذو الطبقة الواقية.** نستخدم له منظفاً متعادل الحموضة وفرشاة ناعمة من شعر الخيل لإزالة زيوت الجسم من النقشة.
 - **القماش والألكانتارا.** ننظفهما برفق حفاظاً على الوبر.
 - **البلاستيك والفينيل.** نختار منظفات تحافظ على مظهرهما المطفي الأصلي.
+
+<figure class="workshop-detail">
+  <workshop-clip>
+    <video controls muted loop playsinline preload="none" width="540" height="960" poster="/interior-detailing/mercedes-seat.webp" aria-label="فنّي من WRP ينظّف مسند مقعد مرسيدس AMG">
+      <source src="/interior-detailing/mercedes-seat.webm" type="video/webm" />
+      <source src="/interior-detailing/mercedes-seat.mp4" type="video/mp4" />
+    </video>
+  </workshop-clip>
+  <figcaption>ينظّف الفنّي جانب مسند الظهر ثم الجزء الأوسط من المقعد الأمامي في مرسيدس AMG. شاهد فيديو مرسيدس AMG الكامل على إنستغرام.</figcaption>
+</figure>
 
 ## ٤. استخلاص الأوساخ من الأقمشة
 
@@ -3823,6 +3913,8 @@ URL: https://wrpdetailing.ae/ar/blog/interior-deep-detailing-process-dubai/
 ## ٧. الفحص والتجفيف قبل التسليم
 
 نعيد فحص مجاري المقاعد وحاملات الأكواب والدرزات والزجاج تحت إضاءة الفحص. ونتأكد باللمس من جفاف المقاعد والسجاد تحت الدعاسات. إذا بقي أثر تآكل أو صبغة دائمة، نوضّح لصاحب السيارة ما عالجه التنظيف وما قد يحتاج إلى [إصلاح في التنجيد](/ar/services/leather-upholstery/).
+
+ما زلت تتساءل إذا كان المقعد يحتاج إلى تنظيف أو إصلاح؟ اسأل عن تنظيف مقصورتك عبر واتساب.
 
 ---
 
@@ -4083,7 +4175,22 @@ URL: https://wrpdetailing.ae/ar/blog/mini-cooper-stek-ppf-installation/
 
 حول مصباح ميني كوبر الأمامي، يتبع فيلم الحماية انحناء الطلاء ثم يتجه نحو الشبك وينتهي بمحاذاة الزخرفة، وكل ذلك في مساحة صغيرة. ويختلف شكل غطاء المحرك وفتحات الصدام ومواضع الحساسات بحسب سنة الصنع والفئة. إليك كيف يتعامل فريقنا في القصيص مع هذه التفاصيل عند تركيب [فيلم حماية الطلاء](/ar/services/paint-protection-film/).
 
-نشر الاستوديو صور هذه الميني كوبر الحمراء في ١٣ أكتوبر بعد تركيب فيلم STEK Force Shield على كامل الهيكل. الصورتان والفيديو أدناه من العمل نفسه، أما صورة الغلاف فعدّلنا إطارها ليناسب عرض الصفحة.
+## شاهد خطوات تركيب الفيلم الستّ
+
+<figure class="workshop-overview" id="watch-guide">
+  <video controls playsinline preload="none" width="720" height="840" poster="/workshop-films/mini-ar.webp" aria-label="تركيب فيلم الحماية على ميني كوبر، مع شرح مكتوب بالعربية">
+    <source src="/workshop-films/mini-ar.mp4" type="video/mp4" />
+    <track kind="chapters" src="/workshop-films/mini-ar.vtt" srclang="ar" label="الخطوات" default />
+  </video>
+  <figcaption>دقيقة و٥٠ ثانية · شرح صامت من غسل الطلاء إلى فحص الحواف. شاهد فيديو الورشة الأصلي بالصوت.</figcaption>
+</figure>
+
+<div class="workshop-enquiry">
+  <p><strong>تفكّر في حماية طلاء الميني؟</strong> اذكر سنة الصنع وأين تقود السيارة لنساعدك في المقارنة بين حماية المقدّمة وحماية كامل الهيكل.</p>
+  اسأل عن حماية الميني عبر واتساب
+</div>
+
+نشر الاستوديو صور هذه الميني كوبر الحمراء في ١٣ أكتوبر بعد تركيب فيلم STEK Force Shield على كامل الهيكل. الصور ولقطات التركيب أدناه من العمل نفسه، أما صورة الغلاف فعدّلنا إطارها ليناسب عرض الصفحة.
 
 ## ١. تنظيف الطلاء ومجاري السقف والأختام
 
@@ -4105,6 +4212,20 @@ URL: https://wrpdetailing.ae/ar/blog/mini-cooper-stek-ppf-installation/
 
 إذا احتاج القالب إلى شق لتخفيف الشدّ، نختار موضعاً محمياً داخل التجويف حتى لا ترتفع الزاوية لاحقاً.
 
+<figure class="workshop-detail">
+  <workshop-clip>
+    <video controls muted loop playsinline preload="none" width="540" height="960" poster="/ppf/mini-cooper/door.webp" aria-label="محاذاة الفيلم الشفاف على باب الميني">
+      <source src="/ppf/mini-cooper/door-film.webm" type="video/webm" />
+      <source src="/ppf/mini-cooper/door-film.mp4" type="video/mp4" />
+    </video>
+  </workshop-clip>
+  <figcaption>يحرّك الفنّي الفيلم الرطب حتى يحاذي حافة الباب، ثم يثبّته في موضعه.</figcaption>
+</figure>
+
+## ٥. إنهاء الحواف وأقواس العجلات
+
+نلفّ الفيلم حول الأجزاء التي يمكن الوصول إليها من حواف الغطاء والعتبات والباب الخلفي، ثم نختبر خلوص الأجزاء عند الفتح والإغلاق. وعند كسوة أقواس العجلات نُدخل الفيلم في الفجوة المناسبة بأداة مخصصة من دون تمرير شفرة على الجلدة المطاطية. ونلتزم بإرشادات الشركة المصنّعة عند استخدام الحرارة لتثبيت الحواف.
+
 <figure>
   <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0.65rem;">
     <img src="/ppf/mini-cooper/door.webp" width="576" height="1024" loading="lazy" style="width:100%;height:auto;" alt="فنّي من WRP يحاذي فيلم الحماية الشفاف على باب الميني الأحمر" />
@@ -4113,26 +4234,15 @@ URL: https://wrpdetailing.ae/ar/blog/mini-cooper-stek-ppf-installation/
   <figcaption>لقطتان من تركيب الفيلم على ميني كوبر في WRP. في الأولى يضبط الفنّي موضع الفيلم على الباب، وفي الثانية يثبّت الحافة بمحاذاة إطار النافذة.</figcaption>
 </figure>
 
-## ٥. إنهاء الحواف وأقواس العجلات
-
-نلفّ الفيلم حول الأجزاء التي يمكن الوصول إليها من حواف الغطاء والعتبات والباب الخلفي، ثم نختبر خلوص الأجزاء عند الفتح والإغلاق. وعند كسوة أقواس العجلات نُدخل الفيلم في الفجوة المناسبة بأداة مخصصة من دون تمرير شفرة على الجلدة المطاطية. ونلتزم بإرشادات الشركة المصنّعة عند استخدام الحرارة لتثبيت الحواف.
-
 ## ٦. الفحص النهائي والعناية بعد التركيب
 
 ننظر إلى كل لوح من زوايا مختلفة بحثاً عن غبار محبوس أو رطوبة متبقية أو حافة مرتفعة. ونُري المالك أين ينتهي الفيلم ومتى يمكنه غسل السيارة. إذا بدأت زاوية بالارتفاع أثناء التثبيت، أبعد عنها تيار الماء المضغوط وأعد السيارة للفحص. يوضح [دليل أول ٣٠ يوماً بعد التركيب](/ar/blog/first-30-days-after-ppf-window-tint-ceramic-coating/) كيفية التعامل مع الغسلات الأولى.
 
 يمكن إضافة مادة حماية سيراميكية متوافقة مع الفيلم بعد التركيب بحسب التشطيب المطلوب.
 
-## شاهد تركيب الفيلم على الميني كوبر
-
-<figure>
-  <video controls playsinline preload="none" width="720" height="1280" style="display:block;width:100%;max-width:26rem;height:auto;margin-inline:auto;" poster="/ppf/mini-cooper/reel-poster.webp" aria-label="فنّيو WRP يركّبون فيلم STEK Force Shield على كامل هيكل ميني كوبر حمراء">
-    <source src="/ppf/mini-cooper/stek-force-shield.mp4" type="video/mp4" />
-  </video>
-  <figcaption>يعرض المقطع مراحل تجهيز الميني الحمراء وتثبيت الفيلم ثم السيارة بعد اكتمال التركيب. شاهد المقطع الأصلي بالصوت على إنستغرام.</figcaption>
-</figure>
-
 لتحديد الأجزاء التي تريد حمايتها في سيارتك، راجع [مقارنة حماية المقدمة والحماية الكاملة](/ar/blog/ppf-coverage-dubai-front-end-vs-full-body/).
+
+تريد توصية تناسب استخدامك للميني؟ اسأل عن حماية الميني عبر واتساب.
 
 ---
 

@@ -18,6 +18,21 @@ relatedServices:
 
 قد يبدو المقعد نظيفاً بينما تبقى حبيبات الرمل عالقة بين خيوطه. وقد يترك فنجان قهوة مسكوب حلقة على القماش رغم تسرّب جزء من السائل إلى السجاد تحته. في استوديو WRP بالقصيص نسأل أولاً عن موضع الانسكاب وما استُخدم لتنظيفه، ثم نختار المعالجة المناسبة لكل خامة.
 
+## شاهد خطوات تنظيف المقصورة السبع
+
+<figure class="workshop-overview" id="watch-guide">
+  <video controls playsinline preload="none" width="720" height="840" poster="/workshop-films/cabin-ar.webp" aria-label="دليل تنظيف المقصورة مع شرح مكتوب بالعربية">
+    <source src="/workshop-films/cabin-ar.mp4" type="video/mp4" />
+    <track kind="chapters" src="/workshop-films/cabin-ar.vtt" srclang="ar" label="الخطوات" default />
+  </video>
+  <figcaption>دقيقتان و٦ ثوانٍ · شرح صامت يتضمّن لقطات من تنظيف مقصورتين في ورشة WRP بالقصيص.</figcaption>
+</figure>
+
+<div class="workshop-enquiry">
+  <p><strong>هل يمكن تنظيف هذه البقعة عن المقعد؟</strong> اذكر طراز السيارة وموضع البقعة. إن توفرت لديك صورة في ضوء النهار، فهي تساعدنا في تحديد الحاجة إلى فحص أقرب.</p>
+  <a class="st-btn st-btn--primary" href="https://wa.me/971547173000?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%20WRP%D8%8C%20%D8%A3%D9%88%D8%AF%20%D8%A7%D9%84%D8%A7%D8%B3%D8%AA%D9%81%D8%B3%D8%A7%D8%B1%20%D8%B9%D9%86%20%D8%A7%D9%84%D8%AA%D9%86%D8%B8%D9%8A%D9%81%20%D8%A7%D9%84%D8%B9%D9%85%D9%8A%D9%82%20%D9%84%D9%85%D9%82%D8%B5%D9%88%D8%B1%D8%A9%20%D8%B3%D9%8A%D8%A7%D8%B1%D8%AA%D9%8A.%20%D9%87%D9%84%20%D9%8A%D9%85%D9%83%D9%86%D9%83%D9%85%20%D9%85%D8%B3%D8%A7%D8%B9%D8%AF%D8%AA%D9%8A%20%D9%81%D9%8A%20%D8%AA%D9%82%D9%8A%D9%8A%D9%85%20%D8%A8%D9%82%D8%B9%D8%A9%20%D9%88%D8%A7%D8%AE%D8%AA%D9%8A%D8%A7%D8%B1%20%D8%A7%D9%84%D8%AE%D8%AF%D9%85%D8%A9%20%D8%A7%D9%84%D9%85%D9%86%D8%A7%D8%B3%D8%A8%D8%A9%D8%9F" target="_blank" rel="noopener">اسأل عن تنظيف مقصورتك عبر واتساب</a>
+</div>
+
 يدرّب مالك الاستوديو، الحاصل على اعتماد الجمعية الدولية للعناية التفصيلية بالسيارات (IDA)، فريق العمل. ونختار من منتجات [Koch-Chemie](https://www.koch-chemie.com/en/) و[CARPRO](https://carpro.global/) و[GYEON](https://gyeonusa.com/) ما يلائم الجلد أو القماش أو الزجاج. هكذا تسير [خدمة التنظيف الداخلي العميق](/ar/services/interior-deep-cleaning/) لدينا.
 
 > **لماذا نبدأ بالتنظيف الجاف؟** تتجمع حبيبات الرمل في ثنيات المقاعد وتحت الدعاسات. شفطها أولاً يمنع انتقالها إلى الجلد عند المسح. وفي نهاية العمل نرفع الدعاسات مرة أخرى للتأكد من جفاف السجاد تحتها.
@@ -30,11 +45,31 @@ relatedServices:
 
 نرفع الدعاسات ونشفط الرمل من السجاد وثنيات المقاعد والمجاري المعدنية تحتها. ونستخدم فرشاً ناعمة لفك الغبار من الدرزات وفتحات التكييف، والهواء المضغوط لإخراجه من الزوايا التي يصعب الوصول إليها. إزالة الحبيبات وهي جافة تمنع جرّها على الزخارف عند المسح.
 
+<figure class="workshop-detail">
+  <workshop-clip>
+    <video controls muted loop playsinline preload="none" width="540" height="960" poster="/interior-detailing/seat-rails.webp" aria-label="أرضية المقصورة حول مجاري المقاعد قبل التنظيف وبعده">
+      <source src="/interior-detailing/seat-rails.webm" type="video/webm" />
+      <source src="/interior-detailing/seat-rails.mp4" type="video/mp4" />
+    </video>
+  </workshop-clip>
+  <figcaption>أثناء تركيب دعاسات جديدة، كشف رفع المقاعد عن الحصى والأوساخ المتجمّعة على طول المجاري. تُظهر اللقطات الموضع قبل التنظيف ثم الأرضية بعد تركيب الدعاسات. <a href="https://www.instagram.com/wrp_ae/reel/DfRyC9FCuv2/">شاهد فيديو WRP الكامل عن تنظيف المقصورة وتركيب الدعاسات</a>.</figcaption>
+</figure>
+
 ## ٣. اختيار المنظف بحسب السطح
 
 - **الجلد ذو الطبقة الواقية.** نستخدم له منظفاً متعادل الحموضة وفرشاة ناعمة من شعر الخيل لإزالة زيوت الجسم من النقشة.
 - **القماش والألكانتارا.** ننظفهما برفق حفاظاً على الوبر.
 - **البلاستيك والفينيل.** نختار منظفات تحافظ على مظهرهما المطفي الأصلي.
+
+<figure class="workshop-detail">
+  <workshop-clip>
+    <video controls muted loop playsinline preload="none" width="540" height="960" poster="/interior-detailing/mercedes-seat.webp" aria-label="فنّي من WRP ينظّف مسند مقعد مرسيدس AMG">
+      <source src="/interior-detailing/mercedes-seat.webm" type="video/webm" />
+      <source src="/interior-detailing/mercedes-seat.mp4" type="video/mp4" />
+    </video>
+  </workshop-clip>
+  <figcaption>ينظّف الفنّي جانب مسند الظهر ثم الجزء الأوسط من المقعد الأمامي في مرسيدس AMG. <a href="https://www.instagram.com/wrp_ae/reel/DfpBF0ZidjL/">شاهد فيديو مرسيدس AMG الكامل على إنستغرام</a>.</figcaption>
+</figure>
 
 ## ٤. استخلاص الأوساخ من الأقمشة
 
@@ -51,3 +86,5 @@ relatedServices:
 ## ٧. الفحص والتجفيف قبل التسليم
 
 نعيد فحص مجاري المقاعد وحاملات الأكواب والدرزات والزجاج تحت إضاءة الفحص. ونتأكد باللمس من جفاف المقاعد والسجاد تحت الدعاسات. إذا بقي أثر تآكل أو صبغة دائمة، نوضّح لصاحب السيارة ما عالجه التنظيف وما قد يحتاج إلى [إصلاح في التنجيد](/ar/services/leather-upholstery/).
+
+ما زلت تتساءل إذا كان المقعد يحتاج إلى تنظيف أو إصلاح؟ <a href="https://wa.me/971547173000?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%20WRP%D8%8C%20%D8%A3%D9%88%D8%AF%20%D8%A7%D9%84%D8%A7%D8%B3%D8%AA%D9%81%D8%B3%D8%A7%D8%B1%20%D8%B9%D9%86%20%D8%A7%D9%84%D8%AA%D9%86%D8%B8%D9%8A%D9%81%20%D8%A7%D9%84%D8%B9%D9%85%D9%8A%D9%82%20%D9%84%D9%85%D9%82%D8%B5%D9%88%D8%B1%D8%A9%20%D8%B3%D9%8A%D8%A7%D8%B1%D8%AA%D9%8A.%20%D9%87%D9%84%20%D9%8A%D9%85%D9%83%D9%86%D9%83%D9%85%20%D9%85%D8%B3%D8%A7%D8%B9%D8%AF%D8%AA%D9%8A%20%D9%81%D9%8A%20%D8%AA%D9%82%D9%8A%D9%8A%D9%85%20%D8%A8%D9%82%D8%B9%D8%A9%20%D9%88%D8%A7%D8%AE%D8%AA%D9%8A%D8%A7%D8%B1%20%D8%A7%D9%84%D8%AE%D8%AF%D9%85%D8%A9%20%D8%A7%D9%84%D9%85%D9%86%D8%A7%D8%B3%D8%A8%D8%A9%D8%9F" target="_blank" rel="noopener">اسأل عن تنظيف مقصورتك عبر واتساب</a>.

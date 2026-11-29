@@ -188,6 +188,10 @@ const heroBase = heroImage ? heroImage.replace(/\.(jpe?g|png|webp|avif)$/, '') :
   {relatedServices && relatedServices.length > 0 && <ReviewQuote serviceSlug={relatedServices[0]} locale={locale} />}
 </StudioPage>
 
+<script>
+  import './workshopClip';
+</script>
+
 <style>
   .bp__head {
     --st-accent: var(--st-white); /* dark surface */
@@ -437,6 +441,37 @@ const heroBase = heroImage ? heroImage.replace(/\.(jpe?g|png|webp|avif)$/, '') :
   .bp__content :global(img) {
     max-inline-size: 100%;
     block-size: auto;
+  }
+  .bp__content :global(.workshop-enquiry) {
+    max-inline-size: 35rem;
+    margin: 1.25rem auto 2.5rem;
+    text-align: center;
+  }
+  .bp__content :global(.workshop-enquiry .st-btn) {
+    margin-block-start: 0.75rem;
+    color: var(--st-white);
+    text-decoration: none;
+    min-block-size: 44px;
+    max-inline-size: 100%;
+    white-space: normal;
+  }
+  .bp__content :global(.workshop-overview),
+  .bp__content :global(.workshop-detail) {
+    margin-inline: auto;
+    max-inline-size: 29rem;
+  }
+  .bp__content :global(.workshop-detail) {
+    max-inline-size: 22.5rem;
+  }
+  .bp__content :global(workshop-clip),
+  .bp__content :global(:is(.workshop-overview, .workshop-detail) video) {
+    display: block;
+    width: 100%;
+  }
+  .bp__content :global(:is(.workshop-overview, .workshop-detail) video) {
+    height: auto;
+    border-radius: 12px;
+    background: #111;
   }
   .bp__content :global(figcaption) {
     margin-block-start: 0.5rem;

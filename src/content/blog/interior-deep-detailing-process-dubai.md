@@ -17,6 +17,21 @@ relatedServices:
 
 In Dubai’s climate, your vehicle’s cabin faces fine desert sand, high humidity, UV radiation and daily wear. Over time, body oils, spilled drinks and dust settle into leather grain, fabric weaves and tight console crevices. At WRP Detailing Solutions in Al Qusais, we select the cleaning product and technique for each surface.
 
+## Watch the seven-step cabin clean
+
+<figure class="workshop-overview" id="watch-guide">
+  <video controls playsinline preload="none" width="720" height="840" poster="/workshop-films/cabin-en.webp" aria-label="Interior deep detailing with English on-screen captions">
+    <source src="/workshop-films/cabin-en.mp4" type="video/mp4" />
+    <track kind="chapters" src="/workshop-films/cabin-en.vtt" srclang="en" label="Steps" default />
+  </video>
+  <figcaption>2 min 6 sec · A silent guide with footage from two cabin cleans at WRP’s Al Qusais studio.</figcaption>
+</figure>
+
+<div class="workshop-enquiry">
+  <p><strong>Can that seat mark be cleaned?</strong> Tell us your car model and where the mark is. A photo in daylight, if you have one, helps us advise whether it needs a closer look.</p>
+  <a class="st-btn st-btn--primary" href="https://wa.me/971547173000?text=Hi%20WRP%2C%20I%E2%80%99d%20like%20advice%20on%20deep%20cleaning%20my%20car%E2%80%99s%20interior.%20Can%20you%20help%20me%20assess%20a%20mark%20and%20recommend%20the%20right%20service%3F" target="_blank" rel="noopener">Ask about my interior on WhatsApp</a>
+</div>
+
 WRP’s owner, certified by the International Detailing Association (IDA), trains the team. Our shelves carry leather, textile, trim and glass products from [Koch-Chemie](https://www.koch-chemie.com/en/), [CARPRO](https://carpro.global/) and [GYEON](https://gyeonusa.com/). Here is how those products fit into our [interior deep cleaning service](/services/interior-deep-cleaning/).
 
 > **Why start dry?** Sand settles in seat folds and beneath the mats. Vacuuming there first keeps the grit off the leather when we wipe it. At handover we lift the mats again to check that the carpet underneath has dried.
@@ -29,11 +44,31 @@ We check the leather seats, fabric upholstery, carpets, headliner, trim and remo
 
 We remove the mats and vacuum loose sand from the carpets, seat folds and under-seat tracks. Soft boar’s-hair brushes loosen grit along seams and air vents. Where there is room, we use compressed air to bring debris within reach of the vacuum. Getting the grit out first keeps it from dragging across the trim during wiping.
 
+<figure class="workshop-detail">
+  <workshop-clip>
+    <video controls muted loop playsinline preload="none" width="540" height="960" poster="/interior-detailing/seat-rails.webp" aria-label="Cabin floor and seat rails before cleaning and after fitting the mats">
+      <source src="/interior-detailing/seat-rails.webm" type="video/webm" />
+      <source src="/interior-detailing/seat-rails.mp4" type="video/mp4" />
+    </video>
+  </workshop-clip>
+  <figcaption>With the seats out for a floor-mat installation, you can see the grit along the rails. The final shot shows the cleaned floor with the new mats in place. <a href="https://www.instagram.com/wrp_ae/reel/DfRyC9FCuv2/">Watch WRP’s full interior cleaning and floor-mat reel</a>.</figcaption>
+</figure>
+
 ## 3. Material-specific chemical cleaning
 
 - **Finished leather.** We work a pH-neutral leather cleaner into the grain with a soft horsehair brush, then lift away body oils and residue.
 - **Fabric and Alcantara.** We use a textile cleaner suited to the fibres, with gentle agitation to preserve the nap.
 - **Plastics and vinyl.** We use a dedicated interior cleaner to retain the original matte finish.
+
+<figure class="workshop-detail">
+  <workshop-clip>
+    <video controls muted loop playsinline preload="none" width="540" height="960" poster="/interior-detailing/mercedes-seat.webp" aria-label="A WRP technician cleaning the front seat of a Mercedes-AMG">
+      <source src="/interior-detailing/mercedes-seat.webm" type="video/webm" />
+      <source src="/interior-detailing/mercedes-seat.mp4" type="video/mp4" />
+    </video>
+  </workshop-clip>
+  <figcaption>Watch the technician work along the side bolster, then clean the centre panel of this Mercedes-AMG front seat. <a href="https://www.instagram.com/wrp_ae/reel/DfpBF0ZidjL/">Watch the full Mercedes-AMG reel on Instagram</a>.</figcaption>
+</figure>
 
 ## 4. Controlled water extraction
 
@@ -50,3 +85,5 @@ Once the leather is clean, we select a compatible conditioner or protective trea
 ## 7. Final quality inspection
 
 Under inspection lighting, we check the seat tracks, cup holders, stitching and the glass once more. We feel the carpet beneath the mats and check the seats for residual moisture before handing back the keys. If a worn bolster or a permanent stain is still visible, we point it out so the owner knows which marks cleaning could address and which may need [upholstery repair](/services/leather-upholstery/).
+
+Still unsure whether your seat needs cleaning or repair? <a href="https://wa.me/971547173000?text=Hi%20WRP%2C%20I%E2%80%99d%20like%20advice%20on%20deep%20cleaning%20my%20car%E2%80%99s%20interior.%20Can%20you%20help%20me%20assess%20a%20mark%20and%20recommend%20the%20right%20service%3F" target="_blank" rel="noopener">Ask about my interior on WhatsApp</a>.
