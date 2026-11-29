@@ -17,7 +17,7 @@ relatedServices:
   - paint-protection-film
 ---
 
-When a Mini Cooper rolls into our PPF studio in Al Qusais, Dubai, its compact curves present a particular installation challenge. The wheel arches, rounded headlights and short overhangs leave little room for error around the edges. Here is our step-by-step workflow for fitting STEK Force Shield [paint protection film](/services/paint-protection-film/) to the Mini, from the first prep wash to the final inspection.
+When a Mini Cooper rolls into our PPF studio in Al Qusais, Dubai, its compact curves present a particular installation challenge. The wheel arches, rounded headlights and short overhangs leave little room for error around the edges. On this red Mini, we fitted STEK Force Shield [paint protection film](/services/paint-protection-film/) to the full body.
 
 ## Watch the six-step fitting guide
 
@@ -33,8 +33,6 @@ When a Mini Cooper rolls into our PPF studio in Al Qusais, Dubai, its compact cu
   <p><strong>Thinking about PPF for your Mini?</strong> Tell us the model year and where you drive. We can help you compare front-end and full-body cover.</p>
   <a class="st-btn st-btn--primary" href="https://wa.me/971547173000?text=Hi%20WRP%2C%20I%E2%80%99m%20considering%20STEK%20PPF%20for%20my%20Mini%20Cooper.%20Could%20you%20advise%20on%20front-end%20or%20full-body%20coverage%20and%20pricing%3F" target="_blank" rel="noopener">Ask about PPF for my Mini on WhatsApp</a>
 </div>
-
-WRP shared this red Mini Cooper on 13 October after fitting full-body STEK Force Shield. The installation photos and footage below come from that job. We adapted the reel’s cover image to fit the wide page header.
 
 ## 1. Deep chemical decontamination
 
