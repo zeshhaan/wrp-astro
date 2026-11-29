@@ -10,7 +10,9 @@
  * Cards answer to their own width (container queries), so the same card works
  * in this three-up row and anywhere narrower.
  */
-import Picture from '../../../shared/Picture.astro';
+import ServiceCardImage from '../../ServiceCardImage.astro';
+import { serviceCards } from '../../content';
+import { serviceCardsAr } from '../../contentAr';
 import Icon from '../../Icon.astro';
 import { localizeUrl } from '@/i18n/utils';
 import { getBaseSlug, getLocalizedServices } from '@/i18n/content';
@@ -25,15 +27,24 @@ interface Props {
 
 const { currentService, serviceIds, locale = 'en', link = (href: string) => href } = Astro.props;
 const related = Boolean(serviceIds);
+const cards = locale === 'ar' ? serviceCardsAr : serviceCards;
 const others = (await getLocalizedServices(locale))
   .filter((s) => (serviceIds ? serviceIds.includes(getBaseSlug(s.id)) : getBaseSlug(s.id) !== currentService))
   .slice(0, 3)
-  .map((s) => ({
-    name: s.data.title,
-    slug: getBaseSlug(s.id),
-    description: s.data.description,
-    image: s.data.heroImage.replace(/\.(jpe?g|png|webp)$/i, ''),
-  }));
+  .map((s) => {
+    const slug = getBaseSlug(s.id);
+    const card = cards.find((c) => c.key === slug);
+    return {
+      name: s.data.title,
+      slug,
+      description: s.data.description,
+      photo: card ?? {
+        image: s.data.heroImage.replace(/\.(jpe?g|png|webp)$/i, ''),
+        alt: s.data.title,
+        widths: [480, 800],
+      },
+    };
+  });
 ---
 
 {others.length > 0 && (
@@ -48,11 +59,12 @@ const others = (await getLocalizedServices(locale))
         others.map((s) => (
           <li class="sc__item">
             <article class="sc__card">
-              <div class="sc__media">
-                <Picture base={s.image} alt={s.name} sizes="(min-width: 60rem) 30vw, (min-width: 40rem) 50vw, 100vw" widths={[480, 800]} width={800} height={600} />
-                <h3 class="sc__name">{s.name}</h3>
-              </div>
+              <ServiceCardImage
+                {...s.photo}
+                sizes="(min-width: 80rem) 25rem, (min-width: 64rem) 32vw, (min-width: 40rem) 50vw, calc(100vw - 2rem)"
+              />
               <div class="sc__body">
+                <h3 class="sc__name">{s.name}</h3>
                 <p class="sc__desc">{s.description}</p>
                 <a class="sc__link" href={link(localizeUrl(`/services/${s.slug}/`, locale))}>
                   {t(locale, 'common.learnMore').toUpperCase()} <Icon name="arrow-right" size={16} class="sc__arrow" />
@@ -89,31 +101,7 @@ const others = (await getLocalizedServices(locale))
     background: var(--st-card-dark);
     border-block-end: 3px solid var(--st-accent);
   }
-  .sc__media {
-    position: relative;
-    aspect-ratio: 4 / 3;
-    overflow: hidden;
-  }
-  .sc__media :global(img) {
-    inline-size: 100%;
-    block-size: 100%;
-    object-fit: cover;
-    transition: transform 0.6s;
-  }
-  .sc__card:hover .sc__media :global(img) {
-    transform: scale(1.05);
-  }
-  .sc__media::after {
-    content: '';
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(to top, rgb(12 13 15 / 0.85), transparent 60%);
-  }
   .sc__name {
-    position: absolute;
-    inset-inline: 1.25rem;
-    inset-block-end: 1rem;
-    z-index: 1;
     font-family: var(--st-head-font);
     font-weight: 600;
     font-size: 1.5rem;
@@ -159,20 +147,13 @@ const others = (await getLocalizedServices(locale))
   /* A wide card (a row of one or two) puts the photo beside the text. */
   @container (min-width: 34rem) {
     .sc__card {
-      flex-direction: row;
-    }
-    .sc__media {
-      flex: 0 0 48%;
-      aspect-ratio: auto;
+      --service-photo-ratio: auto;
+      display: grid;
+      grid-template-columns: 48% 1fr;
       min-block-size: 16rem;
     }
     .sc__body {
       padding: 1.75rem;
-    }
-  }
-  @media (prefers-reduced-motion: reduce) {
-    .sc__media :global(img) {
-      transition: none;
     }
   }
 </style>

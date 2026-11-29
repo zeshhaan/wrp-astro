@@ -20,8 +20,10 @@ export type Card = {
   linkLabel: string;
   image: string;
   alt: string;
-  width: number;
-  height: number;
+  /** CSS object-position for the subject in a landscape card. */
+  focus?: string;
+  widths?: number[];
+  wideImage?: { base: string; widths: number[] };
 };
 
 const bySlug = (slug: string) => services.find((s) => s.slug === slug) as Service;
@@ -38,8 +40,6 @@ const fromService = (slug: string, over: Partial<Card> = {}): Card => {
     linkLabel: `Learn more about ${s.name}`,
     image: s.image,
     alt: s.imageAlt,
-    width: 1200,
-    height: 1600,
     ...over,
   };
 };
@@ -59,14 +59,26 @@ export const serviceCards: Card[] = [
     name: 'Body Polishing & Paint Correction',
     line: 'A 20-step decontamination wash, paint correction and a protective sealant wax.',
     linkLabel: 'Learn more about paint correction and polish',
+    widths: [480, 800, 1000],
   }),
-  fromService('borophene-coating'),
-  fromService('interior-deep-cleaning'),
+  fromService('borophene-coating', {
+    image: '/service-photos/audi-q8-borophene',
+    alt: 'Workshop lights reflected in the blue paint of an Audi Q8 after borophene coating',
+    focus: '50% 45%',
+    widths: [480, 540],
+    wideImage: { base: '/service-photos/audi-q8-borophene-wide', widths: [480, 624] },
+  }),
+  fromService('interior-deep-cleaning', {
+    image: '/service-photos/cleaning-mercedes-seat',
+    alt: 'A gloved technician cleaning the black insert of a two-tone Mercedes-AMG seat',
+    widths: [480, 720],
+  }),
   fromService('vehicle-wrapping'),
   fromService('ceramic-coating', {
     line: 'Hydrophobic nano-ceramic glass layer providing ultra-high gloss, chemical resistance, and effortless maintenance washing.',
-    width: 1179,
-    height: 2091,
+    image: '/service-photos/coating-applicator',
+    alt: 'A gloved hand moving a coating applicator across glossy black paint',
+    focus: '57% 45%',
   }),
   {
     key: 'detailing',
@@ -76,29 +88,25 @@ export const serviceCards: Card[] = [
     from: 300,
     href: '/services/premium-car-wash/',
     linkLabel: 'Learn more about detailing levels',
-    image: '/portfolio/black-lexus-lx-570-showroom',
-    alt: 'Black Lexus LX 570 after a Level 3 detail at WRP',
-    width: 1200,
-    height: 1269,
+    image: '/portfolio/team-detailing-black-lexus-hood',
+    alt: 'Two WRP technicians detailing a black Lexus with the bonnet open',
+    focus: '50% 90%',
   },
   fromService('leather-upholstery', {
     line: 'Leather replacement, seat restoration and custom stitching for seats, headliners, door panels and dashboards.',
-    width: 1199,
-    height: 800,
   }),
   // "Window Tinting" on the card for the homepage keyword; the service itself stays "Window Film".
   fromService('window-film', {
     name: 'Window Tinting',
     line: 'Up to 98% infrared rejection, at least 99% UV block and up to six years of warranty.',
     linkLabel: 'Learn more about window tinting',
-    width: 1024,
-    height: 1024,
+    focus: '50% 68%',
   }),
   fromService('premium-car-wash', {
     line: 'Three hand-wash levels for sedans and SUVs. Levels 2 and 3 add ceramic sealant protection.',
     image: '/portfolio/team-washing-subaru-sti-foam',
     alt: 'WRP team hand washing a blue Subaru WRX STI covered in foam',
-    height: 1471,
+    focus: '50% 83%',
   }),
   {
     key: 'wrap',
@@ -108,12 +116,10 @@ export const serviceCards: Card[] = [
     from: null,
     href: '/contact-us/',
     linkLabel: 'Ask about wrap and styling',
-    image: '/review-images/sujith_prasad_2',
-    alt: 'The WRP logo wall above two cars in the studio',
-    width: 1200,
-    height: 900,
+    image: '/review-images/a_khalid_2',
+    alt: 'Close-up of the matte black bonnet wrap against the original white bodywork',
   },
-  // No service page yet, so the card goes to the contact form. Placeholder studio photo until there is one of tint work.
+  // An illustrative installation image. Enquiries go to the contact form.
   {
     key: 'architectural-tint',
     name: 'Home Window Tint or Architectural Glass Tint',
@@ -122,10 +128,8 @@ export const serviceCards: Card[] = [
     from: null,
     href: '/contact-us/',
     linkLabel: 'Ask about home and architectural glass tint',
-    image: '/review-images/tariq_murad_2',
-    alt: 'Glass-walled mezzanine lounge above the WRP studio bays',
-    width: 1200,
-    height: 900,
+    image: '/service-photos/architectural-window-film',
+    alt: 'Illustration of an installer smoothing solar film onto a residential window with a squeegee',
   },
 ];
 

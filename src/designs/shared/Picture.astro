@@ -5,6 +5,7 @@
  */
 interface Props {
   base: string;
+  artDirection?: { base: string; widths: number[]; media: string };
   alt: string;
   sizes?: string;
   widths?: number[];
@@ -18,6 +19,7 @@ interface Props {
 }
 const {
   base,
+  artDirection,
   alt,
   sizes = '100vw',
   widths = [480, 800, 1200],
@@ -29,11 +31,14 @@ const {
   imgClass,
   style,
 } = Astro.props;
-const set = (ext: string) => widths.map((w) => `${base}-${w}w.${ext} ${w}w`).join(', ');
+const set = (ext: string, path = base, candidates = widths) => candidates.map((w) => `${path}-${w}w.${ext} ${w}w`).join(', ');
 const fallback = `${base}-${widths.includes(800) ? 800 : widths[widths.length - 1]}w.webp`;
 ---
 
 <picture class={className} style={style}>
+  {artDirection && ['avif', 'webp'].map((ext) => (
+    <source media={artDirection.media} type={`image/${ext}`} srcset={set(ext, artDirection.base, artDirection.widths)} {sizes} />
+  ))}
   <source type="image/avif" srcset={set('avif')} sizes={sizes} />
   <source type="image/webp" srcset={set('webp')} sizes={sizes} />
   <img

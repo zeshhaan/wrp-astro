@@ -61,8 +61,8 @@ async function makeVariant(inputPath, outputPath, { format, quality, width, rota
 /**
  * Generate responsive WebP + AVIF variants for a single source image.
  */
-async function optimizeImage(inputPath, outputDir, baseName, { skipWebpSizes = [], rotate = false } = {}) {
-  for (const size of SIZES) {
+async function optimizeImage(inputPath, outputDir, baseName, { skipWebpSizes = [], rotate = false, sizes = SIZES } = {}) {
+  for (const size of sizes) {
     if (!skipWebpSizes.includes(size.suffix)) {
       await makeVariant(inputPath, join(outputDir, `${baseName}-${size.suffix}.webp`), {
         format: 'webp', quality: WEBP_QUALITY, width: size.width, rotate,
@@ -202,6 +202,18 @@ async function main() {
     }
   } catch {
     console.log('  ⏭️  No ppf directory found, skipping');
+  }
+
+  // Card-only artwork includes portrait reel stills narrower than 800px.
+  const cardSources = 'assets-src/service-photos';
+  const cardOutput = 'public/service-photos';
+  await mkdir(cardOutput, { recursive: true });
+  for (const file of (await readdir(cardSources)).filter((file) => file.endsWith('.jpg'))) {
+    const inputPath = join(cardSources, file);
+    const { width } = await sharp(inputPath).metadata();
+    const widths = [...new Set(SIZES.map((size) => Math.min(size.width, width)))];
+    const sizes = widths.map((w) => ({ width: w, suffix: `${w}w` }));
+    await optimizeImage(inputPath, cardOutput, parse(file).name, { sizes });
   }
 
   console.log(`\n✨ Done! Generated ${totalGenerated} new variant(s), skipped ${totalSkipped} existing.`);
