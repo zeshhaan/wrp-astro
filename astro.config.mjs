@@ -73,6 +73,7 @@ export default defineConfig({
     },
     mdx(),
     sitemap({
+      filter: (url) => !['/credits', '/ar/credits'].includes(new URL(url).pathname.replace(/\/$/, '')),
       customPages: [
         'https://wrpdetailing.ae/llms.txt',
         'https://wrpdetailing.ae/llms-full.txt',

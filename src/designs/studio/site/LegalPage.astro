@@ -83,7 +83,13 @@ const page = pages[`${slug}/${locale}` as keyof typeof pages];
 const { Body } = page;
 ---
 
-<StudioPage title={page.title} description={page.description} locale={locale} livePath={localizeUrl(`/${slug}/`, locale)}>
+<StudioPage
+  title={page.title}
+  description={page.description}
+  locale={locale}
+  livePath={localizeUrl(`/${slug}/`, locale)}
+  noindex={slug === 'credits'}
+>
   <section class="lg-hero">
     <div class="st-wrap lg-hero__inner">
       <Breadcrumbs crumbs={trail(locale, [...page.crumbs], ['/', page.crumbPath])} link={link} />
