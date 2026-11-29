@@ -10,6 +10,9 @@ tags:
   - seat cleaning
 author: WRP Detailing Studio
 heroImage: /leather-care-hero.jpg
+socialImage:
+  src: /og/blog/interior-deep-detailing-process-dubai.jpg
+  alt: "A WRP technician cleans a two-tone Mercedes-AMG seat, alongside a view of the car’s dashboard and centre console."
 relatedServices:
   - interior-deep-cleaning
   - leather-upholstery

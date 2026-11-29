@@ -11,6 +11,9 @@ tags:
   - تنظيف المقاعد
 author: WRP Detailing Studio
 heroImage: /leather-care-hero.jpg
+socialImage:
+  src: /og/blog/interior-deep-detailing-process-dubai.jpg
+  alt: "فنّي من WRP ينظّف مقعد مرسيدس AMG بلونين، وإلى جانبه لقطة للوحة القيادة والكونسول الوسطي في السيارة نفسها."
 relatedServices:
   - interior-deep-cleaning
   - leather-upholstery

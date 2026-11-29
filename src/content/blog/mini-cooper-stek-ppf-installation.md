@@ -10,6 +10,9 @@ tags:
   - STEK Force Shield
 author: WRP Detailing Studio
 heroImage: /ppf/mini-cooper/mini-cooper-hero.jpg
+socialImage:
+  src: /og/blog/mini-cooper-stek-ppf-installation.jpg
+  alt: "Front view of the red Mini Cooper fitted with STEK Force Shield paint protection film at WRP in Dubai."
 relatedServices:
   - paint-protection-film
 ---

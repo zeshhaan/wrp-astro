@@ -11,6 +11,7 @@ const blog = defineCollection({
 			pubDate: z.coerce.date(),
 			updatedDate: z.coerce.date().optional(),
 			heroImage: z.string().optional(),
+			socialImage: z.object({ src: z.string(), alt: z.string() }).optional(),
 			category: z.enum(['guide', 'news', 'update', 'event', 'listicle']).default('guide'),
 			tags: z.array(z.string()).default([]),
 			author: z.string().default('WRP Detailing Solutions'),

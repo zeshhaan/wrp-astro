@@ -39,6 +39,7 @@ interface Props {
   description: string;
   locale?: Locale;
   ogImage?: string;
+  ogImageAlt?: string;
   noindex?: boolean;
   ogType?: 'website' | 'article';
   publishedTime?: string | Date;
@@ -71,6 +72,7 @@ const {
   description,
   locale = 'en',
   ogImage,
+  ogImageAlt = title,
   noindex = false,
   ogType = 'website',
   publishedTime,
@@ -177,7 +179,7 @@ const altHref = lab(alternatePath);
       openGraph={{
         basic: { title, type: ogType, image: ogImageURL, url: canonicalURL },
         optional: { description, siteName: 'WRP Detailing Studio', locale: ogLocale },
-        image: { alt: title, ...(isGeneratedCard ? { width: 1200, height: 630 } : {}), type: 'image/jpeg' },
+        image: { alt: ogImageAlt, ...(isGeneratedCard ? { width: 1200, height: 630 } : {}), type: 'image/jpeg' },
       }}
       twitter={{
         card: 'summary_large_image',
@@ -186,7 +188,7 @@ const altHref = lab(alternatePath);
         title,
         description,
         image: ogImageURL,
-        imageAlt: title,
+        imageAlt: ogImageAlt,
       }}
       extend={{ link: extendLinks, meta: extendMeta }}
     />
