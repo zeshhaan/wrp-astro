@@ -27,7 +27,7 @@ In Dubai’s climate, your vehicle’s cabin faces fine desert sand, high humidi
     <source src="/workshop-films/cabin-en.mp4" type="video/mp4" />
     <track kind="chapters" src="/workshop-films/cabin-en.vtt" srclang="en" label="Steps" default />
   </video>
-  <figcaption>2 min 6 sec · A silent guide with footage from two cabin cleans at WRP’s Al Qusais studio.</figcaption>
+  <figcaption>2 min 6 sec · Silent video with captions.</figcaption>
 </figure>
 
 <div class="workshop-enquiry">
@@ -54,7 +54,7 @@ We remove the mats and vacuum loose sand from the carpets, seat folds and under-
       <source src="/interior-detailing/seat-rails.mp4" type="video/mp4" />
     </video>
   </workshop-clip>
-  <figcaption>With the seats out for a floor-mat installation, you can see the grit along the rails. The final shot shows the cleaned floor with the new mats in place. <a href="https://www.instagram.com/wrp_ae/reel/DfRyC9FCuv2/">Watch WRP’s full interior cleaning and floor-mat reel</a>.</figcaption>
+  <figcaption>With the seats out for a floor-mat installation, you can see the grit along the rails. <a href="https://www.instagram.com/wrp_ae/reel/DfRyC9FCuv2/">Watch WRP’s full interior cleaning and floor-mat reel</a>.</figcaption>
 </figure>
 
 ## 3. Material-specific chemical cleaning
