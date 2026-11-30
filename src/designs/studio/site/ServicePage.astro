@@ -795,6 +795,8 @@ const quoteHref = heroForm ? '#quote' : studioQuoteHref(locale);
 
   /* Comparison table. */
   .cmp__scroll {
+    /* Keep the cells' visually hidden labels inside the horizontal scroller. */
+    position: relative;
     overflow-x: auto;
     border: 1px solid var(--st-line-light);
   }
