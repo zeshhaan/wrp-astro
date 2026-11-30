@@ -2,7 +2,7 @@
 title: "Paint Protection Film vs. Ceramic Coating: Which Does Your Car Need?"
 description: "A side-by-side comparison of PPF and ceramic coating - protection level, cost, longevity, and when to choose one, the other, or both."
 pubDate: 2026-02-05
-updatedDate: 2026-03-16
+updatedDate: 2026-11-30
 category: guide
 tags:
   - ppf
@@ -60,14 +60,12 @@ Both products enhance your car's appearance, but differently.
 
 **PPF** is available in gloss (virtually invisible) and matte finishes. High-quality film from brands like XPEL and SunTek is nearly undetectable once installed. It maintains the factory paint's original look while adding a subtle depth.
 
-**Ceramic coating** creates a glossy, glass-like finish that intensifies your paint's colour and depth. The "wet look" is one of the main aesthetic reasons owners choose ceramic coating. If you love that just-detailed showroom shine, ceramic coating delivers it permanently.
+**Ceramic coating** brings out the gloss of the existing paint. Fine swirls still show through, so inspect the paint under a light before deciding whether to have it polished.
 
 ### Longevity
 
 - **PPF**: 7-10 years with proper care. Premium films come with manufacturer warranties.
-- **Ceramic coating**: 3-5 years for professional-grade products. Consumer products last 6-12 months.
-
-PPF lasts longer, but both products are long-term investments compared to wax (weeks) or sealants (months).
+- **Ceramic coating.** WRP uses borophene. Ask for the expected life of the product on your quote and the care it needs. If the quote includes a warranty, check who provides it, what it covers and how long it runs.
 
 ### Cost
 
@@ -77,7 +75,7 @@ In Dubai, typical pricing:
 |---------|----------|-------------|
 | PPF | Full front (bumper, hood, fenders, mirrors) | AED 4,000-8,000 |
 | PPF | Full body | AED 12,000-25,000+ |
-| Ceramic coating | Full body | AED 1,500-8,000 |
+| WRP ceramic coating | Paintwork | From AED 1,399 |
 
 PPF is significantly more expensive because it's a physical product that requires skilled, labour-intensive installation. Ceramic coating is applied as a liquid, making it faster and less material-intensive.
 
@@ -111,7 +109,7 @@ Ceramic coating is the right choice if:
 - **Your car is mainly exposed to environmental threats** -- UV, dust, hard water, and bird droppings rather than rock chips.
 - **You're on a tighter budget** -- Ceramic coating delivers impressive protection at a lower price point than full-body PPF.
 
-See [WRP's ceramic coating packages](/services/ceramic-coating/) for our range of coating systems.
+WRP uses borophene for its [ceramic coating service](/services/ceramic-coating/). Ask for polishing, glass and wheels to be itemised when comparing quotes.
 
 ---
 
