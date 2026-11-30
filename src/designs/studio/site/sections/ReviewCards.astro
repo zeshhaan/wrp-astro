@@ -1,7 +1,7 @@
 ---
 /**
- * Google reviews for one service, as Studio review cards in a masonry of
- * columns. Studio version of src/components/reviews/ServiceReviews.astro: the
+ * Google reviews for one service, as responsive Studio review cards.
+ * Studio version of src/components/reviews/ServiceReviews.astro: the
  * same reviews (getReviewsForService, first 6), heading, rating line and
  * "see all" link. Long reviews show the first 300 characters with Read more.
  */
@@ -29,7 +29,7 @@ const MAX = 300;
 
 {
   reviews.length > 0 && (
-    <section class="rc st-section st-white" aria-labelledby="rc-title">
+    <section id="customer-reviews" class="rc st-section st-white" aria-labelledby="rc-title">
       <div class="st-wrap">
         <header class="st-head st-head--center">
           <p class="rc__rating">
@@ -89,25 +89,17 @@ const MAX = 300;
     color: var(--st-accent-deep);
   }
   .rc__list {
-    columns: 1;
-    column-gap: 1rem;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
     margin: 0;
     padding: 0;
     list-style: none;
   }
-  @media (min-width: 40rem) {
-    .rc__list {
-      columns: 2;
-    }
-  }
-  @media (min-width: 64rem) {
-    .rc__list {
-      columns: 3;
-    }
-  }
   .rc__item {
-    break-inside: avoid;
-    margin-block-end: 1rem;
+    flex: 1 1 25rem;
+    min-inline-size: 0;
+    container: service-review / inline-size;
   }
   .rc__all {
     display: flex;

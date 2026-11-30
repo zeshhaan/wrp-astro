@@ -97,6 +97,9 @@ const images = photos === 'all' ? r.localImages : photos === 'first' ? r.localIm
     color: var(--st-ink);
     border-block-end: 3px solid var(--st-accent);
   }
+  .rv:not(:has(.rv__photos)) {
+    grid-template-rows: auto 1fr auto;
+  }
   .rv--white {
     background: var(--st-white);
   }
@@ -115,6 +118,27 @@ const images = photos === 'all' ? r.localImages : photos === 'first' ? r.localIm
     inline-size: 100%;
     aspect-ratio: 4 / 3;
     object-fit: cover;
+  }
+  /* A wide service card has room for the photo beside its review. */
+  @container service-review (min-width: 32rem) {
+    .rv:has(.rv__photos) {
+      grid-template-columns: minmax(0, 3fr) minmax(0, 5fr);
+      grid-template-rows: auto 1fr auto;
+      align-content: stretch;
+      column-gap: 1.5rem;
+      min-block-size: clamp(11rem, 23cqi, 17rem);
+    }
+    .rv__photos {
+      grid-area: 1 / 1 / span 3;
+      position: relative;
+      margin-block: -1.5rem;
+      margin-inline: -1.5rem 0;
+    }
+    .rv__photo {
+      position: absolute;
+      inset: 0;
+      block-size: 100%;
+    }
   }
   .rv__strip {
     display: grid;

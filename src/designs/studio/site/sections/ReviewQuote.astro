@@ -27,7 +27,7 @@ const initials = review?.reviewerName.split(' ').map((n) => n[0]).join('').toUpp
 
 {
   review && (
-    <section class:list={['rq st-section st-black', photos.length === 0 && 'rq--solo']}>
+    <section id="featured-review" class:list={['rq st-section st-black', photos.length === 0 && 'rq--solo']}>
       <div class="st-wrap rq__grid">
         {photos.length > 0 && (
           <div class="rq__photos" data-rq-photos>
@@ -106,9 +106,8 @@ const initials = review?.reviewerName.split(' ').map((n) => n[0]).join('').toUpp
     }
   }
   .rq--solo .rq__grid {
-    grid-template-columns: 1fr;
-    max-inline-size: 48rem;
-    margin-inline: auto;
+    grid-template-columns: minmax(0, 48rem);
+    justify-content: center;
     text-align: center;
   }
   .rq__photos {
@@ -161,6 +160,7 @@ const initials = review?.reviewerName.split(' ').map((n) => n[0]).join('').toUpp
     position: relative;
     display: grid;
     place-items: center;
+    flex: none;
     inline-size: 2.5rem;
     block-size: 2.5rem;
     border-radius: 50%;

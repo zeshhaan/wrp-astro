@@ -793,6 +793,7 @@ const quoteHref = heroForm ? '#quote' : studioQuoteHref(locale);
 
   /* Comparison table. */
   .cmp__scroll {
+    position: relative; /* Keep absolute screen-reader labels inside the scroll region. */
     overflow-x: auto;
     border: 1px solid var(--st-line-light);
   }
