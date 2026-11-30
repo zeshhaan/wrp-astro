@@ -2,6 +2,7 @@
 title: "STEK vs Avery Dennison PPF: Which Is Better for Your Vehicle?"
 description: "Choosing between STEK vs Avery Dennison PPF? Compare self-healing tech, gloss finishes, and 10-year warranties to find the best paint protection film today."
 pubDate: 2026-08-06
+updatedDate: 2026-11-30
 category: guide
 tags:
   - stek ppf
@@ -64,6 +65,8 @@ STEK has built its identity almost entirely around protective film innovation, w
 - **ForceShield Gloss:** premium 8.0 mil clear impact protection with heat-activated self-healing and a hydrophobic topcoat, backed by a 10-year warranty. Best for daily drivers.
 - **ForceShield Matte:** a smooth satin-matte look while shielding against stone chips and scratches, also backed by a 10-year warranty.
 - **ForceShield Air:** full color-change protection using 8.0 mil real TPU rather than vinyl, with self-healing, air-release adhesive, and a 10-year warranty.
+
+On a full-body installation in Dubai, we used STEK Force Shield on a red Mini Cooper. See [how the installer aligned the film at the Mini’s door trim](/blog/mini-cooper-stek-ppf-installation/#door-film-edge).
 
 ### Avery Dennison Supreme Series
 

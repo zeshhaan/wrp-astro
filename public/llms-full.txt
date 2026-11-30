@@ -1490,7 +1490,19 @@ Preserve your factory paint and protect your investment right from the showroom.
 > Follow a cabin clean at WRP in Al Qusais, from removing sand in the seat tracks to extracting carpets, treating leather and checking the cabin before handover.
 URL: https://wrpdetailing.ae/blog/interior-deep-detailing-process-dubai/
 
-In Dubai’s climate, your vehicle’s cabin faces fine desert sand, high humidity, UV radiation and daily wear. Over time, body oils, spilled drinks and dust settle into leather grain, fabric weaves and tight console crevices. At WRP Detailing Solutions in Al Qusais, we select the cleaning product and technique for each surface.
+<h2 id="sand-in-seat-rails">Why is there still sand under the seat after vacuuming?</h2>
+
+The mat lifts out, but grit can sit in the carpet alongside the seat rails, beyond the reach of a quick pass with the vacuum. At WRP we start there with the carpet dry, loosening the grit with a soft brush and vacuuming it up before cleaning the surrounding trim. In this job the seats were already out for a floor-mat installation, which gives a clear view of the rails.
+
+<figure class="workshop-detail">
+  <workshop-clip>
+    <video controls muted loop playsinline preload="none" width="540" height="960" poster="/interior-detailing/seat-rails.webp" aria-label="Cabin floor and seat rails before cleaning and after fitting the mats">
+      <source src="/interior-detailing/seat-rails.webm" type="video/webm" />
+      <source src="/interior-detailing/seat-rails.mp4" type="video/mp4" />
+    </video>
+  </workshop-clip>
+  <figcaption>The clip shows the exposed floor and seat rails, then the fitted mats. Watch WRP’s full interior cleaning and floor-mat reel.</figcaption>
+</figure>
 
 ## Watch the seven-step cabin clean
 
@@ -1518,16 +1530,6 @@ We check the leather seats, fabric upholstery, carpets, headliner, trim and remo
 ## 2. Thorough dry vacuuming and crevice agitation
 
 We remove the mats and vacuum loose sand from the carpets, seat folds and under-seat tracks. Soft boar’s-hair brushes loosen grit along seams and air vents. Where there is room, we use compressed air to bring debris within reach of the vacuum. Getting the grit out first keeps it from dragging across the trim during wiping.
-
-<figure class="workshop-detail">
-  <workshop-clip>
-    <video controls muted loop playsinline preload="none" width="540" height="960" poster="/interior-detailing/seat-rails.webp" aria-label="Cabin floor and seat rails before cleaning and after fitting the mats">
-      <source src="/interior-detailing/seat-rails.webm" type="video/webm" />
-      <source src="/interior-detailing/seat-rails.mp4" type="video/mp4" />
-    </video>
-  </workshop-clip>
-  <figcaption>With the seats out for a floor-mat installation, you can see the grit along the rails. Watch WRP’s full interior cleaning and floor-mat reel.</figcaption>
-</figure>
 
 ## 3. Material-specific chemical cleaning
 
@@ -1777,6 +1779,8 @@ Book professional care when you notice:
 
 If the surface colour is worn through on a bolster or a seam has split, another clean will not restore it. Photograph the damage in daylight and ask about [WRP’s upholstery repair and replacement options](/services/leather-upholstery/) before buying a stronger cleaner.
 
+If the mats look clean but grit is still collecting under the seats, [our workshop clip shows where sand settles along the seat rails](/blog/interior-deep-detailing-process-dubai/#sand-in-seat-rails).
+
 ---
 
 ## Common Mistakes to Avoid
@@ -1818,7 +1822,15 @@ If your interior needs a reset, start with [Leather & Upholstery Care](/services
 > See how WRP fits STEK Force Shield around a Mini Cooper’s rounded headlights, bonnet, wheel arches and hatch, from paint preparation to the final edge check.
 URL: https://wrpdetailing.ae/blog/mini-cooper-stek-ppf-installation/
 
-When a Mini Cooper rolls into our PPF studio in Al Qusais, Dubai, its compact curves present a particular installation challenge. The wheel arches, rounded headlights and short overhangs leave little room for error around the edges. On this red Mini, we fitted STEK Force Shield [paint protection film](/services/paint-protection-film/) to the full body.
+Look at the black trim below the window of this red Mini Cooper. The clear film has to follow that line across the door. At our Al Qusais workshop we positioned the sheet while it was still wet, then finished the edge against the trim. These two frames are from the full-body [STEK Force Shield paint protection film installation](/services/paint-protection-film/).
+
+<figure id="door-film-edge">
+  <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0.65rem;">
+    <img src="/ppf/mini-cooper/door.webp" width="576" height="1024" loading="lazy" style="width:100%;height:auto;" alt="A WRP installer aligns a clear sheet of film over the red Mini’s door" />
+    <img src="/ppf/mini-cooper/edge.webp" width="576" height="1024" loading="lazy" style="width:100%;height:auto;" alt="Gloved hands finish the clear film beside the black window trim" />
+  </div>
+  <figcaption>The installer aligns the wet film across the door first. The close-up shows where the film meets the black window trim and the installer presses the edge into place.</figcaption>
+</figure>
 
 ## Watch the six-step fitting guide
 
@@ -1870,14 +1882,6 @@ Where the pattern needs relief, we plan its join in a sheltered recess so tensio
 
 We wrap accessible bonnet, sill and hatch edges, then check clearance as panels open and close. Along the wheel-arch mouldings, a tucking tool guides the film into a suitable gap without putting a blade against the rubber gasket. We finish the edges using the film maker’s guidance for heat and adhesion.
 
-<figure>
-  <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0.65rem;">
-    <img src="/ppf/mini-cooper/door.webp" width="576" height="1024" loading="lazy" style="width:100%;height:auto;" alt="A WRP installer aligns a clear sheet of film over the red Mini’s door" />
-    <img src="/ppf/mini-cooper/edge.webp" width="576" height="1024" loading="lazy" style="width:100%;height:auto;" alt="Gloved hands finish the clear film beside the black window trim" />
-  </div>
-  <figcaption>Two frames from WRP’s Mini Cooper installation. The first shows the film being positioned on the door. The second shows the installer working the edge beside the window trim.</figcaption>
-</figure>
-
 ## 6. Quality control, curing and aftercare
 
 In the inspection bay we look across each panel for trapped debris, remaining moisture and lifted edges. We show the owner where the film ends and explain when to wash the car. If a corner lifts during curing, bring it back for inspection and keep pressure-washer jets away from it. Our [first 30 days after PPF guide](/blog/first-30-days-after-ppf-window-tint-ceramic-coating/) covers the early washes.
@@ -1890,16 +1894,12 @@ Want a coverage recommendation for your Mini? Ask about PPF for my Mini on Whats
 
 ---
 
-## Is Paint Protection Film Worth It in Dubai? Costs, Benefits & Real Results
+## Is Paint Protection Film Worth It in Dubai? Costs and Coverage
 
-> A practical look at PPF in Dubai - real costs, how it handles the UAE climate, self-healing technology, and whether the investment pays off.
+> Compare WRP’s starting price, the panels included in a PPF quote and the repairs you would actually pay for when choosing coverage in Dubai.
 URL: https://wrpdetailing.ae/blog/paint-protection-film-dubai/
 
-You've probably noticed the conversation around paint protection film (PPF) growing louder in Dubai's automotive community. Supercar owners swear by it. Detailing shops push it. But with prices ranging from a few thousand to over twenty thousand dirhams, is PPF genuinely worth the investment -- or is it an expensive upsell?
-
-> **Short answer:** For anyone driving regularly on UAE roads with a car worth protecting, PPF pays for itself. A full front package costs less than the paint repairs it prevents over 5 years.
-
-Let's look at the real costs, the real protection, and the real results in Dubai's demanding environment.
+A full-front paint protection film (PPF) package covers the panels that take most of the stone chips on a motorway commute. Full-body coverage also puts film on the doors and rear panels. Which one is worth paying for depends on where your own car picks up marks and whether you would repair them.
 
 ---
 
@@ -1943,54 +1943,15 @@ Tight multi-storey car parks, trolleys in supermarket lots, and careless door op
 
 ---
 
-## Real Costs: What You'll Pay
+## What to compare in a Dubai PPF quote
 
-PPF pricing in Dubai depends on coverage, vehicle size, and film brand. Here's what to expect:
+WRP’s [PPF service starts at AED 5,999](/services/paint-protection-film/). Ask for the price for your make, model and chosen film. A useful written quote names the film and finish, lists each panel, and says whether paint preparation and edge wrapping are included.
 
-### Coverage Options
+Use the [front-end and full-body coverage diagrams](/blog/ppf-coverage-dubai-front-end-vs-full-body/) alongside the quote. If a chip on the bonnet is your main concern, check whether film covers the whole bonnet or only its leading edge. If most marks are on the doors, compare the additional cost of covering those panels.
 
-| Package | Sedan/Coupe | SUV/4x4 |
-|---------|-------------|---------|
-| **High-Impact** (front bumper, partial hood, mirrors, door edges) | AED 3,500-5,000 | AED 4,500-6,500 |
-| **Full Front** (full bumper, hood, fenders, mirrors, headlights) | AED 5,500-8,000 | AED 7,000-10,000 |
-| **Full Body** | AED 12,000-18,000 | AED 16,000-25,000+ |
+### Will the film pay for itself over five years?
 
-**Supercars and exotics** (Porsche, Lamborghini, McLaren): AED 20,000-35,000+ for full body.
-
-> **Watch out for bargain quotes.** Prices significantly below these ranges often mean inferior film, inexperienced installers, or both -- and you'll see the difference within a year.
-
-### What Drives the Price
-
-- **Film quality**: Premium brands cost more but last longer and look better
-- **Vehicle complexity**: Cars with complex curves, body lines, and recessed panels require more skill and time
-- **Coverage area**: Full body is labour-intensive -- a skilled installer may spend 3-5 full days on a single car
-- **Paint condition**: If paint correction is needed before installation, this adds cost but ensures a flawless finish under the film
-
----
-
-## The Investment Calculation
-
-Let's do the maths for a common scenario: a Range Rover owner in Dubai.
-
-### Without PPF (over 5 years)
-
-| Expense | Cost |
-|---------|------|
-| 3-4 bumper resprays from stone chips | AED 4,000-8,000 |
-| Hood respray | AED 2,000-3,000 |
-| Lost resale value from visible paint damage | AED 5,000-15,000 |
-| **Total potential cost** | **AED 11,000-26,000** |
-
-### With PPF (full front package)
-
-| Expense | Cost |
-|---------|------|
-| One-time installation | AED 7,000-10,000 |
-| Film replacement after 7-10 years | Included in lifespan |
-| Paint condition at resale | Factory-perfect |
-| **Total cost** | **AED 7,000-10,000** |
-
-> **The verdict:** PPF costs less than the damage it prevents. For high-value vehicles, the calculus is even more compelling -- a single panel respray on a Porsche or Mercedes can exceed AED 5,000.
+Start with a repair you would actually choose to pay for. If you usually leave small chips alone, installing film adds an upfront cost in exchange for keeping more of the original finish. If you would repaint a marked bumper, get a local body-shop estimate for that bumper and compare it with the price of protecting it. Include the cost of replacing damaged film if that happens during your ownership. Future chips and the eventual sale price are uncertain.
 
 ---
 
@@ -2035,23 +1996,17 @@ On a well-installed job, PPF is virtually invisible. You might notice it at very
 
 ### "What if it gets damaged?"
 
-Individual panels can be removed and replaced without affecting the rest of the car. This is far cheaper and faster than repainting.
+An installer can often replace the film on one panel. Ask for an inspection first so you know whether the impact also reached the paint underneath.
 
-### "Does it affect the paint underneath?"
+### How does paint condition affect removal?
 
-No. When removed (even after years), the paint underneath is in the same condition as the day the film was applied. This is one of PPF's greatest value propositions for resale.
+Tell the installer about any resprayed panels or loose clear coat before fitting or removing film. The condition of the underlying finish matters when the film comes off.
 
 ---
 
 ## Who Should Get PPF?
 
-PPF makes the most financial sense if:
-
-- **You drive on UAE highways regularly** -- The front of your car is a target for road debris
-- **You own a premium or luxury vehicle** -- The higher the car's value, the more paint damage costs to repair
-- **You plan to keep the car for 3+ years** -- The longer you own it, the more value PPF delivers
-- **You lease your vehicle** -- Returning a lease car with stone chips means penalties. PPF prevents them entirely
-- **You care about resale value** -- Chip-free, factory-perfect paint commands a premium on the used market
+Look at the panels you would like to keep in their current condition. A motorway commuter may prioritise the bonnet and front bumper. Someone who regularly finds scuffs on the doors may value wider coverage. If you lease, read the return conditions and check with the leasing company before fitting film.
 
 ---
 
@@ -2091,6 +2046,11 @@ A good film brand matters. But choosing the right coverage map matters first.
 
 ## What "Front-End PPF" Usually Includes
 
+<figure>
+  <img src="/ppf/coverage/half-body.png" width="607" height="434" loading="lazy" alt="Front-end coverage shown in red across the bumper, bonnet and front wings" />
+  <figcaption>Front-end coverage. Red marks the main painted panels. Confirm mirrors and lights individually on your quote.</figcaption>
+</figure>
+
 Most front-end packages include:
 
 - full front bumper
@@ -2114,6 +2074,11 @@ See [WRP's Paint Protection Film (PPF) service](/services/paint-protection-film/
 
 ## What "Full-Body PPF" Adds
 
+<figure>
+  <img src="/ppf/coverage/full-body.png" width="589" height="436" loading="lazy" alt="Full-body coverage shown in red on the front, doors and rear panels" />
+  <figcaption>Full-body coverage extends to the doors, rear wings and rear bumper. See where the film ends on the door of a Mini Cooper we wrapped.</figcaption>
+</figure>
+
 Full-body coverage extends protection to:
 
 - doors
@@ -2135,7 +2100,7 @@ This is less about one single rock chip event and more about preserving overall 
 | Highway chip protection | Strong (front zones) | Strong (all zones) |
 | Parking/scuff protection on sides | Limited | Better |
 | Long-term paint uniformity | Good | Best |
-| Resale paint narrative | Good | Excellent |
+| Rear bumper | Outside the standard front package | Usually included. Check the written quote. |
 | Best for | Daily drivers, balanced budget | Premium cars, long ownership plans |
 
 ---
@@ -2525,6 +2490,8 @@ STEK has built its identity almost entirely around protective film innovation, w
 - **ForceShield Gloss:** premium 8.0 mil clear impact protection with heat-activated self-healing and a hydrophobic topcoat, backed by a 10-year warranty. Best for daily drivers.
 - **ForceShield Matte:** a smooth satin-matte look while shielding against stone chips and scratches, also backed by a 10-year warranty.
 - **ForceShield Air:** full color-change protection using 8.0 mil real TPU rather than vinyl, with self-healing, air-release adhesive, and a 10-year warranty.
+
+On a full-body installation in Dubai, we used STEK Force Shield on a red Mini Cooper. See [how the installer aligned the film at the Mini’s door trim](/blog/mini-cooper-stek-ppf-installation/#door-film-edge).
 
 ### Avery Dennison Supreme Series
 
@@ -3734,7 +3701,19 @@ URL: https://wrpdetailing.ae/ar/blog/golf-gti-ppf-installation/
 > من حبيبات الرمل في مجاري المقاعد إلى البقع في السجاد، تعرّف إلى طريقة فريق WRP في القصيص لتنظيف الأقمشة والجلد وتجفيف المقصورة قبل التسليم.
 URL: https://wrpdetailing.ae/ar/blog/interior-deep-detailing-process-dubai/
 
-قد يبدو المقعد نظيفاً بينما تبقى حبيبات الرمل عالقة بين خيوطه. وقد يترك فنجان قهوة مسكوب حلقة على القماش رغم تسرّب جزء من السائل إلى السجاد تحته. في استوديو WRP بالقصيص نسأل أولاً عن موضع الانسكاب وما استُخدم لتنظيفه، ثم نختار المعالجة المناسبة لكل خامة.
+<h2 id="sand-in-seat-rails">لماذا يبقى الرمل تحت المقعد بعد التنظيف بالمكنسة؟</h2>
+
+يمكن رفع الدعّاسة بسهولة، لكن الرمل يعلق في السجاد بمحاذاة مجاري المقعد، حيث يصعب الوصول إليه بتمرير المكنسة سريعاً. في WRP نبدأ والسجاد جافّ، فنفكّ الرمل بفرشاة ناعمة ونشفطه قبل مسح الأجزاء المحيطة. في هذه السيارة كانت المقاعد مفكوكة لتركيب دعّاسات أرضية، لذلك تظهر المجاري بوضوح في المقطع.
+
+<figure class="workshop-detail">
+  <workshop-clip>
+    <video controls muted loop playsinline preload="none" width="540" height="960" poster="/interior-detailing/seat-rails.webp" aria-label="أرضية المقصورة حول مجاري المقاعد قبل التنظيف وبعده">
+      <source src="/interior-detailing/seat-rails.webm" type="video/webm" />
+      <source src="/interior-detailing/seat-rails.mp4" type="video/mp4" />
+    </video>
+  </workshop-clip>
+  <figcaption>يظهر في المقطع موضع مجاري المقاعد على الأرضية المكشوفة، ثم شكل الأرضية بعد تركيب الدعّاسات. شاهد فيديو WRP الكامل عن تنظيف المقصورة وتركيب الدعاسات.</figcaption>
+</figure>
 
 ## شاهد خطوات تنظيف المقصورة السبع
 
@@ -3762,16 +3741,6 @@ URL: https://wrpdetailing.ae/ar/blog/interior-deep-detailing-process-dubai/
 ## ٢. شفط الرمل وتنظيف الشقوق
 
 نرفع الدعاسات ونشفط الرمل من السجاد وثنيات المقاعد والمجاري المعدنية تحتها. ونستخدم فرشاً ناعمة لفك الغبار من الدرزات وفتحات التكييف، والهواء المضغوط لإخراجه من الزوايا التي يصعب الوصول إليها. إزالة الحبيبات وهي جافة تمنع جرّها على الزخارف عند المسح.
-
-<figure class="workshop-detail">
-  <workshop-clip>
-    <video controls muted loop playsinline preload="none" width="540" height="960" poster="/interior-detailing/seat-rails.webp" aria-label="أرضية المقصورة حول مجاري المقاعد قبل التنظيف وبعده">
-      <source src="/interior-detailing/seat-rails.webm" type="video/webm" />
-      <source src="/interior-detailing/seat-rails.mp4" type="video/mp4" />
-    </video>
-  </workshop-clip>
-  <figcaption>أثناء تركيب دعاسات جديدة، كشف رفع المقاعد عن الحصى والأوساخ المتجمّعة على طول المجاري. شاهد فيديو WRP الكامل عن تنظيف المقصورة وتركيب الدعاسات.</figcaption>
-</figure>
 
 ## ٣. اختيار المنظف بحسب السطح
 
@@ -4023,6 +3992,8 @@ URL: https://wrpdetailing.ae/ar/blog/leather-upholstery-care-dubai-guide/
 
 اطّلع على [العناية بالجلد والتنجيد](/ar/services/leather-upholstery/) لخيارات الخدمة.
 
+إذا بدت الدعّاسات نظيفة وبقي الرمل تحت المقاعد، [شاهد في مقطع من الورشة أين يتجمّع الرمل بمحاذاة مجاري المقاعد](/ar/blog/interior-deep-detailing-process-dubai/#sand-in-seat-rails).
+
 ---
 
 ## أخطاء شائعة يجب تجنّبها
@@ -4064,7 +4035,15 @@ URL: https://wrpdetailing.ae/ar/blog/leather-upholstery-care-dubai-guide/
 > ست مراحل لتركيب فيلم STEK Force Shield على ميني كوبر في دبي، من تنظيف مجاري السقف وفحص الطلاء إلى ضبط الفيلم حول المصابيح وأقواس العجلات.
 URL: https://wrpdetailing.ae/ar/blog/mini-cooper-stek-ppf-installation/
 
-حول مصباح ميني كوبر الأمامي، يتبع فيلم الحماية انحناء الطلاء ثم يتجه نحو الشبك وينتهي بمحاذاة الزخرفة، وكل ذلك في مساحة صغيرة. ويختلف شكل غطاء المحرك وفتحات الصدام ومواضع الحساسات بحسب سنة الصنع والفئة. في ورشتنا بالقصيص، ركّبنا [فيلم حماية الطلاء](/ar/services/paint-protection-film/) من نوع STEK Force Shield على كامل هيكل هذه الميني الحمراء.
+انظر إلى الإطار الأسود أسفل نافذة الميني كوبر الحمراء. على امتداد الباب، يجب أن تحاذي حافة الفيلم الشفاف هذا الخط. في ورشتنا بالقصيص ضبطنا موضع الفيلم وهو رطب ثم ثبّتنا حافته بمحاذاة الإطار. هاتان اللقطتان من تركيب [فيلم حماية الطلاء STEK Force Shield](/ar/services/paint-protection-film/) على كامل هيكل السيارة.
+
+<figure id="door-film-edge">
+  <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0.65rem;">
+    <img src="/ppf/mini-cooper/door.webp" width="576" height="1024" loading="lazy" style="width:100%;height:auto;" alt="فنّي من WRP يحاذي فيلم الحماية الشفاف على باب الميني الأحمر" />
+    <img src="/ppf/mini-cooper/edge.webp" width="576" height="1024" loading="lazy" style="width:100%;height:auto;" alt="يدَا الفنّي تثبّتان حافة الفيلم قرب الزخرفة السوداء أسفل النافذة" />
+  </div>
+  <figcaption>يضبط الفنّي موضع الفيلم وهو رطب على الباب. وفي اللقطة المقرّبة يظهر موضع التقاء الفيلم بإطار النافذة الأسود، حيث يضغط الفنّي الحافة لتثبيتها.</figcaption>
+</figure>
 
 ## شاهد خطوات تركيب الفيلم الستّ
 
@@ -4116,14 +4095,6 @@ URL: https://wrpdetailing.ae/ar/blog/mini-cooper-stek-ppf-installation/
 
 نلفّ الفيلم حول الأجزاء التي يمكن الوصول إليها من حواف الغطاء والعتبات والباب الخلفي، ثم نختبر خلوص الأجزاء عند الفتح والإغلاق. وعند كسوة أقواس العجلات نُدخل الفيلم في الفجوة المناسبة بأداة مخصصة من دون تمرير شفرة على الجلدة المطاطية. ونلتزم بإرشادات الشركة المصنّعة عند استخدام الحرارة لتثبيت الحواف.
 
-<figure>
-  <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0.65rem;">
-    <img src="/ppf/mini-cooper/door.webp" width="576" height="1024" loading="lazy" style="width:100%;height:auto;" alt="فنّي من WRP يحاذي فيلم الحماية الشفاف على باب الميني الأحمر" />
-    <img src="/ppf/mini-cooper/edge.webp" width="576" height="1024" loading="lazy" style="width:100%;height:auto;" alt="يدَا الفنّي تثبّتان حافة الفيلم قرب الزخرفة السوداء أسفل النافذة" />
-  </div>
-  <figcaption>لقطتان من تركيب الفيلم على ميني كوبر في WRP. في الأولى يضبط الفنّي موضع الفيلم على الباب، وفي الثانية يثبّت الحافة بمحاذاة إطار النافذة.</figcaption>
-</figure>
-
 ## ٦. الفحص النهائي والعناية بعد التركيب
 
 ننظر إلى كل لوح من زوايا مختلفة بحثاً عن غبار محبوس أو رطوبة متبقية أو حافة مرتفعة. ونُري المالك أين ينتهي الفيلم ومتى يمكنه غسل السيارة. إذا بدأت زاوية بالارتفاع أثناء التثبيت، أبعد عنها تيار الماء المضغوط وأعد السيارة للفحص. يوضح [دليل أول ٣٠ يوماً بعد التركيب](/ar/blog/first-30-days-after-ppf-window-tint-ceramic-coating/) كيفية التعامل مع الغسلات الأولى.
@@ -4136,16 +4107,12 @@ URL: https://wrpdetailing.ae/ar/blog/mini-cooper-stek-ppf-installation/
 
 ---
 
-## هل فيلم حماية الطلاء يستحق في دبي؟ التكاليف والفوائد والنتائج الحقيقية
+## هل يستحق فيلم حماية الطلاء تكلفته في دبي؟ الأسعار وخيارات التغطية
 
-> نظرة عملية على فيلم حماية الطلاء PPF في دبي - التكاليف الحقيقية، وكيف يتعامل مع مناخ الإمارات، وتقنية الشفاء الذاتي، وهل يُبرّر الاستثمار.
+> تعرّف إلى سعر البداية لدى WRP، والألواح التي يشملها عرض فيلم الحماية، وكيف تقيّم التكلفة بحسب قيادتك والإصلاحات التي قد تختارها.
 URL: https://wrpdetailing.ae/ar/blog/paint-protection-film-dubai/
 
-قد تحصل في دبي على عرضين لفيلم حماية الطلاء بفارق آلاف الدراهم. قبل أن تختار، اسأل أي أجزاء من السيارة يشملها السعر، وما الفيلم المستخدم، وكيف ستُنهى الحواف. بهذه التفاصيل يسهل عليك تقدير قيمة كل عرض.
-
-> **الإجابة المختصرة:** لأي شخص يقود بانتظام على طرقات الإمارات ويملك سيارة تستحق الحماية، فيلم PPF يُسدّد تكلفته بنفسه. باقة الحماية الأمامية الكاملة تكلّف أقل من إصلاحات الطلاء التي تمنعها خلال 5 سنوات.
-
-لنلقِ نظرة على التكاليف الحقيقية، والحماية الفعلية، والنتائج الواقعية في بيئة دبي القاسية.
+تحمي باقة فيلم حماية الطلاء (PPF) الأمامية الألواح الأكثر تعرّضاً لحصى الطرق السريعة. أمّا التغطية الكاملة فتمتدّ إلى الأبواب والألواح الخلفية أيضاً. ويعتمد اختيار الباقة على مواضع العلامات في سيارتك وعلى ما إذا كنت ستدفع فعلاً لإصلاحها.
 
 ---
 
@@ -4189,54 +4156,15 @@ URL: https://wrpdetailing.ae/ar/blog/paint-protection-film-dubai/
 
 ---
 
-## التكاليف الحقيقية: كم ستدفع
+## كيف تقارن عروض أسعار فيلم الحماية في دبي؟
 
-تسعير PPF في دبي يعتمد على نطاق التغطية وحجم السيارة وعلامة الفيلم التجارية. إليك ما يمكنك توقّعه:
+يبدأ سعر [خدمة فيلم حماية الطلاء في WRP من 5,999 درهماً](/ar/services/paint-protection-film/). اطلب سعراً لطراز سيارتك والفيلم الذي اخترته. يبيّن عرض السعر المفيد اسم الفيلم وتشطيبه والألواح المشمولة وما إذا كان السعر يتضمّن تجهيز الطلاء ولفّ الحواف.
 
-### خيارات التغطية
+ضع [رسوم التغطية الأمامية والكاملة](/ar/blog/ppf-coverage-dubai-front-end-vs-full-body/) بجانب عرض السعر. إذا كان حصى الطريق يترك أثره على غطاء المحرّك، فتحقّق ممّا إذا كان الفيلم يغطّي الغطاء كاملاً أم حافته الأمامية فقط. وإذا كانت معظم العلامات على الأبواب، فقارن تكلفة إضافة الحماية إليها.
 
-| الباقة | سيدان/كوبيه | دفع رباعي/SUV |
-|--------|-------------|---------------|
-| **المناطق عالية التأثير** (الصدام الأمامي، جزء من غطاء المحرّك، المرايا، حواف الأبواب) | 3,500-5,000 درهم | 4,500-6,500 درهم |
-| **الأمامي الكامل** (الصدام كاملاً، غطاء المحرّك، الأجنحة، المرايا، المصابيح) | 5,500-8,000 درهم | 7,000-10,000 درهم |
-| **كامل السيارة** | 12,000-18,000 درهم | 16,000-25,000+ درهم |
+### هل تستردّ تكلفة الفيلم خلال خمس سنوات؟
 
-**السيارات الخارقة والفاخرة** (بورشه، لامبورغيني، ماكلارين): 20,000-35,000+ درهم لكامل السيارة.
-
-> **احذر من العروض الرخيصة جداً.** أسعار أقل بكثير من هذه النطاقات غالباً تعني فيلم رديء، أو فنيّي تركيب قليلي الخبرة، أو كليهما -- وسترى الفرق خلال سنة.
-
-### ما يُحدّد السعر
-
-- **جودة الفيلم**: العلامات التجارية المتميّزة تكلّف أكثر لكنها تدوم أطول وتبدو أفضل
-- **تعقيد السيارة**: السيارات ذات المنحنيات المعقّدة وخطوط الهيكل والألواح المُعمّقة تتطلّب مهارة ووقتاً أكثر
-- **مساحة التغطية**: تغطية كامل السيارة تتطلّب عملاً مكثّفاً -- فنّي ماهر قد يقضي 3 إلى 5 أيام كاملة على سيارة واحدة
-- **حالة الطلاء**: إذا كان تصحيح الطلاء ضرورياً قبل التركيب، فهذا يُضيف تكلفة لكنه يضمن لمسة نهائية مثالية تحت الفيلم
-
----
-
-## حساب الاستثمار
-
-لنحسبها لسيناريو شائع: مالك رينج روفر في دبي.
-
-### بدون PPF (خلال 5 سنوات)
-
-| المصروف | التكلفة |
-|---------|---------|
-| 3-4 مرات إعادة طلاء الصدام بسبب تقشّر الحجارة | 4,000-8,000 درهم |
-| إعادة طلاء غطاء المحرّك | 2,000-3,000 درهم |
-| خسارة قيمة إعادة البيع بسبب تلف الطلاء الظاهر | 5,000-15,000 درهم |
-| **إجمالي التكلفة المحتملة** | **11,000-26,000 درهم** |
-
-### مع PPF (باقة الأمامي الكامل)
-
-| المصروف | التكلفة |
-|---------|---------|
-| تركيب لمرة واحدة | 7,000-10,000 درهم |
-| استبدال الفيلم بعد 7-10 سنوات | مشمول في العمر الافتراضي |
-| حالة الطلاء عند إعادة البيع | بحالة المصنع |
-| **إجمالي التكلفة** | **7,000-10,000 درهم** |
-
-> **الخلاصة:** فيلم PPF يكلّف أقل من الأضرار التي يمنعها. للسيارات عالية القيمة، المعادلة أكثر إقناعاً -- إعادة طلاء لوح واحد على بورشه أو مرسيدس قد تتجاوز 5,000 درهم.
+ابدأ بإصلاح تكون مستعدّاً فعلاً لدفع تكلفته. إذا كنت تترك نقرات الحصى الصغيرة على حالها، فالفيلم نفقة إضافية تساعدك على إبقاء الطلاء الأصلي بحالة أفضل. أمّا إذا كنت ستعيد طلاء صدام تضرّر، فاطلب من ورشة طلاء محلية تقديراً لإصلاح ذلك الصدام وقارنه بسعر حمايته. وخذ في الحسبان تكلفة استبدال الفيلم إذا تضرّر خلال مدة امتلاكك للسيارة. يصعب توقّع عدد النقرات أو سعر السيارة عند بيعها.
 
 ---
 
@@ -4281,23 +4209,17 @@ URL: https://wrpdetailing.ae/ar/blog/paint-protection-film-dubai/
 
 ### "ماذا لو تضرّر؟"
 
-يمكن إزالة واستبدال ألواح فردية دون التأثير على بقية السيارة. هذا أرخص وأسرع بكثير من إعادة الطلاء.
+يمكن للفنّي في حالات كثيرة استبدال الفيلم على اللوح المتضرّر وحده. اطلب فحصه أولاً لمعرفة ما إذا كان أثر الضربة قد وصل إلى الطلاء تحته.
 
-### "هل يؤثّر على الطلاء تحته؟"
+### كيف تؤثّر حالة الطلاء في إزالة الفيلم؟
 
-لا. عند إزالته (حتى بعد سنوات)، يكون الطلاء تحته بنفس الحالة التي كان عليها يوم تطبيق الفيلم. هذه واحدة من أعظم مزايا PPF لقيمة إعادة البيع.
+أخبر الفنّي عن أي لوح أُعيد طلاؤه أو طبقة شفافة بدأت تتقشّر قبل تركيب الفيلم أو إزالته. تؤثّر حالة الطلاء الأصلي في نتيجة إزالة الفيلم.
 
 ---
 
 ## من يجب أن يحصل على PPF؟
 
-فيلم PPF يُحقّق أكبر فائدة مالية إذا:
-
-- **تقود على طرق الإمارات السريعة بانتظام** -- مقدّمة سيارتك هدف للحطام الطائر
-- **تملك سيارة فاخرة أو متميّزة** -- كلما ارتفعت قيمة السيارة، كلما كان إصلاح تلف الطلاء أكثر تكلفة
-- **تخطّط للاحتفاظ بالسيارة لأكثر من 3 سنوات** -- كلما طالت فترة ملكيتك، كلما زادت القيمة التي يُقدّمها PPF
-- **تستأجر سيارتك (ليز)** -- إرجاع سيارة مستأجرة بتقشّرات حجرية يعني غرامات. PPF يمنعها تماماً
-- **تهتم بقيمة إعادة البيع** -- طلاء بحالة المصنع وخالٍ من التقشّر يحصل على سعر أعلى في سوق المستعمل
+حدّد الألواح التي تريد الحفاظ على حالتها. من يتنقّل يومياً على الطرق السريعة قد يهتمّ أولاً بغطاء المحرّك والصدام الأمامي، ومن يلاحظ احتكاكات متكرّرة على الأبواب قد يستفيد من تغطية أوسع. إذا كانت السيارة مؤجّرة، فراجع شروط إرجاعها واستفسر من شركة التأجير قبل تركيب الفيلم.
 
 ---
 
@@ -4337,6 +4259,11 @@ URL: https://wrpdetailing.ae/ar/blog/ppf-coverage-dubai-front-end-vs-full-body/
 
 ## ما تتضمّنه "تغطية PPF الأمامية" عادةً
 
+<figure>
+  <img src="/ppf/coverage/half-body.png" width="607" height="434" loading="lazy" alt="التغطية الأمامية بالأحمر على الصدام وغطاء المحرّك والرفرفين الأماميين" />
+  <figcaption>تغطية المقدّمة. يبيّن الأحمر ألواح الطلاء الرئيسية. تحقّق من إدراج المرايا والمصابيح في عرض السعر.</figcaption>
+</figure>
+
 معظم باقات التغطية الأمامية تشمل:
 
 - الصدام الأمامي كاملاً
@@ -4360,6 +4287,11 @@ URL: https://wrpdetailing.ae/ar/blog/ppf-coverage-dubai-front-end-vs-full-body/
 
 ## ما تُضيفه "التغطية الكاملة"
 
+<figure>
+  <img src="/ppf/coverage/full-body.png" width="589" height="436" loading="lazy" alt="التغطية الكاملة بالأحمر على المقدّمة والأبواب والألواح الخلفية" />
+  <figcaption>تمتد التغطية الكاملة إلى الأبواب والرفرفين الخلفيين والصدام الخلفي. شاهد حافة الفيلم عند إطار الباب في تركيب فعلي على ميني كوبر.</figcaption>
+</figure>
+
 التغطية الكاملة تمتد الحماية إلى:
 
 - الأبواب
@@ -4381,7 +4313,7 @@ URL: https://wrpdetailing.ae/ar/blog/ppf-coverage-dubai-front-end-vs-full-body/
 | حماية من تقشّر الطرق السريعة | قوية (المناطق الأمامية) | قوية (كل المناطق) |
 | حماية من الاحتكاك الجانبي في المواقف | محدودة | أفضل |
 | تناسق الطلاء على المدى الطويل | جيد | الأفضل |
-| قصة الطلاء عند إعادة البيع | جيدة | ممتازة |
+| الصدام الخلفي | خارج باقة المقدّمة المعتادة | مشمول عادةً. راجع عرض السعر المكتوب. |
 | الأنسب لـ | السيارات اليومية، الميزانية المتوازنة | السيارات المتميّزة، خطط الملكية الطويلة |
 
 ---
@@ -4771,6 +4703,8 @@ URL: https://wrpdetailing.ae/ar/blog/stek-vs-avery-dennison-ppf/
 - **ForceShield Gloss:** حماية شفّافة متميّزة بسماكة 8.0 مل مع إصلاح ذاتي منشّط بالحرارة وطبقة طاردة للماء، بضمان 10 سنوات. الأنسب للاستخدام اليومي.
 - **ForceShield Matte:** مظهر ساتان مطفي ناعم مع الحماية من رذاذ الحصى والخدوش، وبضمان 10 سنوات أيضاً.
 - **ForceShield Air:** حماية مع تغيير كامل للون باستخدام TPU حقيقي بسماكة 8.0 مل وليس فينيل، مع إصلاح ذاتي ولاصق طارد للهواء وضمان 10 سنوات.
+
+ركّبنا فيلم STEK Force Shield على كامل هيكل ميني كوبر حمراء في دبي. شاهد [كيف حاذى الفنّي حافة الفيلم مع إطار نافذة الميني](/ar/blog/mini-cooper-stek-ppf-installation/#door-film-edge).
 
 ### سلسلة Avery Dennison Supreme
 
