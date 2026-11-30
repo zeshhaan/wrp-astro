@@ -42,8 +42,8 @@ A good film brand matters. But choosing the right coverage map matters first.
 
 ## What "Front-End PPF" Usually Includes
 
-<figure>
-  <img src="/ppf/coverage/half-body.png" width="607" height="434" loading="lazy" alt="Front-end coverage shown in red across the bumper, bonnet and front wings" />
+<figure id="front-end-coverage">
+  <img src="/ppf/coverage/front-end-1536.webp" srcset="/ppf/coverage/front-end-768.webp 768w, /ppf/coverage/front-end-1536.webp 1536w" sizes="auto, (max-width: 46rem) 100vw, 46rem" width="1536" height="1024" loading="lazy" alt="Front-end coverage shown in red across the bumper, bonnet and front wings" />
   <figcaption>Front-end coverage. Red marks the main painted panels. Confirm mirrors and lights individually on your quote.</figcaption>
 </figure>
 
@@ -70,8 +70,8 @@ See [WRP's Paint Protection Film (PPF) service](/services/paint-protection-film/
 
 ## What "Full-Body PPF" Adds
 
-<figure>
-  <img src="/ppf/coverage/full-body.png" width="589" height="436" loading="lazy" alt="Full-body coverage shown in red on the front, doors and rear panels" />
+<figure id="full-body-coverage">
+  <img src="/ppf/coverage/full-body-1536.webp" srcset="/ppf/coverage/full-body-768.webp 768w, /ppf/coverage/full-body-1536.webp 1536w" sizes="auto, (max-width: 46rem) 100vw, 46rem" width="1536" height="1024" loading="lazy" alt="Full-body coverage shown in red on the front, doors and rear panels" />
   <figcaption>Full-body coverage extends to the doors, rear wings and rear bumper. See <a href="/blog/mini-cooper-stek-ppf-installation/#door-film-edge">where the film ends on the door of a Mini Cooper we wrapped</a>.</figcaption>
 </figure>
 

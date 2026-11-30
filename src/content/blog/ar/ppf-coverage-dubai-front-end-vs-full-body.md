@@ -43,8 +43,8 @@ lang: "ar"
 
 ## ما تتضمّنه "تغطية PPF الأمامية" عادةً
 
-<figure>
-  <img src="/ppf/coverage/half-body.png" width="607" height="434" loading="lazy" alt="التغطية الأمامية بالأحمر على الصدام وغطاء المحرّك والرفرفين الأماميين" />
+<figure id="front-end-coverage">
+  <img src="/ppf/coverage/front-end-1536.webp" srcset="/ppf/coverage/front-end-768.webp 768w, /ppf/coverage/front-end-1536.webp 1536w" sizes="auto, (max-width: 46rem) 100vw, 46rem" width="1536" height="1024" loading="lazy" alt="التغطية الأمامية بالأحمر على الصدام وغطاء المحرّك والرفرفين الأماميين" />
   <figcaption>تغطية المقدّمة. يبيّن الأحمر ألواح الطلاء الرئيسية. تحقّق من إدراج المرايا والمصابيح في عرض السعر.</figcaption>
 </figure>
 
@@ -71,8 +71,8 @@ lang: "ar"
 
 ## ما تُضيفه "التغطية الكاملة"
 
-<figure>
-  <img src="/ppf/coverage/full-body.png" width="589" height="436" loading="lazy" alt="التغطية الكاملة بالأحمر على المقدّمة والأبواب والألواح الخلفية" />
+<figure id="full-body-coverage">
+  <img src="/ppf/coverage/full-body-1536.webp" srcset="/ppf/coverage/full-body-768.webp 768w, /ppf/coverage/full-body-1536.webp 1536w" sizes="auto, (max-width: 46rem) 100vw, 46rem" width="1536" height="1024" loading="lazy" alt="التغطية الكاملة بالأحمر على المقدّمة والأبواب والألواح الخلفية" />
   <figcaption>تمتد التغطية الكاملة إلى الأبواب والرفرفين الخلفيين والصدام الخلفي. <a href="/ar/blog/mini-cooper-stek-ppf-installation/#door-film-edge">شاهد حافة الفيلم عند إطار الباب في تركيب فعلي على ميني كوبر</a>.</figcaption>
 </figure>
 
