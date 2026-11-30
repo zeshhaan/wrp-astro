@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+  <!-- Infrared heat turns back at a laminated side window. -->
+  <path d="m23.5 5-8 22m12-22-8 22"/>
+  <path class="feature-trace" pathLength="1" d="M3.2 10c3-2.5 4.5 2.7 7.7.4s4.4 1.7 7.2 1.6"/>
+  <path class="heat-return" pathLength="1" d="M16.5 16.3c-3.7-1.2-3.6 4.2-7.2 3.1-2.4-.7-3.4 1-5.7 2.7m.6-3.4-.8 3.6 3.7.4"/>
+</svg>

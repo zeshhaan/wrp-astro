@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+  <!-- The stitch follows the seat bolster and finishes at the cushion. -->
+  <rect x="12" y="3.2" width="8" height="4.8" rx="1.7"/>
+  <path d="M13.8 8.2v2m4.3-2v2M8.9 11.7q7.1-3.4 14.2 0l-1.2 8.9 3.2 4.1v2.7H7v-2.7l3.1-4.1Z"/>
+  <path d="M10.2 20.8q5.8 2 11.7 0M7.7 25.1h16.6"/>
+  <path class="seat-stitch" pathLength="1" d="M12 13.3l1 5.7q3 .9 6 0l1-5.7" stroke-width="1.25"/>
+</svg>

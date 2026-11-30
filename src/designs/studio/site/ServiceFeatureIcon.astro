@@ -1,4 +1,5 @@
 ---
+import './service-feature-icons.css';
 import LucideIcon from '@/components/Icon.astro';
 
 // Only locally authored SVGs enter the inline artwork registry.
@@ -41,68 +42,3 @@ const svg = artwork[`/src/assets/service-features/${name}.svg`];
     }
   }
 </script>
-
-<style>
-  .service-art { display: grid; place-items: center; }
-  @media (prefers-reduced-motion: no-preference) {
-    .is-playing :global(.polisher) {
-      animation: buff-pass 1.65s ease-in-out both;
-    }
-    .is-playing :global(.paint-scratch) {
-      stroke-dasharray: 1;
-      animation: clear-scratch 1.65s ease-in-out both;
-    }
-    .is-playing :global(.polish-glint) {
-      animation: reveal-gloss 1.65s ease-in-out both;
-    }
-    .is-playing :global(.reflections) {
-      animation: light-sweep 1.45s ease-in-out both;
-    }
-    .is-playing :global(.wash-marks path) {
-      stroke-dasharray: 1;
-      animation: soften-swirls 1.6s ease-out both;
-    }
-    .is-playing :global(.paint-haze) {
-      animation: lift-haze 1.5s ease-in-out both;
-    }
-    .is-playing :global(.test-spot-edge) {
-      animation: uncover-paint 1.5s ease-in-out both;
-    }
-    .is-playing :global(.restored-reflection) {
-      animation: light-sweep 1.5s ease-in-out both;
-    }
-  }
-  @keyframes light-sweep {
-    0%, 12% { opacity: .5; transform: translate(-1.5px, 1px); }
-    70% { opacity: 1; transform: translate(1px, -.6px); }
-    100% { opacity: 1; transform: none; }
-  }
-  @keyframes soften-swirls {
-    0%, 18% { stroke-dashoffset: 0; opacity: 1; }
-    100% { stroke-dashoffset: -.26; opacity: .48; }
-  }
-  @keyframes lift-haze {
-    0%, 18% { opacity: 1; }
-    100% { opacity: .27; }
-  }
-  @keyframes uncover-paint {
-    0%, 18% { transform: none; }
-    100% { transform: translateX(-2px); }
-  }
-  @keyframes buff-pass {
-    0%, 12% { transform: translate(-4px, 1px); }
-    32% { transform: translate(0, 1px); }
-    45% { transform: translate(-1.4px, 1.4px); }
-    76% { transform: translate(7px, 1px); }
-    100% { transform: translate(6px, -1px); }
-  }
-  @keyframes clear-scratch {
-    0%, 15% { stroke-dashoffset: 0; }
-    76%, 100% { stroke-dashoffset: -1.01; }
-  }
-  @keyframes reveal-gloss {
-    0%, 52% { opacity: 0; }
-    83% { opacity: 1; }
-    100% { opacity: 0.8; }
-  }
-</style>
