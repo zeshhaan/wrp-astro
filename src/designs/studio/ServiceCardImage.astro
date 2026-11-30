@@ -1,0 +1,57 @@
+---
+import Picture from '../shared/Picture.astro';
+import imageSizes from '../../../data/image-sizes.json';
+
+interface Props {
+  image: string;
+  alt: string;
+  focus?: string;
+  widths?: number[];
+  wideImage?: { base: string; widths: number[] };
+  sizes: string;
+}
+
+const { image, alt, focus = '50% 50%', sizes, widths, wideImage } = Astro.props;
+const dimensions: Record<string, number[]> = imageSizes;
+const [width, height] = dimensions[image] ?? [480, 360];
+// Review photos have 480w and 800w variants. Some workshop stills are smaller.
+const candidates = widths ?? (image.startsWith('/review-images/') ? [480, 800] : [480, 800, 1200]);
+---
+<div class="photo" style={`--focus: ${focus}`}>
+  <Picture
+    base={image}
+    {alt}
+    {sizes}
+    widths={candidates}
+    artDirection={wideImage && { ...wideImage, media: '(min-width: 60rem)' }}
+    {width}
+    {height}
+  />
+</div>
+
+<style>
+  .photo {
+    position: relative;
+    aspect-ratio: var(--service-photo-ratio, 4 / 3);
+    overflow: hidden;
+  }
+  @media (min-width: 60rem) {
+    .photo {
+      aspect-ratio: var(--service-photo-ratio, 3 / 2);
+    }
+  }
+  .photo :global(picture) {
+    position: absolute;
+    inset: 0;
+  }
+  .photo :global(picture),
+  .photo :global(img) {
+    display: block;
+    inline-size: 100%;
+    block-size: 100%;
+  }
+  .photo :global(img) {
+    object-fit: cover;
+    object-position: var(--focus);
+  }
+</style>
