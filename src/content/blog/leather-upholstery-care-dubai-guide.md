@@ -2,7 +2,7 @@
 title: "Leather & Upholstery Care in Dubai: Practical Advice for Heat, Dust, and Daily Use"
 description: "A practical interior care guide for Dubai drivers covering leather, fabric, and upholstery maintenance, stain response, and when professional care is worth it."
 pubDate: 2026-02-14
-updatedDate: 2026-11-27
+updatedDate: 2026-11-30
 category: guide
 tags:
   - upholstery care
@@ -120,6 +120,8 @@ Book professional care when you notice:
 - heavily used family or daily-driver interiors
 
 If the surface colour is worn through on a bolster or a seam has split, another clean will not restore it. Photograph the damage in daylight and ask about [WRP’s upholstery repair and replacement options](/services/leather-upholstery/) before buying a stronger cleaner.
+
+If the mats look clean but grit is still collecting under the seats, [our workshop clip shows where sand settles along the seat rails](/blog/interior-deep-detailing-process-dubai/#sand-in-seat-rails).
 
 ---
 

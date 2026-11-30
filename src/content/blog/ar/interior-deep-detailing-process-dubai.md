@@ -2,6 +2,7 @@
 title: "كيف ينظّف فريق WRP مقصورة السيارة بعمق في سبع خطوات؟"
 description: "من حبيبات الرمل في مجاري المقاعد إلى البقع في السجاد، تعرّف إلى طريقة فريق WRP في القصيص لتنظيف الأقمشة والجلد وتجفيف المقصورة قبل التسليم."
 pubDate: 2026-11-29
+updatedDate: 2026-11-30
 lang: ar
 category: guide
 readingTime: 3
@@ -19,7 +20,19 @@ relatedServices:
   - leather-upholstery
 ---
 
-قد يبدو المقعد نظيفاً بينما تبقى حبيبات الرمل عالقة بين خيوطه. وقد يترك فنجان قهوة مسكوب حلقة على القماش رغم تسرّب جزء من السائل إلى السجاد تحته. في استوديو WRP بالقصيص نسأل أولاً عن موضع الانسكاب وما استُخدم لتنظيفه، ثم نختار المعالجة المناسبة لكل خامة.
+<h2 id="sand-in-seat-rails">لماذا يبقى الرمل تحت المقعد بعد التنظيف بالمكنسة؟</h2>
+
+يمكن رفع الدعّاسة بسهولة، لكن الرمل يعلق في السجاد بمحاذاة مجاري المقعد، حيث يصعب الوصول إليه بتمرير المكنسة سريعاً. في WRP نبدأ والسجاد جافّ، فنفكّ الرمل بفرشاة ناعمة ونشفطه قبل مسح الأجزاء المحيطة. في هذه السيارة كانت المقاعد مفكوكة لتركيب دعّاسات أرضية، لذلك تظهر المجاري بوضوح في المقطع.
+
+<figure class="workshop-detail">
+  <workshop-clip>
+    <video controls muted loop playsinline preload="none" width="540" height="960" poster="/interior-detailing/seat-rails.webp" aria-label="أرضية المقصورة حول مجاري المقاعد قبل التنظيف وبعده">
+      <source src="/interior-detailing/seat-rails.webm" type="video/webm" />
+      <source src="/interior-detailing/seat-rails.mp4" type="video/mp4" />
+    </video>
+  </workshop-clip>
+  <figcaption>يظهر في المقطع موضع مجاري المقاعد على الأرضية المكشوفة، ثم شكل الأرضية بعد تركيب الدعّاسات. <a href="https://www.instagram.com/wrp_ae/reel/DfRyC9FCuv2/">شاهد فيديو WRP الكامل عن تنظيف المقصورة وتركيب الدعاسات</a>.</figcaption>
+</figure>
 
 ## شاهد خطوات تنظيف المقصورة السبع
 
@@ -47,16 +60,6 @@ relatedServices:
 ## ٢. شفط الرمل وتنظيف الشقوق
 
 نرفع الدعاسات ونشفط الرمل من السجاد وثنيات المقاعد والمجاري المعدنية تحتها. ونستخدم فرشاً ناعمة لفك الغبار من الدرزات وفتحات التكييف، والهواء المضغوط لإخراجه من الزوايا التي يصعب الوصول إليها. إزالة الحبيبات وهي جافة تمنع جرّها على الزخارف عند المسح.
-
-<figure class="workshop-detail">
-  <workshop-clip>
-    <video controls muted loop playsinline preload="none" width="540" height="960" poster="/interior-detailing/seat-rails.webp" aria-label="أرضية المقصورة حول مجاري المقاعد قبل التنظيف وبعده">
-      <source src="/interior-detailing/seat-rails.webm" type="video/webm" />
-      <source src="/interior-detailing/seat-rails.mp4" type="video/mp4" />
-    </video>
-  </workshop-clip>
-  <figcaption>أثناء تركيب دعاسات جديدة، كشف رفع المقاعد عن الحصى والأوساخ المتجمّعة على طول المجاري. <a href="https://www.instagram.com/wrp_ae/reel/DfRyC9FCuv2/">شاهد فيديو WRP الكامل عن تنظيف المقصورة وتركيب الدعاسات</a>.</figcaption>
-</figure>
 
 ## ٣. اختيار المنظف بحسب السطح
 

@@ -2,6 +2,7 @@
 title: "تركيب فيلم حماية الطلاء STEK على ميني كوبر"
 description: "ست مراحل لتركيب فيلم STEK Force Shield على ميني كوبر في دبي، من تنظيف مجاري السقف وفحص الطلاء إلى ضبط الفيلم حول المصابيح وأقواس العجلات."
 pubDate: 2026-11-29
+updatedDate: 2026-11-30
 lang: ar
 category: guide
 readingTime: 3
@@ -18,7 +19,16 @@ relatedServices:
   - paint-protection-film
 ---
 
-حول مصباح ميني كوبر الأمامي، يتبع فيلم الحماية انحناء الطلاء ثم يتجه نحو الشبك وينتهي بمحاذاة الزخرفة، وكل ذلك في مساحة صغيرة. ويختلف شكل غطاء المحرك وفتحات الصدام ومواضع الحساسات بحسب سنة الصنع والفئة. في ورشتنا بالقصيص، ركّبنا [فيلم حماية الطلاء](/ar/services/paint-protection-film/) من نوع STEK Force Shield على كامل هيكل هذه الميني الحمراء.
+في هذه الميني كوبر الحمراء، تمتدّ حافة فيلم الحماية الشفاف بمحاذاة الإطار الأسود أسفل النافذة. شاهد كيف يضبط الفنّي موضع الفيلم على الباب وهو رطب أثناء تركيب [فيلم STEK Force Shield](/ar/services/paint-protection-film/) على كامل الهيكل في ورشتنا بالقصيص.
+
+<figure class="workshop-detail" id="door-film-edge">
+  <workshop-clip>
+    <video controls muted loop playsinline preload="none" width="540" height="960" poster="/ppf/mini-cooper/door-edge-fitting.webp" aria-label="تركيب فيلم STEK Force Shield على باب الميني كوبر بمحاذاة إطار النافذة">
+      <source src="/ppf/mini-cooper/door-edge-fitting.mp4" type="video/mp4" />
+    </video>
+  </workshop-clip>
+  <figcaption>يحرّك الفنّي الفيلم الرطب على الباب حتى يحاذي الإطار الأسود، ثم يُملّسه ويضغط على حافته لتثبيتها.</figcaption>
+</figure>
 
 ## شاهد خطوات تركيب الفيلم الستّ
 
@@ -56,27 +66,9 @@ relatedServices:
 
 إذا احتاج القالب إلى شق لتخفيف الشدّ، نختار موضعاً محمياً داخل التجويف حتى لا ترتفع الزاوية لاحقاً.
 
-<figure class="workshop-detail">
-  <workshop-clip>
-    <video controls muted loop playsinline preload="none" width="540" height="960" poster="/ppf/mini-cooper/door.webp" aria-label="محاذاة الفيلم الشفاف على باب الميني">
-      <source src="/ppf/mini-cooper/door-film.webm" type="video/webm" />
-      <source src="/ppf/mini-cooper/door-film.mp4" type="video/mp4" />
-    </video>
-  </workshop-clip>
-  <figcaption>يحرّك الفنّي الفيلم الرطب حتى يحاذي حافة الباب، ثم يثبّته في موضعه.</figcaption>
-</figure>
-
 ## ٥. إنهاء الحواف وأقواس العجلات
 
 نلفّ الفيلم حول الأجزاء التي يمكن الوصول إليها من حواف الغطاء والعتبات والباب الخلفي، ثم نختبر خلوص الأجزاء عند الفتح والإغلاق. وعند كسوة أقواس العجلات نُدخل الفيلم في الفجوة المناسبة بأداة مخصصة من دون تمرير شفرة على الجلدة المطاطية. ونلتزم بإرشادات الشركة المصنّعة عند استخدام الحرارة لتثبيت الحواف.
-
-<figure>
-  <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0.65rem;">
-    <img src="/ppf/mini-cooper/door.webp" width="576" height="1024" loading="lazy" style="width:100%;height:auto;" alt="فنّي من WRP يحاذي فيلم الحماية الشفاف على باب الميني الأحمر" />
-    <img src="/ppf/mini-cooper/edge.webp" width="576" height="1024" loading="lazy" style="width:100%;height:auto;" alt="يدَا الفنّي تثبّتان حافة الفيلم قرب الزخرفة السوداء أسفل النافذة" />
-  </div>
-  <figcaption>لقطتان من تركيب الفيلم على ميني كوبر في WRP. في الأولى يضبط الفنّي موضع الفيلم على الباب، وفي الثانية يثبّت الحافة بمحاذاة إطار النافذة.</figcaption>
-</figure>
 
 ## ٦. الفحص النهائي والعناية بعد التركيب
 
