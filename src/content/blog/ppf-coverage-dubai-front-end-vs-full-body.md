@@ -2,7 +2,7 @@
 title: "PPF Coverage in Dubai: Front-End vs Full Body (Costs, Trade-Offs, and Real Advice)"
 description: "A practical guide to choosing front-end or full-body Paint Protection Film (PPF) in Dubai, including costs, driving patterns, and resale impact."
 pubDate: 2026-02-18
-updatedDate: 2026-03-16
+updatedDate: 2026-11-30
 category: guide
 tags:
   - ppf
@@ -42,6 +42,11 @@ A good film brand matters. But choosing the right coverage map matters first.
 
 ## What "Front-End PPF" Usually Includes
 
+<figure id="front-end-coverage">
+  <img src="/ppf/coverage/front-end-1536.webp" srcset="/ppf/coverage/front-end-768.webp 768w, /ppf/coverage/front-end-1536.webp 1536w" sizes="auto, (max-width: 46rem) 100vw, 46rem" width="1536" height="1024" loading="lazy" alt="Front-end coverage shown in red across the bumper, bonnet and front wings" />
+  <figcaption>Front-end coverage. Red marks the main painted panels. Confirm mirrors and lights individually on your quote.</figcaption>
+</figure>
+
 Most front-end packages include:
 
 - full front bumper
@@ -65,6 +70,11 @@ See [WRP's Paint Protection Film (PPF) service](/services/paint-protection-film/
 
 ## What "Full-Body PPF" Adds
 
+<figure id="full-body-coverage">
+  <img src="/ppf/coverage/full-body-1536.webp" srcset="/ppf/coverage/full-body-768.webp 768w, /ppf/coverage/full-body-1536.webp 1536w" sizes="auto, (max-width: 46rem) 100vw, 46rem" width="1536" height="1024" loading="lazy" alt="Full-body coverage shown in red on the front, doors and rear panels" />
+  <figcaption>Full-body coverage extends to the doors, rear wings and rear bumper. See <a href="/blog/mini-cooper-stek-ppf-installation/#door-film-edge">where the film ends on the door of a Mini Cooper we wrapped</a>.</figcaption>
+</figure>
+
 Full-body coverage extends protection to:
 
 - doors
@@ -86,7 +96,7 @@ This is less about one single rock chip event and more about preserving overall 
 | Highway chip protection | Strong (front zones) | Strong (all zones) |
 | Parking/scuff protection on sides | Limited | Better |
 | Long-term paint uniformity | Good | Best |
-| Resale paint narrative | Good | Excellent |
+| Rear bumper | Outside the standard front package | Usually included. Check the written quote. |
 | Best for | Daily drivers, balanced budget | Premium cars, long ownership plans |
 
 ---

@@ -2,6 +2,7 @@
 title: "Fitting STEK PPF to a Mini Cooper"
 description: "See how WRP fits STEK Force Shield around a Mini Cooper’s rounded headlights, bonnet, wheel arches and hatch, from paint preparation to the final edge check."
 pubDate: 2026-11-29
+updatedDate: 2026-11-30
 category: guide
 readingTime: 3
 tags:
@@ -17,7 +18,16 @@ relatedServices:
   - paint-protection-film
 ---
 
-When a Mini Cooper rolls into our PPF studio in Al Qusais, Dubai, its compact curves present a particular installation challenge. The wheel arches, rounded headlights and short overhangs leave little room for error around the edges. On this red Mini, we fitted STEK Force Shield [paint protection film](/services/paint-protection-film/) to the full body.
+On this red Mini Cooper, the edge of the clear film follows the black trim beneath the window. Watch how our installer lines up the wet film on the door during a full-body [STEK Force Shield installation](/services/paint-protection-film/) at our Al Qusais workshop.
+
+<figure class="workshop-detail" id="door-film-edge">
+  <workshop-clip>
+    <video controls muted loop playsinline preload="none" width="540" height="960" poster="/ppf/mini-cooper/door-edge-fitting.webp" aria-label="Fitting STEK Force Shield to the Mini Cooper door and window trim">
+      <source src="/ppf/mini-cooper/door-edge-fitting.mp4" type="video/mp4" />
+    </video>
+  </workshop-clip>
+  <figcaption>The installer shifts the wet film across the door, smooths it down and presses the edge into place beside the black trim.</figcaption>
+</figure>
 
 ## Watch the six-step fitting guide
 
@@ -55,27 +65,9 @@ Slip solution lets the installer float the film into position before anchoring i
 
 Where the pattern needs relief, we plan its join in a sheltered recess so tension will not pull the corner up later.
 
-<figure class="workshop-detail">
-  <workshop-clip>
-    <video controls muted loop playsinline preload="none" width="540" height="960" poster="/ppf/mini-cooper/door.webp" aria-label="Aligning the clear film on the Mini Cooper door">
-      <source src="/ppf/mini-cooper/door-film.webm" type="video/webm" />
-      <source src="/ppf/mini-cooper/door-film.mp4" type="video/mp4" />
-    </video>
-  </workshop-clip>
-  <figcaption>Watch the installer move the wet film into alignment on the Mini’s door before fixing it in place.</figcaption>
-</figure>
-
 ## 5. Edge wrapping, tuck-ins and post-heating
 
 We wrap accessible bonnet, sill and hatch edges, then check clearance as panels open and close. Along the wheel-arch mouldings, a tucking tool guides the film into a suitable gap without putting a blade against the rubber gasket. We finish the edges using the film maker’s guidance for heat and adhesion.
-
-<figure>
-  <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0.65rem;">
-    <img src="/ppf/mini-cooper/door.webp" width="576" height="1024" loading="lazy" style="width:100%;height:auto;" alt="A WRP installer aligns a clear sheet of film over the red Mini’s door" />
-    <img src="/ppf/mini-cooper/edge.webp" width="576" height="1024" loading="lazy" style="width:100%;height:auto;" alt="Gloved hands finish the clear film beside the black window trim" />
-  </div>
-  <figcaption>Two frames from WRP’s Mini Cooper installation. The first shows the film being positioned on the door. The second shows the installer working the edge beside the window trim.</figcaption>
-</figure>
 
 ## 6. Quality control, curing and aftercare
 

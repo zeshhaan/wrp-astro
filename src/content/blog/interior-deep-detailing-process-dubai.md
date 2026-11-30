@@ -2,6 +2,7 @@
 title: "Inside WRP Detailing Solutions: Our 7-Step Interior Deep Detailing Process"
 description: "Follow a cabin clean at WRP in Al Qusais, from removing sand in the seat tracks to extracting carpets, treating leather and checking the cabin before handover."
 pubDate: 2026-11-29
+updatedDate: 2026-11-30
 category: guide
 readingTime: 3
 tags:
@@ -18,7 +19,19 @@ relatedServices:
   - leather-upholstery
 ---
 
-In Dubai’s climate, your vehicle’s cabin faces fine desert sand, high humidity, UV radiation and daily wear. Over time, body oils, spilled drinks and dust settle into leather grain, fabric weaves and tight console crevices. At WRP Detailing Solutions in Al Qusais, we select the cleaning product and technique for each surface.
+<h2 id="sand-in-seat-rails">Why is there still sand under the seat after vacuuming?</h2>
+
+The mat lifts out, but grit can sit in the carpet alongside the seat rails, beyond the reach of a quick pass with the vacuum. At WRP we start there with the carpet dry, loosening the grit with a soft brush and vacuuming it up before cleaning the surrounding trim. In this job the seats were already out for a floor-mat installation, which gives a clear view of the rails.
+
+<figure class="workshop-detail">
+  <workshop-clip>
+    <video controls muted loop playsinline preload="none" width="540" height="960" poster="/interior-detailing/seat-rails.webp" aria-label="Cabin floor and seat rails before cleaning and after fitting the mats">
+      <source src="/interior-detailing/seat-rails.webm" type="video/webm" />
+      <source src="/interior-detailing/seat-rails.mp4" type="video/mp4" />
+    </video>
+  </workshop-clip>
+  <figcaption>The clip shows the exposed floor and seat rails, then the fitted mats. <a href="https://www.instagram.com/wrp_ae/reel/DfRyC9FCuv2/">Watch WRP’s full interior cleaning and floor-mat reel</a>.</figcaption>
+</figure>
 
 ## Watch the seven-step cabin clean
 
@@ -46,16 +59,6 @@ We check the leather seats, fabric upholstery, carpets, headliner, trim and remo
 ## 2. Thorough dry vacuuming and crevice agitation
 
 We remove the mats and vacuum loose sand from the carpets, seat folds and under-seat tracks. Soft boar’s-hair brushes loosen grit along seams and air vents. Where there is room, we use compressed air to bring debris within reach of the vacuum. Getting the grit out first keeps it from dragging across the trim during wiping.
-
-<figure class="workshop-detail">
-  <workshop-clip>
-    <video controls muted loop playsinline preload="none" width="540" height="960" poster="/interior-detailing/seat-rails.webp" aria-label="Cabin floor and seat rails before cleaning and after fitting the mats">
-      <source src="/interior-detailing/seat-rails.webm" type="video/webm" />
-      <source src="/interior-detailing/seat-rails.mp4" type="video/mp4" />
-    </video>
-  </workshop-clip>
-  <figcaption>With the seats out for a floor-mat installation, you can see the grit along the rails. <a href="https://www.instagram.com/wrp_ae/reel/DfRyC9FCuv2/">Watch WRP’s full interior cleaning and floor-mat reel</a>.</figcaption>
-</figure>
 
 ## 3. Material-specific chemical cleaning
 
