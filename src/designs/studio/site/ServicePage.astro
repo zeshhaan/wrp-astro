@@ -57,6 +57,7 @@ const {
   mainDescription2,
   mainImage,
   mainImageAlt,
+  mainImageWidths,
   iconFeatures,
   startingPrice,
   showPackages,
@@ -220,6 +221,7 @@ const quoteHref = heroForm ? '#quote' : studioQuoteHref(locale);
           </div>
           <Picture
             base={imgBase(mainImage || heroImage)}
+            widths={mainImageWidths}
             alt={mainImageAlt || (ar ? title : `${title} Detail`)}
             sizes="(min-width: 56rem) 45vw, 100vw"
             width={1200}

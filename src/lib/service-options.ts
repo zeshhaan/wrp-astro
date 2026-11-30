@@ -42,7 +42,6 @@ export const SERVICE_OPTION_GROUPS: ServiceOptionGroup[] = [
       },
       { value: 'ppf-removal', en: 'PPF Removal', ar: 'إزالة فيلم حماية الطلاء' },
       { value: 'ceramic-coating', en: 'Ceramic Coating', ar: 'طلاء السيراميك' },
-      { value: 'borophene-coating', en: 'Borophene Coating', ar: 'طلاء البوروفين' },
     ],
   },
   {

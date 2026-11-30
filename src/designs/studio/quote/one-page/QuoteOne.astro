@@ -157,7 +157,7 @@ const panelGroups = [
           </section>
 
           <!-- 3. Details per service (shown for chosen services) -->
-          {catalog.services.filter((s) => ['borophene', 'cleaning', 'vinyl'].includes(s.id)).map((s) => (
+          {catalog.services.filter((s) => ['cleaning', 'vinyl'].includes(s.id)).map((s) => (
             <section class="qo-sec" aria-labelledby={`qo-${s.id}-h`} data-qo-service={s.id} data-qo-mode="look" hidden>
               <h2 class="qo-h2" id={`qo-${s.id}-h`}>{s.name}</h2>
               <p class="qo-help">{s.line}</p>
@@ -230,28 +230,7 @@ const panelGroups = [
 
           <section class="qo-sec" id="qo-ceramic" aria-labelledby="qo-ceramic-h" data-qo-service="ceramic" data-qo-mode="look" hidden>
             <h2 class="qo-h2" id="qo-ceramic-h"><span class="qo-n">·</span>{svc('ceramic').name}</h2>
-            <fieldset class="qo-field">
-              <legend class="qo-legend">{t("Package", "الباقة")}</legend>
-              <div class="qo-opts">
-                <label class="qo-opt">
-                  <input class="visually-hidden" type="radio" name="ceramicPkg" value="recommend" />
-                  <span class="qo-opt__top"><span class="qo-opt__name">{t("Recommend for me", "أرغب في توصيتكم")}</span><span class="qo-opt__tick" aria-hidden="true"><QIcon name="check" size={14} /></span></span>
-                  <span class="qo-opt__meta">{t("We look at the paint and suggest one.", "نفحص الطلاء ونقترح الباقة المناسبة.")}</span>
-                </label>
-                {
-                  catalog.ceramic.packages.map((p) => (
-                    <label class="qo-opt">
-                      <input class="visually-hidden" type="radio" name="ceramicPkg" value={p.id} />
-                      <span class="qo-opt__top">
-                        <span class="qo-opt__name">{p.name}</span>
-                        <span class="qo-opt__tick" aria-hidden="true"><QIcon name="check" size={14} /></span>
-                      </span>
-                      <span class="qo-opt__meta">{p.features.slice(0, 2).join(' · ')}</span>
-                    </label>
-                  ))
-                }
-              </div>
-            </fieldset>
+            <p class="qo-help">{svc('ceramic').line}</p>
             <label class="qo-toggle"><input type="checkbox" name="ceramicWheels" /><span>{t("Wheels and glass too", "إضافة الجنوط والزجاج")}</span></label>
           </section>
 

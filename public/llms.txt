@@ -1,6 +1,6 @@
 # WRP Detailing Studio - Premium Car Detailing in Dubai
 
-> WRP Detailing Studio is a premium automotive detailing studio in Al Qusais, Dubai for Paint Protection Film (PPF), ceramic and borophene coatings, vehicle wrapping, window tinting, body polishing, upholstery restoration, interior deep cleaning and premium car washes.
+> WRP Detailing Studio is a premium automotive detailing studio in Al Qusais, Dubai for Paint Protection Film (PPF), ceramic coating using borophene, vehicle wrapping, window tinting, body polishing, upholstery restoration, interior deep cleaning and premium car washes.
 
 ## Entity facts
 
@@ -33,8 +33,7 @@
 
 ## Services
 
-- [Borophene Coating](https://wrpdetailing.ae/services/borophene-coating/): Borophene coating can be a type of ceramic coating. It adds gloss and repels water, making paint, glass and wheels easier to clean.
-- [Ceramic Coating](https://wrpdetailing.ae/services/ceramic-coating/): Nano-ceramic technology that creates a durable, hydrophobic shield, delivering long-lasting gloss and protection
+- [Ceramic Coating](https://wrpdetailing.ae/services/ceramic-coating/): We use borophene for our ceramic coating service. It adds gloss to your paintwork and repels water, so dirt rinses away more easily.
 - [Interior Deep Cleaning](https://wrpdetailing.ae/services/interior-deep-cleaning/): A full cabin inspection, deep cleaning and extraction for seats and carpets, with treatment for stains and odours.
 - [Upholstery & Restoration](https://wrpdetailing.ae/services/leather-upholstery/): Leather replacement, seat restoration and custom stitching, from headliners, door panels and dashboards to complete interior transformations.
 - [Paint Protection Film (PPF)](https://wrpdetailing.ae/services/paint-protection-film/): Choose gloss, matte or colour PPF in 7.5–8.5 mil film. It resists heat, scratches and yellowing, repels water, and self-heals light surface marks. Film warranties start at five years.
@@ -92,8 +91,7 @@
 - [الخصوصية](https://wrpdetailing.ae/ar/privacy/): سياسة الخصوصية باللغة العربية.
 - [الشروط والأحكام](https://wrpdetailing.ae/ar/terms/): الشروط والأحكام باللغة العربية.
 - [شكر وتقدير](https://wrpdetailing.ae/ar/credits/): النماذج ثلاثية الأبعاد وصور العملاء والخطوط والبرمجيات مفتوحة المصدر المستخدمة في الموقع.
-- [طلاء البوروفين](https://wrpdetailing.ae/ar/services/borophene-coating/): قد يكون طلاء البوروفين أحد أنواع طلاء السيراميك. وهو يعزّز اللمعان ويطرد الماء، ما يسهّل تنظيف طلاء السيارة والزجاج والجنوط.
-- [طلاء السيراميك](https://wrpdetailing.ae/ar/services/ceramic-coating/): نضع طبقة سيراميك على الطلاء تساعد على طرد الماء وتسهّل إزالة الأوساخ عند الغسيل، فتحافظ السيارة على لمعانها.
+- [طلاء السيراميك](https://wrpdetailing.ae/ar/services/ceramic-coating/): نستخدم البوروفين في خدمة طلاء السيراميك. فهو يعزّز لمعان طلاء السيارة ويطرد الماء، فتسهل إزالة الأوساخ عند الغسيل.
 - [التنظيف العميق للمقصورة](https://wrpdetailing.ae/ar/services/interior-deep-cleaning/): فحص كامل للمقصورة وتنظيف عميق للمقاعد والسجاد بطريقة الاستخلاص، مع معالجة البقع والروائح.
 - [تنجيد المقصورة وترميمها](https://wrpdetailing.ae/ar/services/leather-upholstery/): تبديل الجلد وترميم المقاعد وخياطة حسب الطلب، مع تجديد بطانة السقف وألواح الأبواب ولوحة القيادة أو إعادة تنجيد المقصورة بالكامل.
 - [فيلم حماية الطلاء (PPF)](https://wrpdetailing.ae/ar/services/paint-protection-film/): فيلم بسماكة ٧٫٥ إلى ٨٫٥ مِل بتشطيبات لامعة ومطفية وملوّنة، وضمان يبدأ من خمس سنوات. يقاوم الحرارة والاصفرار ويطرد الماء، وتلتئم الخدوش السطحية الخفيفة ذاتياً.

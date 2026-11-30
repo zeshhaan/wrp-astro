@@ -4,8 +4,7 @@ import { freshState, quoteLeadFields, type Catalog } from './state';
 
 const catalog = {
   services: [],
-  ppf: { presets: [], facts: [], films: [], ceramicOnFilm: '' },
-  ceramic: { packages: [], facts: [] },
+  ppf: { presets: [], facts: [], films: [] },
   polish: { packages: [] },
   wash: { levels: [] },
   tint: { options: [] },
