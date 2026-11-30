@@ -11,6 +11,7 @@ const blog = defineCollection({
 			pubDate: z.coerce.date(),
 			updatedDate: z.coerce.date().optional(),
 			heroImage: z.string().optional(),
+			cardImage: z.string().optional(),
 			socialImage: z.object({ src: z.string(), alt: z.string() }).optional(),
 			category: z.enum(['guide', 'news', 'update', 'event', 'listicle']).default('guide'),
 			tags: z.array(z.string()).default([]),
@@ -43,6 +44,7 @@ const services = defineCollection({
 		subtitle: z.string(),
 		description: z.string(),
 		heroImage: z.string(),
+		heroImageAlt: z.string().optional(),
 		price: z.number().optional(),
 		lang: z.enum(['en', 'ar']).default('en'),
 		// SEO/H1 decoupling: metaTitle overrides the <title>, heroTitle overrides
@@ -131,6 +133,7 @@ const services = defineCollection({
 			subheading: z.string().optional(),
 			items: z.array(z.object({
 				image: z.string(), // base path without extension if using responsive variants
+				focusY: z.number().min(0).max(100).optional(),
 				title: z.string().optional(),
 				alt: z.string().optional(),
 				// Client work, so it is on the portfolio page too (under this

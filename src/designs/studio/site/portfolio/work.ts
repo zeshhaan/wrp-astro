@@ -65,7 +65,7 @@ export type FeedPhoto = WorkPhoto & {
   service: { slug: ServiceSlug; short: string; href: string };
 };
 
-const stripExt = (src: string) => src.replace(/^\/?/, '/').replace(/\.(webp|jpe?g|png|avif)$/i, '');
+const stripExt = (src: string) => src.replace(/^\/?/, '/').replace(/(?:-\d+w)?\.(webp|jpe?g|png|avif)$/i, '');
 
 /** Variant widths per folder, as scripts/optimize-images.mjs makes them. */
 function widthsOf(base: string): number[] {

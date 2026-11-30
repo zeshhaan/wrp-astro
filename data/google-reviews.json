@@ -246,6 +246,15 @@
     },
     {
       "reviewId": "Ci9DQUlRQUNvZENodHljRjlvT25FdFlrWlhORkpIU0dwZmEyUjZhMVo0YW1SeWMyYxAB",
+      "servicePhotos": [
+        {
+          "src": "/review-images/service-crops/arun_prasad_golf.webp",
+          "alt": {
+            "en": "Matte white Golf GTI in WRP’s installation bay",
+            "ar": "غولف GTI بيضاء مطفية داخل ورشة التركيب"
+          }
+        }
+      ],
       "reviewerName": "arun prasad",
       "reviewerInfo": "",
       "profilePhoto": "https://lh3.googleusercontent.com/a-/ALV-UjVFrY311tV_fJSJbjtsUIBdnB8qEcXc761GwLqnsG6wRu0pSJ5pBQ=s128-c-rp-mo-br100",
@@ -389,6 +398,7 @@
     },
     {
       "reviewId": "Ci9DQUlRQUNvZENodHljRjlvT2w5a2NuaFdPVmh2TVZVeVQwTlBNMEo0TFdFNVUxRRAB",
+      "servicePhotos": [],
       "reviewerName": "Ciby Koshy",
       "reviewerInfo": "",
       "profilePhoto": "https://lh3.googleusercontent.com/a-/ALV-UjW8fUJHHl9bYPdTVD51gcIhuVmtRFMO3YRpkbo0GVf-T5e1IrK7tw=s128-c-rp-mo-br100",
@@ -599,6 +609,15 @@
     },
     {
       "reviewId": "Ci9DQUlRQUNvZENodHljRjlvT21nMFRXUjFObE5TYzFKNVJtRmliV1JWYVVOd04yYxAB",
+      "servicePhotos": [
+        {
+          "src": "/review-images/service-crops/ansif_koolath_2.webp",
+          "alt": {
+            "en": "Red sports car parked alongside a silver car in the workshop",
+            "ar": "سيارة رياضية حمراء بجانب سيارة فضية في الورشة"
+          }
+        }
+      ],
       "reviewerName": "Ansif Koolath",
       "reviewerInfo": "",
       "profilePhoto": "https://lh3.googleusercontent.com/a-/ALV-UjUftTY2QU-gslg1pKVfRL9EVdL1LllPNusf6dZPFy4kFdcoD3ej=s128-c-rp-mo-br100",
@@ -853,6 +872,22 @@
     },
     {
       "reviewId": "Ci9DQUlRQUNvZENodHljRjlvT25KSFJVaDNTbEJqWWtGaGNGbDFSMFUzVEZNMWNVRRAB",
+      "servicePhotos": [
+        {
+          "src": "/review-images/service-crops/tariq_murad_patrol.webp",
+          "alt": {
+            "en": "Front grille and bodywork of a sand-coloured Nissan Patrol",
+            "ar": "شبك أمامي وهيكل نيسان باترول بلون رملي"
+          }
+        },
+        {
+          "src": "/review-images/service-crops/tariq_murad_3.webp",
+          "alt": {
+            "en": "Red and grey SUVs photographed side by side inside WRP",
+            "ar": "سيارتا دفع رباعي حمراء ورمادية داخل ورشة WRP"
+          }
+        }
+      ],
       "reviewerName": "Tariq Murad",
       "reviewerInfo": "2 reviews · 3 photos",
       "profilePhoto": "https://lh3.googleusercontent.com/a/ACg8ocINRYuZP1J_579HNdhBqLBvCjBTt8e2fAko1FtHYP42JN1ylQ=w72-h72-p-rp-mo-br100",
@@ -967,11 +1002,17 @@
       "ownerResponse": "Hi Mark, thank you so much for the 5-star review! We are thrilled to hear you had a great experience with us. Your support means the world to our team, and we can’t wait to see you again soon!",
       "ownerResponseDate": "2 weeks ago",
       "localImages": [
-        "review-images/mark_ban_1.jpg",
+        "service-photos/wrp-entrance-at-night-1200w.webp",
         "review-images/mark_ban_2.jpg",
         "review-images/mark_ban_3.jpg",
         "review-images/mark_ban_4.jpg"
       ],
+      "localImageAlts": {
+        "service-photos/wrp-entrance-at-night-1200w.webp": {
+          "en": "Two cars outside the illuminated WRP entrance at night, in a refined version of Mark Ban’s photo",
+          "ar": "سيارتان أمام مدخل WRP المضاء ليلًا، في نسخة محسّنة من صورة مارك بان"
+        }
+      },
       "serviceTags": [
         "premium-car-wash"
       ],
@@ -982,6 +1023,15 @@
     },
     {
       "reviewId": "Ci9DQUlRQUNvZENodHljRjlvT25SQmVHaEhTRXhOZVVabWJXNXJUMmRpT1RCSlYxRRAB",
+      "servicePhotos": [
+        {
+          "src": "/review-images/service-crops/abdul_ansaf_1.webp",
+          "alt": {
+            "en": "Dark windows on two cars parked in the workshop",
+            "ar": "نوافذ داكنة لسيارتين متوقفتين داخل الورشة"
+          }
+        }
+      ],
       "reviewerName": "Abdul Ansaf",
       "reviewerInfo": "Local Guide · 5 reviews · 33 photos",
       "profilePhoto": "https://lh3.googleusercontent.com/a-/ALV-UjWyK2ykNHfRamGaThiOtqdMFuxWWkPuxvOD1PYvCXwvG4OVcP8D=w72-h72-p-rp-mo-ba2-br100",

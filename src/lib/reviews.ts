@@ -13,6 +13,9 @@ export interface Review {
   text: string;
   images: string[];
   localImages: string[];
+  localImageAlts?: Record<string, Record<Locale, string>>;
+  /** Selected crops from this review for service pages. An empty list shows the text alone. */
+  servicePhotos?: { src: string; alt: Record<Locale, string> }[];
   localAvatar: string;
   likes: number;
   ownerResponse: string;
@@ -97,6 +100,8 @@ const serviceNameMap: Record<string, string> = {
 
 /** Build descriptive alt text for review images (SEO + AI-friendly) */
 export function getReviewImageAlt(review: Review, photoIndex: number, locale: Locale = 'en'): string {
+  const description = review.localImageAlts?.[review.localImages[photoIndex]]?.[locale];
+  if (description) return description;
   if (locale === 'ar') {
     return `سيارة ${review.reviewerName} بعد العناية بها في WRP. الصورة ${toLocalNum(photoIndex + 1, locale)} من ${toLocalNum(review.localImages.length || 1, locale)} في تقييم العميل.`;
   }
@@ -105,6 +110,16 @@ export function getReviewImageAlt(review: Review, photoIndex: number, locale: Lo
     .join(' and ') || 'car detailing';
   const total = review.localImages?.length || 1;
   return `${review.reviewerName}'s vehicle after ${services} at WRP Detailing Studio — verified customer review photo ${photoIndex + 1} of ${total}`;
+}
+
+export function getReviewPhotos(review: Review, locale: Locale, useServiceCrops = false) {
+  if (useServiceCrops && review.servicePhotos) {
+    return review.servicePhotos.map((photo) => ({ src: photo.src, alt: photo.alt[locale] }));
+  }
+  return review.localImages.map((path, index) => ({
+    src: `/${path}`,
+    alt: getReviewImageAlt(review, index, locale),
+  }));
 }
 
 const reviewMonthAr = new Intl.DateTimeFormat('ar-AE-u-ca-gregory-nu-arab', {

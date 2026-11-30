@@ -1,0 +1,46 @@
+{
+  "site": {
+    "en": "Car detailing in Dubai", "ar": "العناية بالسيارات في دبي",
+    "photos": [{ "src": "/ppf-coverage-hero.jpg" }, { "src": "/service-photos/audi-q8-coating-detail-1100w.webp" }]
+  },
+  "wrap": {
+    "en": "Vehicle wraps and finishes", "ar": "التغليف وتغيير اللون",
+    "photos": [{ "src": "/benefits-ppf-hero.jpg" }, { "src": "assets-src/service-photos/matte-bonnet-styling.jpg", "y": 0.8 }]
+  },
+  "reinforce": {
+    "en": "Paint protection and window film", "ar": "حماية الطلاء وتظليل الزجاج",
+    "photos": [{ "src": "/ppf-coverage-hero.jpg" }, { "src": "/window-film-install-hero.jpg" }]
+  },
+  "protect": {
+    "en": "Washing, polishing and cabin care", "ar": "الغسيل والتلميع والعناية بالمقصورة",
+    "photos": [{ "src": "assets-src/service-photos/subaru-foam-wash.jpg" }, { "src": "assets-src/service-photos/pajero-rear-seat-cleaning.jpg" }]
+  },
+  "portfolio": {
+    "en": "From the WRP workshop", "ar": "من أعمال استوديو WRP",
+    "photos": [{ "src": "/ppf/golf-gti/gti-studio-front.jpg", "y": 0.59 }, { "src": "/ppf/mini-cooper/mini-cooper-hero.jpg", "x": 0.84 }]
+  },
+  "reviews": {
+    "en": "Customer reviews", "ar": "آراء العملاء",
+    "photos": [{ "src": "/review-images/service-crops/arun_prasad_golf.webp" }, { "src": "/review-images/service-crops/ansif_koolath_2.webp", "y": 0.75 }]
+  },
+  "quote": {
+    "en": "Build your detailing quote", "ar": "احصل على عرض سعر لسيارتك",
+    "photos": [{ "src": "/models/cars/thumbs/sedan.webp", "contain": true }]
+  },
+  "contact-us": {
+    "en": "Visit us in Al Qusais", "ar": "زورونا في القصيص",
+    "photos": [{ "src": "assets-src/service-photos/wrp-entrance-at-night.jpg", "y": 0.03 }],
+    "entrance": true
+  },
+  "more-about-wrp": {
+    "en": "Inside the WRP studio", "ar": "داخل استوديو WRP",
+    "photos": [{ "src": "/portfolio/blue-subaru-wrx-sti-showroom.webp", "y": 0.77 }]
+  },
+  "blog": {
+    "en": "Car care guides", "ar": "أدلة العناية بالسيارات",
+    "photos": [{ "src": "/window-film-install-hero.jpg" }, { "src": "assets-src/service-photos/coating-applicator.jpg" }]
+  },
+  "privacy": { "en": "Privacy policy", "ar": "سياسة الخصوصية" },
+  "terms": { "en": "Terms of service", "ar": "شروط الاستخدام" },
+  "credits": { "en": "Website credits", "ar": "شكر وتقدير" }
+}

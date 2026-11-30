@@ -52,7 +52,7 @@ const MAX = 300;
         <ul class="rc__list" role="list">
           {reviews.map((r) => (
             <li class="rc__item">
-              <ReviewCard review={r} locale={locale} max={MAX} photos="first" />
+              <ReviewCard review={r} locale={locale} max={MAX} photos="first" servicePhotos />
             </li>
           ))}
         </ul>
