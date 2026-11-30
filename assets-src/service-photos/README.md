@@ -9,3 +9,5 @@
 | matte-bonnet-styling.jpg | Photo 1 in [A Khalid’s Google review](https://maps.app.goo.gl/JVRgNFWZiZfQAeW76). The customer describes a matte-black bonnet and spoiler. WRP identifies the work as custom wrapping. Neither specifies the film material. |
 | coating-applicator.jpg | Applicator on paint in the WRP homepage film, `public/video/hero/hero-1080.h264.mp4`, at 1.46 seconds. |
 | architectural-window-film.jpg | AI-generated illustration of residential film installation for the service card. |
+
+The PPF service photo `mini-cooper-ppf-door-edge` is a 4:5 crop of `public/ppf/mini-cooper/edge.webp`, a frame from WRP’s red Mini Cooper installation. The polish service photo `pajero-bonnet-machine-polishing` is a 4:5 crop of Andrew’s original review photo, `public/review-images/andrew_paul_joseph_braganza_3.jpg`. Both sets of responsive images are in `public/service-photos/`.
