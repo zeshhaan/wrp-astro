@@ -61,6 +61,7 @@ const services = defineCollection({
 		mainImage: z.string().optional(),
 			mainImageWidths: z.array(z.number()).nonempty().optional(),
 		mainImageAlt: z.string().optional(),
+		mainImageCaption: z.string().optional(),
 		// Icon features (4 features with icons)
 		iconFeatures: z.array(z.object({
 			icon: z.string(), // lucide icon name

@@ -184,6 +184,9 @@ function serviceToMarkdown(fm) {
   if (mainDesc1) parts.push(mainDesc1);
   if (mainDesc2) parts.push('', mainDesc2);
 
+  const caption = extractField(fm, 'mainImageCaption');
+  if (caption) parts.push('', `*${caption}*`);
+
   const startingPrice = extractField(fm, 'startingPrice');
   if (startingPrice) parts.push('', `Starting from AED ${startingPrice}`);
 
