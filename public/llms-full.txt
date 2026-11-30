@@ -1822,14 +1822,15 @@ If your interior needs a reset, start with [Leather & Upholstery Care](/services
 > See how WRP fits STEK Force Shield around a Mini Cooper’s rounded headlights, bonnet, wheel arches and hatch, from paint preparation to the final edge check.
 URL: https://wrpdetailing.ae/blog/mini-cooper-stek-ppf-installation/
 
-Look at the black trim below the window of this red Mini Cooper. The clear film has to follow that line across the door. At our Al Qusais workshop we positioned the sheet while it was still wet, then finished the edge against the trim. These two frames are from the full-body [STEK Force Shield paint protection film installation](/services/paint-protection-film/).
+On this red Mini Cooper, the edge of the clear film follows the black trim beneath the window. Watch how our installer lines up the wet film on the door during a full-body [STEK Force Shield installation](/services/paint-protection-film/) at our Al Qusais workshop.
 
-<figure id="door-film-edge">
-  <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0.65rem;">
-    <img src="/ppf/mini-cooper/door.webp" width="576" height="1024" loading="lazy" style="width:100%;height:auto;" alt="A WRP installer aligns a clear sheet of film over the red Mini’s door" />
-    <img src="/ppf/mini-cooper/edge.webp" width="576" height="1024" loading="lazy" style="width:100%;height:auto;" alt="Gloved hands finish the clear film beside the black window trim" />
-  </div>
-  <figcaption>The installer aligns the wet film across the door first. The close-up shows where the film meets the black window trim and the installer presses the edge into place.</figcaption>
+<figure class="workshop-detail" id="door-film-edge">
+  <workshop-clip>
+    <video controls muted loop playsinline preload="none" width="540" height="960" poster="/ppf/mini-cooper/door-edge-fitting.webp" aria-label="Fitting STEK Force Shield to the Mini Cooper door and window trim">
+      <source src="/ppf/mini-cooper/door-edge-fitting.mp4" type="video/mp4" />
+    </video>
+  </workshop-clip>
+  <figcaption>The installer shifts the wet film across the door, smooths it down and presses the edge into place beside the black trim.</figcaption>
 </figure>
 
 ## Watch the six-step fitting guide
@@ -1867,16 +1868,6 @@ We select the year and trim in the plotter software, then check the cut pattern 
 Slip solution lets the installer float the film into position before anchoring it. A soft-edged squeegee moves solution from the centre towards the edges. At the rounded headlight surrounds and deep bumper recesses, we distribute tension across the panel.
 
 Where the pattern needs relief, we plan its join in a sheltered recess so tension will not pull the corner up later.
-
-<figure class="workshop-detail">
-  <workshop-clip>
-    <video controls muted loop playsinline preload="none" width="540" height="960" poster="/ppf/mini-cooper/door.webp" aria-label="Aligning the clear film on the Mini Cooper door">
-      <source src="/ppf/mini-cooper/door-film.webm" type="video/webm" />
-      <source src="/ppf/mini-cooper/door-film.mp4" type="video/mp4" />
-    </video>
-  </workshop-clip>
-  <figcaption>Watch the installer move the wet film into alignment on the Mini’s door before fixing it in place.</figcaption>
-</figure>
 
 ## 5. Edge wrapping, tuck-ins and post-heating
 
@@ -4035,14 +4026,15 @@ URL: https://wrpdetailing.ae/ar/blog/leather-upholstery-care-dubai-guide/
 > ست مراحل لتركيب فيلم STEK Force Shield على ميني كوبر في دبي، من تنظيف مجاري السقف وفحص الطلاء إلى ضبط الفيلم حول المصابيح وأقواس العجلات.
 URL: https://wrpdetailing.ae/ar/blog/mini-cooper-stek-ppf-installation/
 
-انظر إلى الإطار الأسود أسفل نافذة الميني كوبر الحمراء. على امتداد الباب، يجب أن تحاذي حافة الفيلم الشفاف هذا الخط. في ورشتنا بالقصيص ضبطنا موضع الفيلم وهو رطب ثم ثبّتنا حافته بمحاذاة الإطار. هاتان اللقطتان من تركيب [فيلم حماية الطلاء STEK Force Shield](/ar/services/paint-protection-film/) على كامل هيكل السيارة.
+في هذه الميني كوبر الحمراء، تمتدّ حافة فيلم الحماية الشفاف بمحاذاة الإطار الأسود أسفل النافذة. شاهد كيف يضبط الفنّي موضع الفيلم على الباب وهو رطب أثناء تركيب [فيلم STEK Force Shield](/ar/services/paint-protection-film/) على كامل الهيكل في ورشتنا بالقصيص.
 
-<figure id="door-film-edge">
-  <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0.65rem;">
-    <img src="/ppf/mini-cooper/door.webp" width="576" height="1024" loading="lazy" style="width:100%;height:auto;" alt="فنّي من WRP يحاذي فيلم الحماية الشفاف على باب الميني الأحمر" />
-    <img src="/ppf/mini-cooper/edge.webp" width="576" height="1024" loading="lazy" style="width:100%;height:auto;" alt="يدَا الفنّي تثبّتان حافة الفيلم قرب الزخرفة السوداء أسفل النافذة" />
-  </div>
-  <figcaption>يضبط الفنّي موضع الفيلم وهو رطب على الباب. وفي اللقطة المقرّبة يظهر موضع التقاء الفيلم بإطار النافذة الأسود، حيث يضغط الفنّي الحافة لتثبيتها.</figcaption>
+<figure class="workshop-detail" id="door-film-edge">
+  <workshop-clip>
+    <video controls muted loop playsinline preload="none" width="540" height="960" poster="/ppf/mini-cooper/door-edge-fitting.webp" aria-label="تركيب فيلم STEK Force Shield على باب الميني كوبر بمحاذاة إطار النافذة">
+      <source src="/ppf/mini-cooper/door-edge-fitting.mp4" type="video/mp4" />
+    </video>
+  </workshop-clip>
+  <figcaption>يحرّك الفنّي الفيلم الرطب على الباب حتى يحاذي الإطار الأسود، ثم يُملّسه ويضغط على حافته لتثبيتها.</figcaption>
 </figure>
 
 ## شاهد خطوات تركيب الفيلم الستّ
@@ -4080,16 +4072,6 @@ URL: https://wrpdetailing.ae/ar/blog/mini-cooper-stek-ppf-installation/
 يتيح محلول التركيب تحريك الفيلم حتى يستقر في موضعه قبل تثبيت نقاط الارتكاز. وندفع المحلول من الوسط باتجاه الحواف بممسحة ناعمة. حول المصابيح الدائرية وتجاويف الصدام نوزّع الشدّ على اللوح.
 
 إذا احتاج القالب إلى شق لتخفيف الشدّ، نختار موضعاً محمياً داخل التجويف حتى لا ترتفع الزاوية لاحقاً.
-
-<figure class="workshop-detail">
-  <workshop-clip>
-    <video controls muted loop playsinline preload="none" width="540" height="960" poster="/ppf/mini-cooper/door.webp" aria-label="محاذاة الفيلم الشفاف على باب الميني">
-      <source src="/ppf/mini-cooper/door-film.webm" type="video/webm" />
-      <source src="/ppf/mini-cooper/door-film.mp4" type="video/mp4" />
-    </video>
-  </workshop-clip>
-  <figcaption>يحرّك الفنّي الفيلم الرطب حتى يحاذي حافة الباب، ثم يثبّته في موضعه.</figcaption>
-</figure>
 
 ## ٥. إنهاء الحواف وأقواس العجلات
 

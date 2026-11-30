@@ -18,14 +18,15 @@ relatedServices:
   - paint-protection-film
 ---
 
-Look at the black trim below the window of this red Mini Cooper. The clear film has to follow that line across the door. At our Al Qusais workshop we positioned the sheet while it was still wet, then finished the edge against the trim. These two frames are from the full-body [STEK Force Shield paint protection film installation](/services/paint-protection-film/).
+On this red Mini Cooper, the edge of the clear film follows the black trim beneath the window. Watch how our installer lines up the wet film on the door during a full-body [STEK Force Shield installation](/services/paint-protection-film/) at our Al Qusais workshop.
 
-<figure id="door-film-edge">
-  <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0.65rem;">
-    <img src="/ppf/mini-cooper/door.webp" width="576" height="1024" loading="lazy" style="width:100%;height:auto;" alt="A WRP installer aligns a clear sheet of film over the red Mini’s door" />
-    <img src="/ppf/mini-cooper/edge.webp" width="576" height="1024" loading="lazy" style="width:100%;height:auto;" alt="Gloved hands finish the clear film beside the black window trim" />
-  </div>
-  <figcaption>The installer aligns the wet film across the door first. The close-up shows where the film meets the black window trim and the installer presses the edge into place.</figcaption>
+<figure class="workshop-detail" id="door-film-edge">
+  <workshop-clip>
+    <video controls muted loop playsinline preload="none" width="540" height="960" poster="/ppf/mini-cooper/door-edge-fitting.webp" aria-label="Fitting STEK Force Shield to the Mini Cooper door and window trim">
+      <source src="/ppf/mini-cooper/door-edge-fitting.mp4" type="video/mp4" />
+    </video>
+  </workshop-clip>
+  <figcaption>The installer shifts the wet film across the door, smooths it down and presses the edge into place beside the black trim.</figcaption>
 </figure>
 
 ## Watch the six-step fitting guide
@@ -63,16 +64,6 @@ We select the year and trim in the plotter software, then check the cut pattern 
 Slip solution lets the installer float the film into position before anchoring it. A soft-edged squeegee moves solution from the centre towards the edges. At the rounded headlight surrounds and deep bumper recesses, we distribute tension across the panel.
 
 Where the pattern needs relief, we plan its join in a sheltered recess so tension will not pull the corner up later.
-
-<figure class="workshop-detail">
-  <workshop-clip>
-    <video controls muted loop playsinline preload="none" width="540" height="960" poster="/ppf/mini-cooper/door.webp" aria-label="Aligning the clear film on the Mini Cooper door">
-      <source src="/ppf/mini-cooper/door-film.webm" type="video/webm" />
-      <source src="/ppf/mini-cooper/door-film.mp4" type="video/mp4" />
-    </video>
-  </workshop-clip>
-  <figcaption>Watch the installer move the wet film into alignment on the Mini’s door before fixing it in place.</figcaption>
-</figure>
 
 ## 5. Edge wrapping, tuck-ins and post-heating
 
