@@ -498,7 +498,7 @@ const quoteHref = heroForm ? '#quote' : studioQuoteHref(locale);
   <ServiceCards currentService={slug} locale={locale} link={link} />
 
   <EndCta
-    image={heroBase}
+    image={slug === 'paint-protection-film' ? undefined : heroBase}
     heading={ctaHeading || (ar ? title : w.experience(title))}
     text={ctaDescription || (ar ? t(locale, 'contact.teamReady') : w.ctaDescription)}
     button={getQuote}

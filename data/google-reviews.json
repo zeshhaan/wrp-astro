@@ -1002,11 +1002,17 @@
       "ownerResponse": "Hi Mark, thank you so much for the 5-star review! We are thrilled to hear you had a great experience with us. Your support means the world to our team, and we can’t wait to see you again soon!",
       "ownerResponseDate": "2 weeks ago",
       "localImages": [
-        "review-images/mark_ban_1.jpg",
+        "service-photos/wrp-entrance-at-night-1200w.webp",
         "review-images/mark_ban_2.jpg",
         "review-images/mark_ban_3.jpg",
         "review-images/mark_ban_4.jpg"
       ],
+      "localImageAlts": {
+        "service-photos/wrp-entrance-at-night-1200w.webp": {
+          "en": "Two cars outside the illuminated WRP entrance at night, in a refined version of Mark Ban’s photo",
+          "ar": "سيارتان أمام مدخل WRP المضاء ليلًا، في نسخة محسّنة من صورة مارك بان"
+        }
+      },
       "serviceTags": [
         "premium-car-wash"
       ],

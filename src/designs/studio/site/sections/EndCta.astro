@@ -18,7 +18,7 @@ const { heading, text, button, href = '#', image = '/service-photos/wrp-entrance
 ---
 
 <section class="end" aria-labelledby="end-title">
-  <Picture base={image} alt="" sizes="100vw" class="end__bg" />
+  <Picture base={image} alt="" sizes="100vw" class={Astro.props.image ? 'end__bg' : 'end__bg end__bg--entrance'} />
   <div class="st-wrap end__inner">
     <h2 id="end-title" class="st-h2">{heading}</h2>
     {text && <p class="end__text">{text}</p>}
@@ -57,6 +57,9 @@ const { heading, text, button, href = '#', image = '/service-photos/wrp-entrance
     block-size: 100%;
     object-fit: cover;
     object-position: 50% 35%;
+  }
+  .end :global(.end__bg--entrance img) {
+    object-position: 63% 71%;
   }
   .end::before {
     content: '';

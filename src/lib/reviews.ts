@@ -13,6 +13,7 @@ export interface Review {
   text: string;
   images: string[];
   localImages: string[];
+  localImageAlts?: Record<string, Record<Locale, string>>;
   /** Selected crops from this review for service pages. An empty list shows the text alone. */
   servicePhotos?: { src: string; alt: Record<Locale, string> }[];
   localAvatar: string;
@@ -99,6 +100,8 @@ const serviceNameMap: Record<string, string> = {
 
 /** Build descriptive alt text for review images (SEO + AI-friendly) */
 export function getReviewImageAlt(review: Review, photoIndex: number, locale: Locale = 'en'): string {
+  const description = review.localImageAlts?.[review.localImages[photoIndex]]?.[locale];
+  if (description) return description;
   if (locale === 'ar') {
     return `سيارة ${review.reviewerName} بعد العناية بها في WRP. الصورة ${toLocalNum(photoIndex + 1, locale)} من ${toLocalNum(review.localImages.length || 1, locale)} في تقييم العميل.`;
   }

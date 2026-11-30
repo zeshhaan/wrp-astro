@@ -14,6 +14,6 @@
 
 ## Studio entrance
 
-The contact card and studio visit banners use an ImageGen-refined version of [Mark Ban’s Google Maps review photo](https://www.google.com/maps/reviews/data=!4m6!14m5!1m4!2m3!1sCi9DQUlRQUNvZENodHljRjlvT2s1eFRsRlZkRlpDVUZjeWJGcE1lRnBJWjFSdVJVRRAB!2m1!1s0x0:0x4eab63b124365b9b). The edit uses his original 6000 × 4000 upload and reduces the blue veil over the entrance and cars. His Google review continues to display the original photograph.
+The PPF closing banner, studio visit banners, contact card and first photo in Mark’s review on the website use an ImageGen-refined version of [Mark Ban’s Google Maps review photo](https://www.google.com/maps/reviews/data=!4m6!14m5!1m4!2m3!1sCi9DQUlRQUNvZENodHljRjlvT2s1eFRsRlZkRlpDVUZjeWJGcE1lRnBJWjFSdVJVRRAB!2m1!1s0x0:0x4eab63b124365b9b). The edit uses his original 6000 × 4000 upload and reduces the blue veil over the entrance and cars. The linked Google review is the source for the original photograph.
 
 The exterior reference was the storefront photograph on [WRP’s Google Business listing](https://www.google.com/maps?cid=5668734168443804571). The workshop interiors were checked against [WRP’s workshop reel](https://www.instagram.com/wrp_ae/reel/DemR6bXiWyq/) and [Badlands Performance’s workshop reel](https://www.instagram.com/badlands_performance_/reel/DgVvjTGOmZB/).
