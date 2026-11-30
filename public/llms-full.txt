@@ -1607,7 +1607,7 @@ In Dubai’s climate, your vehicle’s cabin faces fine desert sand, high humidi
     <source src="/workshop-films/cabin-en.mp4" type="video/mp4" />
     <track kind="chapters" src="/workshop-films/cabin-en.vtt" srclang="en" label="Steps" default />
   </video>
-  <figcaption>2 min 6 sec · A silent guide with footage from two cabin cleans at WRP’s Al Qusais studio.</figcaption>
+  <figcaption>2 min 6 sec · Silent video with captions.</figcaption>
 </figure>
 
 <div class="workshop-enquiry">
@@ -1634,7 +1634,7 @@ We remove the mats and vacuum loose sand from the carpets, seat folds and under-
       <source src="/interior-detailing/seat-rails.mp4" type="video/mp4" />
     </video>
   </workshop-clip>
-  <figcaption>With the seats out for a floor-mat installation, you can see the grit along the rails. The final shot shows the cleaned floor with the new mats in place. Watch WRP’s full interior cleaning and floor-mat reel.</figcaption>
+  <figcaption>With the seats out for a floor-mat installation, you can see the grit along the rails. Watch WRP’s full interior cleaning and floor-mat reel.</figcaption>
 </figure>
 
 ## 3. Material-specific chemical cleaning
@@ -3850,7 +3850,7 @@ URL: https://wrpdetailing.ae/ar/blog/interior-deep-detailing-process-dubai/
     <source src="/workshop-films/cabin-ar.mp4" type="video/mp4" />
     <track kind="chapters" src="/workshop-films/cabin-ar.vtt" srclang="ar" label="الخطوات" default />
   </video>
-  <figcaption>دقيقتان و٦ ثوانٍ · شرح صامت يتضمّن لقطات من تنظيف مقصورتين في ورشة WRP بالقصيص.</figcaption>
+  <figcaption>دقيقتان و٦ ثوانٍ · فيديو صامت مع شرح مكتوب.</figcaption>
 </figure>
 
 <div class="workshop-enquiry">
@@ -3877,7 +3877,7 @@ URL: https://wrpdetailing.ae/ar/blog/interior-deep-detailing-process-dubai/
       <source src="/interior-detailing/seat-rails.mp4" type="video/mp4" />
     </video>
   </workshop-clip>
-  <figcaption>أثناء تركيب دعاسات جديدة، كشف رفع المقاعد عن الحصى والأوساخ المتجمّعة على طول المجاري. تُظهر اللقطات الموضع قبل التنظيف ثم الأرضية بعد تركيب الدعاسات. شاهد فيديو WRP الكامل عن تنظيف المقصورة وتركيب الدعاسات.</figcaption>
+  <figcaption>أثناء تركيب دعاسات جديدة، كشف رفع المقاعد عن الحصى والأوساخ المتجمّعة على طول المجاري. شاهد فيديو WRP الكامل عن تنظيف المقصورة وتركيب الدعاسات.</figcaption>
 </figure>
 
 ## ٣. اختيار المنظف بحسب السطح

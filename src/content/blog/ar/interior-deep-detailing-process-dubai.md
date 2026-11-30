@@ -28,7 +28,7 @@ relatedServices:
     <source src="/workshop-films/cabin-ar.mp4" type="video/mp4" />
     <track kind="chapters" src="/workshop-films/cabin-ar.vtt" srclang="ar" label="الخطوات" default />
   </video>
-  <figcaption>دقيقتان و٦ ثوانٍ · شرح صامت يتضمّن لقطات من تنظيف مقصورتين في ورشة WRP بالقصيص.</figcaption>
+  <figcaption>دقيقتان و٦ ثوانٍ · فيديو صامت مع شرح مكتوب.</figcaption>
 </figure>
 
 <div class="workshop-enquiry">
@@ -55,7 +55,7 @@ relatedServices:
       <source src="/interior-detailing/seat-rails.mp4" type="video/mp4" />
     </video>
   </workshop-clip>
-  <figcaption>أثناء تركيب دعاسات جديدة، كشف رفع المقاعد عن الحصى والأوساخ المتجمّعة على طول المجاري. تُظهر اللقطات الموضع قبل التنظيف ثم الأرضية بعد تركيب الدعاسات. <a href="https://www.instagram.com/wrp_ae/reel/DfRyC9FCuv2/">شاهد فيديو WRP الكامل عن تنظيف المقصورة وتركيب الدعاسات</a>.</figcaption>
+  <figcaption>أثناء تركيب دعاسات جديدة، كشف رفع المقاعد عن الحصى والأوساخ المتجمّعة على طول المجاري. <a href="https://www.instagram.com/wrp_ae/reel/DfRyC9FCuv2/">شاهد فيديو WRP الكامل عن تنظيف المقصورة وتركيب الدعاسات</a>.</figcaption>
 </figure>
 
 ## ٣. اختيار المنظف بحسب السطح
