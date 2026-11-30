@@ -1,5 +1,5 @@
 ---
-title: "STEK PPF for Mini Cooper: Step-by-Step Workflow by WRP Detailing Solutions"
+title: "Fitting STEK PPF to a Mini Cooper"
 description: "See how WRP fits STEK Force Shield around a Mini Cooper’s rounded headlights, bonnet, wheel arches and hatch, from paint preparation to the final edge check."
 pubDate: 2026-11-29
 category: guide
@@ -22,7 +22,8 @@ When a Mini Cooper rolls into our PPF studio in Al Qusais, Dubai, its compact cu
 ## Watch the six-step fitting guide
 
 <figure class="workshop-overview" id="watch-guide">
-  <video controls playsinline preload="none" width="720" height="840" poster="/workshop-films/mini-en.webp" aria-label="Mini Cooper paint protection film installation with English on-screen captions">
+  <div class="workshop-film-product" dir="ltr"><img src="/logos/stek.png" alt="STEK" width="384" height="90" /> <span>Force Shield</span></div>
+  <video controls playsinline preload="none" width="720" height="840" poster="/workshop-films/mini-en.webp?v=stek-install" aria-label="Mini Cooper paint protection film installation with English on-screen captions">
     <source src="/workshop-films/mini-en.mp4" type="video/mp4" />
     <track kind="chapters" src="/workshop-films/mini-en.vtt" srclang="en" label="Steps" default />
   </video>

@@ -37,7 +37,7 @@ const visible = (url: string) => link(new URL(url).pathname + new URL(url).hash)
       crumbs.map((crumb, index) => (
         <li>
           {index === crumbs.length - 1 ? (
-            <span aria-current="page">{crumb.name}</span>
+            <current-crumb aria-current="page"><span>{crumb.name}</span></current-crumb>
           ) : (
             <a href={visible(crumb.url)}>{crumb.name}</a>
           )}
@@ -48,6 +48,55 @@ const visible = (url: string) => link(new URL(url).pathname + new URL(url).hash)
 </nav>
 
 <script type="application/ld+json" set:html={JSON.stringify(schema)} />
+
+<script>
+  class CurrentCrumb extends HTMLElement {
+    private observer?: ResizeObserver;
+    private frame = 0;
+    private settled = false;
+    private stop = () => {
+      this.settled = true;
+      cancelAnimationFrame(this.frame);
+    };
+
+    connectedCallback() {
+      const text = this.firstElementChild;
+      if (!text) return;
+      const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+      this.observer = new ResizeObserver(() => {
+        const distance = text.getBoundingClientRect().width - this.clientWidth;
+        const clipped = getComputedStyle(this).overflowX === 'auto' && distance > 1;
+        if (clipped) this.tabIndex = 0;
+        else this.removeAttribute('tabindex');
+        cancelAnimationFrame(this.frame);
+        if (!clipped || this.settled || reducedMotion.matches) return;
+
+        const end = getComputedStyle(this).direction === 'rtl' ? -distance : distance;
+        const start = performance.now() + 800;
+        const duration = Math.min(4000, Math.max(650, distance * 24));
+        const advance = (now: number) => {
+          if (reducedMotion.matches) return;
+          const progress = Math.max(0, Math.min(1, (now - start) / duration));
+          this.scrollLeft = progress * end;
+          if (progress < 1) this.frame = requestAnimationFrame(advance);
+          else this.settled = true;
+        };
+        this.frame = requestAnimationFrame(advance);
+      });
+      this.observer.observe(this);
+      this.observer.observe(text);
+      for (const event of ['pointerdown', 'wheel', 'focus']) this.addEventListener(event, this.stop);
+    }
+
+    disconnectedCallback() {
+      this.observer?.disconnect();
+      cancelAnimationFrame(this.frame);
+      for (const event of ['pointerdown', 'wheel', 'focus']) this.removeEventListener(event, this.stop);
+    }
+  }
+
+  if (!customElements.get('current-crumb')) customElements.define('current-crumb', CurrentCrumb);
+</script>
 
 <style>
   .crumbs ol {
@@ -79,5 +128,39 @@ const visible = (url: string) => link(new URL(url).pathname + new URL(url).hash)
   }
   .crumbs [aria-current] {
     color: var(--st-white);
+  }
+  @media (max-width: 47.99rem) {
+    .crumbs {
+      min-inline-size: 0;
+      max-inline-size: 100%;
+    }
+    .crumbs ol {
+      flex-wrap: nowrap;
+      white-space: nowrap;
+    }
+    .crumbs li {
+      flex: none;
+    }
+    .crumbs li:last-child {
+      flex: 0 1 auto;
+      min-inline-size: 0;
+    }
+    .crumbs current-crumb {
+      display: block;
+      min-inline-size: 0;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .crumbs current-crumb::-webkit-scrollbar {
+      display: none;
+    }
+    .crumbs current-crumb span {
+      display: block;
+      inline-size: max-content;
+    }
+    .crumbs current-crumb:focus-visible {
+      outline: 2px solid currentColor;
+      outline-offset: 2px;
+    }
   }
 </style>
