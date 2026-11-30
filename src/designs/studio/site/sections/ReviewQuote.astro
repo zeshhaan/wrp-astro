@@ -71,6 +71,7 @@ const initials = review?.reviewerName.split(' ').map((n) => n[0]).join('').toUpp
               </span>
             </span>
           </figcaption>
+          {review.videoReviewUrl && <a class="rq__source" href={review.videoReviewUrl}>{t(locale, 'reviews.watchCustomerVideo')}</a>}
           {translation && <details><summary>مترجم عن الإنجليزية · اقرأ النص الأصلي</summary><p lang="en" dir="ltr">{quote}</p></details>}
         </figure>
       </div>
@@ -95,6 +96,7 @@ const initials = review?.reviewerName.split(' ').map((n) => n[0]).join('').toUpp
   details { margin-block-start: 1rem; font-size: 0.9rem; }
   summary { cursor: pointer; text-decoration: underline; }
   details p { margin-block-start: 0.5rem; }
+  .rq__source { text-decoration: underline; }
   .rq__grid {
     display: grid;
     gap: 2.5rem;

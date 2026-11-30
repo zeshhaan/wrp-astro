@@ -57,7 +57,7 @@ export function reviewsPage(locale: Locale) {
     schema,
     marquee,
     withImages: getReviewsWithImages(),
-    textOnly: getAllReviews().filter((r) => !r.localImages?.length && r.text.length > 30),
+    textOnly: getAllReviews().filter((r) => !r.localImages?.length && r.text.trim().length > 0),
     joinLine,
   };
 }

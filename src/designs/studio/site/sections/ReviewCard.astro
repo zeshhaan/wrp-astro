@@ -86,9 +86,11 @@ const images = photos === 'first' ? available.slice(0, 1) : available;
       {r.reviewerInfo && <span class="rv__info" dir="auto">{reviewerInfo(r.reviewerInfo, locale)}</span>}
     </span>
   </p>
+  {r.videoReviewUrl && <a class="rv__source" href={r.videoReviewUrl}>{t(locale, 'reviews.watchCustomerVideo')}</a>}
 </article>
 
 <style>
+  .rv__source { text-decoration: underline; }
   .rv {
     display: grid;
     gap: 0.9rem;

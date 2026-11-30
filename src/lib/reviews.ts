@@ -13,6 +13,7 @@ export interface Review {
   text: string;
   images: string[];
   localImages: string[];
+  videoReviewUrl?: string;
   localImageAlts?: Record<string, Record<Locale, string>>;
   /** Selected crops from this review for service pages. An empty list shows the text alone. */
   servicePhotos?: { src: string; alt: Record<Locale, string> }[];
