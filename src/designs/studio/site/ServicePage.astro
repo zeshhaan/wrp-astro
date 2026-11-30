@@ -117,7 +117,7 @@ const money = (n: number) => (ar ? `${num(n.toLocaleString())} د.إ` : `AED ${n
 const imgBase = (src: string) => src.replace(/(?:-\d+w)?\.(jpe?g|png|webp|avif)$/i, '');
 
 // Same values as the live page (OG card, schema price range, quick answer, crumbs).
-const ogImage = `/og/service/${slug}.jpg`;
+const ogImage = `/og/${ar ? 'ar/' : ''}service/${slug}.jpg`;
 const displayedPackages = showPackages ? packages ?? [] : [];
 const lowPrice = startingPrice ?? (displayedPackages.length ? Math.min(...displayedPackages.map((p) => p.price)) : undefined);
 const highPrice = displayedPackages.length
@@ -145,6 +145,7 @@ const quoteHref = heroForm ? '#quote' : studioQuoteHref(locale);
   title={ar ? `${title} | WRP Detailing Studio` : metaTitle || `${title} | WRP Detailing Studio`}
   description={description}
   ogImage={ogImage}
+  ogImageAlt={slug === 'vehicle-wrapping' ? mainImageAlt : heroImageAlt}
   locale={locale}
   heroForm={heroForm}
   livePath={`${localizeUrl(`/services/${slug}/`, locale)}`}

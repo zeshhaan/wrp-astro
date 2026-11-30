@@ -8,6 +8,7 @@
  */
 import type { CollectionEntry } from 'astro:content';
 import StudioPage from './StudioPage.astro';
+import guideArt from '../../../../data/og-guides.json';
 import Breadcrumbs from './Breadcrumbs.astro';
 import ServiceCards from './sections/ServiceCards.astro';
 import ReviewQuote from './sections/ReviewQuote.astro';
@@ -52,8 +53,9 @@ const categoryLabel = (cat: string) => categoryLabels[locale]?.[cat] || cat;
 
 // The live BlogPosting JSON-LD, with the live URL.
 const canonicalURL = `${site}${livePath}`;
-const shareImage = socialImage?.src ?? heroImage;
-const ogImageURL = new URL(shareImage ?? '/og/site.jpg', site).toString();
+const guide = Object.hasOwn(guideArt, slug) ? guideArt[slug as keyof typeof guideArt] : undefined;
+const shareImage = socialImage?.src ?? (guide || heroImage ? `/og/blog/${slug}.jpg` : undefined);
+const ogImageURL = new URL(shareImage ?? (ar ? '/og/ar/site.jpg' : '/og/site.jpg'), site).toString();
 const toIsoDate = (d: Date | string) => new Date(d).toISOString().slice(0, 10);
 const topics = (tags || []).map((tag) => ({ '@type': 'Thing', name: tag }));
 const schema = {
@@ -95,7 +97,7 @@ const heroBase = heroImage ? heroImage.replace(/\.(jpe?g|png|webp|avif)$/, '') :
   livePath={livePath}
   ogType="article"
   ogImage={shareImage}
-  ogImageAlt={socialImage?.alt}
+  ogImageAlt={socialImage?.alt ?? guide?.[locale]}
   publishedTime={pubDate}
   modifiedTime={updatedDate}
   author={author}

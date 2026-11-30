@@ -1,0 +1,59 @@
+{
+  "benefits-of-ppf-dubai": {
+    "photos": [{ "src": "/ppf/mini-cooper/edge.webp", "y": 0.38 }, { "src": "/ppf/mini-cooper/mini-cooper-hero.jpg", "x": 0.84 }],
+    "en": "Film being finished around a red Mini’s panel edge beside the finished car", "ar": "تركيب الفيلم حول حافة لوحة ميني حمراء بجانب السيارة بعد اكتمال العمل"
+  },
+  "car-polish-vs-paint-correction-guide": {
+    "photos": [{ "src": "assets-src/service-photos/pajero-bonnet-polishing.jpg" }],
+    "en": "A machine polishing pad working across a white bonnet", "ar": "قرص آلة تلميع على غطاء محرك أبيض"
+  },
+  "ceramic-coating-dubai-guide": {
+    "photos": [{ "src": "assets-src/service-photos/coating-applicator.jpg" }, { "src": "/service-photos/audi-q8-coating-detail-1100w.webp" }],
+    "en": "A coating applicator on paint alongside the gloss on a blue Audi Q8", "ar": "أداة تطبيق الطلاء بجانب اللمعان على هيكل أودي Q8 زرقاء"
+  },
+  "first-30-days-after-ppf-window-tint-ceramic-coating": {
+    "photos": [{ "src": "assets-src/service-photos/subaru-foam-wash.jpg" }],
+    "en": "A wash mitt on a foamed windscreen during a hand wash", "ar": "قفاز غسيل على زجاج أمامي مغطى بالرغوة أثناء الغسيل اليدوي"
+  },
+  "paint-protection-film-dubai": {
+    "photos": [{ "src": "/ppf-coverage-hero.jpg" }],
+    "en": "Clear protective film being positioned over a bonnet", "ar": "تثبيت فيلم حماية شفاف على غطاء المحرك"
+  },
+  "ppf-coverage-dubai-front-end-vs-full-body": {
+    "photos": [{ "src": "/ppf/coverage/half-body.png", "contain": true, "background": "#ffffff" }, { "src": "/ppf/coverage/full-body.png", "contain": true, "background": "#ffffff" }],
+    "en": "Two coverage diagrams with the front panels and full body highlighted in red", "ar": "مخططان يوضّحان باللون الأحمر تغطية الأجزاء الأمامية وتغطية الهيكل بالكامل"
+  },
+  "ppf-vs-ceramic-coating": {
+    "photos": [{ "src": "/ppf-coverage-hero.jpg" }, { "src": "assets-src/service-photos/coating-applicator.jpg" }],
+    "en": "Clear film being installed beside ceramic coating being applied to paint", "ar": "تركيب فيلم حماية شفاف بجانب تطبيق طلاء السيراميك على الهيكل"
+  },
+  "stek-vs-avery-dennison-ppf": {
+    "photos": [{ "src": "/ppf-coverage-hero.jpg" }],
+    "brands": ["/logos/stek.png", "/logos/avery-dennison.png"],
+    "en": "Clear film on a bonnet with the STEK and Avery Dennison brand marks", "ar": "فيلم شفاف على غطاء المحرك مع شعاري STEK وAvery Dennison"
+  },
+  "is-ppf-worth-it-dubai": {
+    "photos": [{ "src": "/ppf/mini-cooper/door.webp", "y": 0.50 }, { "src": "/ppf-worth-it-hero.jpg", "x": 0.71 }],
+    "en": "Transparent film laid over a red door beside a close-up of finished paint", "ar": "فيلم شفاف على باب أحمر بجانب لقطة قريبة لطلاء سيارة"
+  },
+  "what-makes-a-premium-ppf-installation-different": {
+    "photos": [{ "src": "/ppf/mini-cooper/edge.webp", "y": 0.40 }, { "src": "/premium-ppf-install-hero.jpg", "x": 0.60 }],
+    "en": "A close-up of a film edge being tucked and a finished Rolls-Royce Cullinan", "ar": "لقطة قريبة لتثبيت حافة الفيلم ورولز رويس كولينان بعد اكتمال العمل"
+  },
+  "what-makes-a-premium-window-tinting-service-different": {
+    "photos": [{ "src": "/window-film-install-hero.jpg" }, { "src": "/premium-tint-hero.jpg", "x": 0.55 }],
+    "en": "Film being positioned on a window and the finished side glass of a Cybertruck", "ar": "تركيب الفيلم على نافذة والزجاج الجانبي المظلل لسايبرترك"
+  },
+  "leather-upholstery-care-dubai-guide": {
+    "photos": [{ "src": "assets-src/service-photos/pajero-rear-seat-cleaning.jpg" }, { "src": "/upholstery/luxury-jaguar-complete-seat-upholstery.jpg" }],
+    "en": "A leather seat being wiped beside a detail of stitched upholstery", "ar": "تنظيف مقعد جلدي بجانب لقطة قريبة لخياطة التنجيد"
+  },
+  "window-tinting-dubai-legal-heat-guide": {
+    "photos": [{ "src": "/window-tint/suzuki-jimny-navy.jpg", "y": 0.47 }],
+    "en": "Tinted side windows and windscreen on a blue Suzuki Jimny", "ar": "زجاج جانبي مظلل وزجاج أمامي لسوزوكي جيمني زرقاء"
+  },
+  "golf-gti-ppf-installation": {
+    "photos": [{ "src": "/ppf/golf-gti/gti-studio-front.jpg", "y": 0.56 }],
+    "en": "The white Golf GTI after its matte PPF installation", "ar": "غولف GTI بيضاء بعد تركيب فيلم حماية الطلاء المطفي"
+  }
+}

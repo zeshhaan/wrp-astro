@@ -59,7 +59,15 @@ const placeholders = Object.fromEntries(
 const Heading = copy.headingTag;
 ---
 
-<StudioPage title={copy.title} description={copy.description} locale={locale} livePath={localizeUrl('/contact-us/', locale)}>
+<StudioPage
+  title={copy.title}
+  description={copy.description}
+  locale={locale}
+  livePath={localizeUrl('/contact-us/', locale)}
+  ogImageAlt={locale === 'ar'
+    ? 'سيارتان أمام المدخل المضاء لاستوديو WRP في القصيص ليلاً'
+    : 'Two cars outside the illuminated entrance to WRP’s studio in Al Qusais at night'}
+>
   <script type="application/ld+json" set:html={JSON.stringify(copy.schema)} />
   <section class="ct">
     <Picture base="/luxury-car-detailing-studio-interior-minimal-black" alt="" sizes="100vw" widths={[800, 1200]} loading="eager" class="ct__bg" />
