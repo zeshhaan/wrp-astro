@@ -39,7 +39,7 @@ const others = (await getLocalizedServices(locale))
       slug,
       description: s.data.description,
       photo: card ?? {
-        image: s.data.heroImage.replace(/\.(jpe?g|png|webp)$/i, ''),
+        image: s.data.heroImage.replace(/(?:-\d+w)?\.(jpe?g|png|webp|avif)$/i, ''),
         alt: s.data.title,
         widths: [480, 800],
       },

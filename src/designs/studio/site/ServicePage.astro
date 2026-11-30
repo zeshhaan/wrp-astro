@@ -48,6 +48,7 @@ const {
   subtitle,
   description,
   heroImage,
+  heroImageAlt,
   metaTitle,
   heroTitle,
   heroDescription,
@@ -113,7 +114,7 @@ const num = (n: string | number) => toLocalNum(n, locale);
 /** A price as each live page writes it: "AED 1,500" or "١٬٥٠٠ د.إ". */
 const money = (n: number) => (ar ? `${num(n.toLocaleString())} د.إ` : `AED ${n.toLocaleString()}`);
 
-const imgBase = (src: string) => src.replace(/\.(jpe?g|png|webp|avif)$/i, '');
+const imgBase = (src: string) => src.replace(/(?:-\d+w)?\.(jpe?g|png|webp|avif)$/i, '');
 
 // Same values as the live page (OG card, schema price range, quick answer, crumbs).
 const ogImage = `/og/service/${slug}.jpg`;
@@ -167,7 +168,7 @@ const quoteHref = heroForm ? '#quote' : studioQuoteHref(locale);
 
   <PageHero
     image={heroBase}
-    imageAlt={ar ? title : w.heroAlt(title, subtitle)}
+    imageAlt={heroImageAlt ?? (ar ? title : w.heroAlt(title, subtitle))}
     eyebrow={subtitle}
     title={(!ar && heroTitle) || title}
     lede={(!ar && heroDescription) || description}
@@ -490,12 +491,13 @@ const quoteHref = heroForm ? '#quote' : studioQuoteHref(locale);
     }
   </Faq>
 
-  <ReviewQuote serviceSlug={slug} locale={locale} />
+  <ReviewQuote serviceSlug={slug} locale={locale} servicePhotos />
   <ReviewCards serviceSlug={slug} heading={ar ? title : w.reviewsHeading(title)} locale={locale} link={link} />
   <PostCards serviceId={slug} locale={locale} link={link} />
   <ServiceCards currentService={slug} locale={locale} link={link} />
 
   <EndCta
+    image={heroBase}
     heading={ctaHeading || (ar ? title : w.experience(title))}
     text={ctaDescription || (ar ? t(locale, 'contact.teamReady') : w.ctaDescription)}
     button={getQuote}

@@ -90,6 +90,29 @@ const split = Astro.slots.has('aside');
     gap: 2.5rem;
     align-items: end;
   }
+  @media (width < 62rem) {
+    /* Size the service photo to the introduction, independently of the form. */
+    .ph--split {
+      grid-template-columns: minmax(0, 1fr);
+      grid-template-rows: auto auto;
+      padding-block: 0 4.5rem;
+    }
+    .ph--split .ph__grid {
+      display: contents;
+    }
+    .ph--split :global(.ph__bg),
+    .ph--split::before,
+    .ph--split .ph__inner {
+      grid-area: 1 / 1 / 2 / 2;
+    }
+    .ph--split .ph__inner {
+      padding: 8rem var(--st-gutter-x) 2rem;
+    }
+    .ph--split .ph__aside {
+      grid-area: 2 / 1;
+      margin-inline: var(--st-gutter-x);
+    }
+  }
   @media (min-width: 62rem) {
     .ph--split .ph__grid {
       grid-template-columns: minmax(0, 1.25fr) minmax(22rem, 1fr);

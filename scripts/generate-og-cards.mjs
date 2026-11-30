@@ -37,7 +37,12 @@ async function photoDataUri(publicPath) {
   try {
     const buf = await readFile(join(PUBLIC, publicPath.replace(/^\//, '')));
     const ext = publicPath.split('.').pop()?.toLowerCase();
-    const mime = ext === 'png' ? 'image/png' : ext === 'webp' ? 'image/webp' : 'image/jpeg';
+    // Satori can embed PNG and JPEG. Some service heroes are responsive WebP files.
+    if (ext === 'webp') {
+      const jpeg = await sharp(buf).jpeg({ quality: 90 }).toBuffer();
+      return `data:image/jpeg;base64,${jpeg.toString('base64')}`;
+    }
+    const mime = ext === 'png' ? 'image/png' : 'image/jpeg';
     return `data:${mime};base64,${buf.toString('base64')}`;
   } catch (error) {
     console.warn(`  ! could not read ${publicPath}: ${error.message}`);

@@ -6,20 +6,21 @@
  * More than one photo crossfades every 5 seconds (paused for reduced motion).
  */
 import type { Review } from '@/lib/reviews';
-import { getBestReviewForService, getReviewImageAlt, reviewDate, reviewStars } from '@/lib/reviews';
+import { getBestReviewForService, getReviewPhotos, reviewDate, reviewStars } from '@/lib/reviews';
 import { t, type Locale } from '@/i18n/translations';
 import Icon from '../../Icon.astro';
 import { translatedExcerpt } from '../../review-excerpts-ar';
 
 interface Props {
   serviceSlug?: string;
+  servicePhotos?: boolean;
   review?: Review;
   locale?: Locale;
 }
 
-const { serviceSlug, review: given, locale = 'en' } = Astro.props;
+const { serviceSlug, review: given, locale = 'en', servicePhotos = false } = Astro.props;
 const review = given ?? (serviceSlug ? getBestReviewForService(serviceSlug) : undefined);
-const photos = review?.localImages ?? [];
+const photos = review ? getReviewPhotos(review, locale, servicePhotos) : [];
 const quote = review ? review.highlightQuote || review.text.split('.').slice(0, 2).join('.') + '.' : '';
 const translation = locale === 'ar' ? translatedExcerpt(quote) : undefined;
 const initials = review?.reviewerName.split(' ').map((n) => n[0]).join('').toUpperCase().slice(0, 2);
@@ -33,8 +34,8 @@ const initials = review?.reviewerName.split(' ').map((n) => n[0]).join('').toUpp
           <div class="rq__photos" data-rq-photos>
             {photos.map((img, i) => (
               <img
-                src={`/${img}`}
-                alt={getReviewImageAlt(review, i, locale)}
+                src={img.src}
+                alt={img.alt}
                 width="600"
                 height="450"
                 loading="lazy"

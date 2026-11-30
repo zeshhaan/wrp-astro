@@ -1,6 +1,6 @@
 ---
 /**
- * Photos of real jobs in a square grid; tapping one opens it full size in a
+ * Photos of real jobs in a grid; tapping one opens it full size in a
  * <dialog> with previous/next (arrow keys too) and Escape to close. Studio
  * version of the service pages' "Real-time work" gallery and its lightbox.
  */
@@ -11,6 +11,7 @@ interface Item {
   image: string;
   title?: string;
   alt?: string;
+  focusY?: number;
 }
 
 interface Props {
@@ -40,6 +41,7 @@ const base = (src: string) => src.replace(/\.(jpe?g|png|webp|avif)$/i, '');
             <button
               type="button"
               class="wg__tile"
+              style={item.focusY !== undefined ? `--gallery-focus: ${item.focusY}%` : undefined}
               data-wg-open={i}
               data-full={`${base(item.image)}-1200w.webp`}
               aria-label={item.title || (locale === 'ar' ? `عرض صورة من أعمالنا في ${name}` : `View ${name} work`)}
@@ -48,7 +50,7 @@ const base = (src: string) => src.replace(/\.(jpe?g|png|webp|avif)$/i, '');
                 base={base(item.image)}
                 alt={item.alt || item.title || name}
                 widths={[480, 800, 1200]}
-                sizes="(min-width: 64rem) 33vw, (min-width: 40rem) 50vw, 100vw"
+                sizes="(min-width: 56rem) 33vw, (min-width: 30rem) 50vw, calc(100vw - 2rem)"
                 width={1200}
                 height={1200}
               />
@@ -130,14 +132,21 @@ const base = (src: string) => src.replace(/\.(jpe?g|png|webp|avif)$/i, '');
     position: relative;
     display: block;
     inline-size: 100%;
-    aspect-ratio: 1;
+    aspect-ratio: 3 / 2;
     padding: 0;
     border: 0;
     overflow: hidden;
     background: var(--st-coal);
     cursor: zoom-in;
   }
+  .wg__tile :global(picture) {
+    position: absolute;
+    inset: 0;
+    display: block;
+  }
   .wg__tile :global(img) {
+    display: block;
+    object-position: center var(--gallery-focus, 66%);
     inline-size: 100%;
     block-size: 100%;
     object-fit: cover;
