@@ -2,7 +2,7 @@
 title: "First 30 Days After PPF, Window Tint, or Ceramic Coating: What to Do and Avoid"
 description: "A clear 30-day aftercare plan for Paint Protection Film (PPF), window tinting, and ceramic coating so your protection performs the way it should."
 pubDate: 2026-02-15
-updatedDate: 2026-11-27
+updatedDate: 2026-11-30
 category: guide
 tags:
   - ppf
@@ -139,7 +139,7 @@ If needed, you can book [Premium Car Wash](/services/premium-car-wash/) as a saf
 ## Final Thought
 
 The first 30 days are where long-term outcomes are set.  
-Handle this month well, and your PPF, tint, and coating will perform better for years.
+Keep the handover instructions with your invoice so you can refer to them if the film changes or water starts behaving differently on the coating.
 
 If you want a service-specific aftercare plan for your car, start with:
 

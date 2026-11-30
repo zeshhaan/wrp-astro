@@ -17,6 +17,7 @@
  * Never imports src/styles/global.css: Studio owns its whole visual system.
  */
 import { SEO } from 'astro-seo';
+import pageCards from '../../../../data/og-pages.json';
 import { Font } from 'astro:assets';
 import Schema from '@/components/Schema.astro';
 import type { Review } from '@/lib/reviews';
@@ -104,8 +105,9 @@ const alternatePath = getAlternateUrl(livePath, locale);
 const alternateUrl = new URL(alternatePath, Astro.site).toString();
 const robotsOff = noindex || isLab;
 
-// Same OG image rules as BaseLayout: generated cards are 1200x630, photos say nothing.
-const resolvedOgImage = ogImage ?? '/og/site.jpg';
+const pageKey = livePath.replace(/^\/(?:ar(?:\/|$))?/, '').replace(/\/$/, '');
+const cardKey = Object.hasOwn(pageCards, pageKey) ? pageKey : 'site';
+const resolvedOgImage = ogImage ?? `/og/${isArabic ? 'ar/' : ''}${cardKey}.jpg`;
 const ogImageURL = new URL(resolvedOgImage, Astro.site).toString();
 const isGeneratedCard = resolvedOgImage.startsWith('/og/');
 

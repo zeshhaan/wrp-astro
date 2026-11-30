@@ -118,7 +118,7 @@ async function main() {
   console.log('\n📁 Processing homepage hero images...');
   const heroDir = 'public';
   const heroFiles = (await readdir(heroDir))
-    .filter(f => f.startsWith('luxury-') && f.endsWith('.jpg'));
+    .filter(f => (f.startsWith('luxury-') && f.endsWith('.jpg')) || f === 'window-film-install-hero.jpg');
 
   for (const file of heroFiles) {
     const baseName = parse(file).name;

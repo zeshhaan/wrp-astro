@@ -50,6 +50,7 @@ const {
   subtitle,
   description,
   heroImage,
+  heroImageAlt,
   metaTitle,
   heroTitle,
   heroDescription,
@@ -115,10 +116,10 @@ const num = (n: string | number) => toLocalNum(n, locale);
 /** A price as each live page writes it: "AED 1,500" or "١٬٥٠٠ د.إ". */
 const money = (n: number) => (ar ? `${num(n.toLocaleString())} د.إ` : `AED ${n.toLocaleString()}`);
 
-const imgBase = (src: string) => src.replace(/\.(jpe?g|png|webp|avif)$/i, '');
+const imgBase = (src: string) => src.replace(/(?:-\d+w)?\.(jpe?g|png|webp|avif)$/i, '');
 
 // Same values as the live page (OG card, schema price range, quick answer, crumbs).
-const ogImage = `/og/service/${slug}.jpg`;
+const ogImage = `/og/${ar ? 'ar/' : ''}service/${slug}.jpg`;
 const displayedPackages = showPackages ? packages ?? [] : [];
 const lowPrice = startingPrice ?? (displayedPackages.length ? Math.min(...displayedPackages.map((p) => p.price)) : undefined);
 const highPrice = displayedPackages.length
@@ -147,6 +148,7 @@ const quoteHref = heroForm ? '#quote' : studioQuoteHref(locale);
   title={ar ? `${title} | WRP Detailing Studio` : metaTitle || `${title} | WRP Detailing Studio`}
   description={description}
   ogImage={ogImage}
+  ogImageAlt={slug === 'vehicle-wrapping' ? mainImageAlt : heroImageAlt}
   locale={locale}
   heroForm={heroForm}
   livePath={`${localizeUrl(`/services/${slug}/`, locale)}`}
@@ -170,7 +172,7 @@ const quoteHref = heroForm ? '#quote' : studioQuoteHref(locale);
 
   <PageHero
     image={heroBase}
-    imageAlt={ar ? title : w.heroAlt(title, subtitle)}
+    imageAlt={heroImageAlt ?? (ar ? title : w.heroAlt(title, subtitle))}
     eyebrow={subtitle}
     title={(!ar && heroTitle) || title}
     lede={(!ar && heroDescription) || description}
@@ -481,24 +483,21 @@ const quoteHref = heroForm ? '#quote' : studioQuoteHref(locale);
       })),
     }}
   >
-    {
-      !ar && (
-        <>
-          {slug === 'ceramic-coating' && (
-            <><a href={link('/blog/ceramic-coating-dubai-guide/')}>Read our guide to ceramic coating costs and aftercare.</a>{' '}</>
-          )}
-          {t(locale, 'services.faqMore')} <a href={link(localizeUrl('/contact-us/', locale))}>{t(locale, 'services.faqContact')}</a>
-        </>
-      )
-    }
+    {slug === 'ceramic-coating' && (
+      <><a href={link(localizeUrl('/blog/ceramic-coating-dubai-guide/', locale))}>
+        {ar ? 'اقرأ دليل تكلفة طلاء السيراميك والعناية به.' : 'Read our guide to ceramic coating costs and aftercare.'}
+      </a>{' '}</>
+    )}
+    {!ar && <>{t(locale, 'services.faqMore')} <a href={link(localizeUrl('/contact-us/', locale))}>{t(locale, 'services.faqContact')}</a></>}
   </Faq>
 
-  <ReviewQuote serviceSlug={slug} locale={locale} />
+  <ReviewQuote serviceSlug={slug} locale={locale} servicePhotos />
   <ReviewCards reviews={reviews} heading={ar ? `آراء العملاء في خدمة ${title}` : w.reviewsHeading(title)} locale={locale} link={link} />
   <PostCards serviceId={slug} locale={locale} link={link} />
   <ServiceCards currentService={slug} locale={locale} link={link} />
 
   <EndCta
+    image={slug === 'paint-protection-film' ? undefined : heroBase}
     heading={ctaHeading || (ar ? title : w.experience(title))}
     text={ctaDescription || (ar ? t(locale, 'contact.teamReady') : w.ctaDescription)}
     button={getQuote}
@@ -796,7 +795,8 @@ const quoteHref = heroForm ? '#quote' : studioQuoteHref(locale);
 
   /* Comparison table. */
   .cmp__scroll {
-    position: relative; /* Keep absolute screen-reader labels inside the scroll region. */
+    /* Keep the cells' visually hidden labels inside the horizontal scroller. */
+    position: relative;
     overflow-x: auto;
     border: 1px solid var(--st-line-light);
   }

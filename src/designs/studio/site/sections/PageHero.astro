@@ -90,7 +90,32 @@ const split = Astro.slots.has('aside');
     gap: 2.5rem;
     align-items: end;
   }
-  @media (min-width: 62rem) {
+  /* Once the 30rem form and its two gutters fit, the photo can also fill
+     the space beside the form, even while the content is stacked. */
+  @media (width <= 32rem) {
+    .ph--split {
+      grid-template-columns: minmax(0, 1fr);
+      grid-template-rows: auto auto;
+      padding-block: 0 4.5rem;
+    }
+    .ph--split .ph__grid {
+      display: contents;
+    }
+    .ph--split :global(.ph__bg),
+    .ph--split::before,
+    .ph--split .ph__inner {
+      grid-area: 1 / 1 / 2 / 2;
+    }
+    .ph--split .ph__inner {
+      padding: 8rem var(--st-gutter-x) 2rem;
+    }
+    .ph--split .ph__aside {
+      grid-area: 2 / 1;
+      margin-inline: var(--st-gutter-x);
+    }
+  }
+  /* The full quote form appears at 48rem. Place both columns on the photo. */
+  @media (width >= 48rem) {
     .ph--split .ph__grid {
       grid-template-columns: minmax(0, 1.25fr) minmax(22rem, 1fr);
       gap: 3.5rem;
@@ -98,6 +123,22 @@ const split = Astro.slots.has('aside');
     }
     .ph--split {
       padding-block: 9rem 5rem;
+    }
+  }
+  @media (48rem <= width < 62rem) {
+    .ph--split .ph__grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1.5rem;
+    }
+    .ph--split {
+      padding-block: 7rem 4rem;
+    }
+    /* Frame the work on the open side of the quote card in each language. */
+    .ph--split :global(.ph__bg img) {
+      object-position: 90% 45%;
+    }
+    .ph--split:dir(rtl) :global(.ph__bg img) {
+      object-position: 35% 45%;
     }
   }
   .ph--split .ph__title {

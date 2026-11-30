@@ -14,6 +14,7 @@ author: WRP Detailing Studio
 readingTime: 8
 featured: false
 heroImage: /luxury-car-detailing-craftsman-working-black-and-w.jpg
+cardImage: /service-photos/pajero-bonnet-polishing
 relatedServices:
   - polish
   - ceramic-coating
