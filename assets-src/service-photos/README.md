@@ -10,4 +10,9 @@
 | coating-applicator.jpg | Applicator on paint in the WRP homepage film, `public/video/hero/hero-1080.h264.mp4`, at 1.46 seconds. |
 | architectural-window-film.jpg | AI-generated illustration of residential film installation for the service card. |
 
-The PPF service photo `mini-cooper-ppf-door-edge` is a 4:5 crop of `public/ppf/mini-cooper/edge.webp`, a frame from WRP’s red Mini Cooper installation. The polish service photo `pajero-bonnet-machine-polishing` is a 4:5 crop of Andrew’s original review photo, `public/review-images/andrew_paul_joseph_braganza_3.jpg`. Both sets of responsive images are in `public/service-photos/`.
+Use still photographs for the PPF and polish service-page feature sections.
+
+| Feature photo | Source |
+| --- | --- |
+| `cullinan-ppf-workshop` | 4:5 crop of the 1440 × 1440 workshop photograph `public/ppf/rolls-royce-cullinan.jpg` from WRP’s Instagram carousel. WRP confirmed the finished PPF job for its client gallery. |
+| `pajero-bonnet-machine-polishing` | 4:5 crop of Andrew’s original review photograph, `public/review-images/andrew_paul_joseph_braganza_3.jpg`. |
