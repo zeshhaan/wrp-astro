@@ -60,7 +60,6 @@ const {
   mainDescription2,
   mainImage,
   mainImageAlt,
-  mainImageCaption,
   mainImageWidths,
   iconFeatures,
   startingPrice,
@@ -225,18 +224,15 @@ const quoteHref = heroForm ? '#quote' : studioQuoteHref(locale);
               </ul>
             )}
           </div>
-          <figure class="intro__figure">
-            <Picture
-              base={imgBase(mainImage || heroImage)}
-              widths={mainImageWidths}
-              alt={mainImageAlt || (ar ? title : `${title} Detail`)}
-              sizes="(min-width: 56rem) 45vw, 100vw"
-              width={1200}
-              height={1500}
-              class="intro__img"
-            />
-            {mainImageCaption && <figcaption>{mainImageCaption}</figcaption>}
-          </figure>
+          <Picture
+            base={imgBase(mainImage || heroImage)}
+            widths={mainImageWidths}
+            alt={mainImageAlt || (ar ? title : `${title} Detail`)}
+            sizes="(min-width: 56rem) 45vw, 100vw"
+            width={1200}
+            height={1500}
+            class="intro__img"
+          />
         </div>
       </section>
     )
@@ -537,6 +533,9 @@ const quoteHref = heroForm ? '#quote' : studioQuoteHref(locale);
   }
 
   /* What it is: text beside a tall photo. */
+  .intro {
+    scroll-margin-block-start: 7rem;
+  }
   .intro__grid {
     display: grid;
     gap: 2.5rem;
@@ -555,18 +554,6 @@ const quoteHref = heroForm ? '#quote' : studioQuoteHref(locale);
   .intro__p {
     color: var(--st-ink-2);
     font-size: 1.0625rem;
-  }
-  .intro {
-    scroll-margin-block-start: 7rem;
-  }
-  .intro__figure {
-    margin: 0;
-    min-inline-size: 0;
-  }
-  .intro__figure figcaption {
-    margin-block-start: 0.75rem;
-    color: var(--st-ink-2);
-    font-size: 0.9375rem;
   }
   .intro :global(.intro__img img) {
     inline-size: 100%;
