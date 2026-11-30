@@ -10,9 +10,12 @@
 | coating-applicator.jpg | Applicator on paint in the WRP homepage film, `public/video/hero/hero-1080.h264.mp4`, at 1.46 seconds. |
 | architectural-window-film.jpg | AI-generated illustration of residential film installation for the service card. |
 
-Use still photographs for the PPF and polish service-page feature sections.
+Use still photographs for service-page feature sections.
 
 | Feature photo | Source |
 | --- | --- |
 | `cullinan-ppf-workshop` | 4:5 crop of the 1440 × 1440 workshop photograph `public/ppf/rolls-royce-cullinan.jpg` from WRP’s Instagram carousel. WRP confirmed the finished PPF job for its client gallery. |
 | `pajero-bonnet-machine-polishing` | 4:5 crop of Andrew’s original review photograph, `public/review-images/andrew_paul_joseph_braganza_3.jpg`. |
+| `suzuki-jimny-navy` | The navy Suzuki Jimny in WRP’s window-tint client gallery. The original iPhone photograph is `public/window-tint/suzuki-jimny-navy.jpg`. |
+| `team-washing-black-sports-car` | Two technicians washing a car in WRP’s portfolio still `public/portfolio/team-washing-black-sports-car.webp`, from the Premium Detailing Process set. |
+| `showroom-upholstery-samples` | 4:5 crop of the sample seat and materials on display in WRP’s showroom, from Venkat K’s third review photograph, `public/review-images/venkat_k_3.jpg`. |
