@@ -5,7 +5,7 @@
  * same reviews (getReviewsForService, first 6), heading, rating line and
  * "see all" link. Long reviews show the first 300 characters with Read more.
  */
-import { getReviewsForService, getBusiness, getDisplayCount } from '@/lib/reviews';
+import { getBusiness, getDisplayCount, type Review } from '@/lib/reviews';
 import { localizeUrl, toLocalNum } from '@/i18n/utils';
 import { t, type Locale } from '@/i18n/translations';
 import Icon from '../../Icon.astro';
@@ -13,15 +13,13 @@ import ReviewCard from './ReviewCard.astro';
 import ReviewScript from './ReviewScript.astro';
 
 interface Props {
-  serviceSlug: string;
+  reviews: Review[];
   heading?: string;
-  limit?: number;
   locale?: Locale;
   link?: (href: string) => string;
 }
 
-const { serviceSlug, heading, limit = 6, locale = 'en', link = (href: string) => href } = Astro.props;
-const reviews = getReviewsForService(serviceSlug).slice(0, limit);
+const { reviews, heading, locale = 'en', link = (href: string) => href } = Astro.props;
 const business = getBusiness();
 const num = (n: string | number) => toLocalNum(n, locale);
 const MAX = 300;

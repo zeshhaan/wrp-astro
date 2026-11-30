@@ -17,7 +17,10 @@ export interface Review {
   likes: number;
   ownerResponse: string;
   ownerResponseDate: string;
+  /** Services supported by the customer's account of the work. */
   serviceTags: string[];
+  /** Service for which highlightQuote is a curated, verbatim excerpt. */
+  featuredService?: string;
   highlightQuote: string;
   featured: boolean;
   /**
@@ -58,30 +61,16 @@ export function getReviewsWithImages(): Review[] {
 }
 
 export function getReviewsForService(serviceSlug: string): Review[] {
-  const serviceReviews = getAllReviews().filter(r =>
-    r.serviceTags?.includes(serviceSlug)
-  );
-  // If fewer than 2 service-specific reviews, supplement with top generic ones
-  if (serviceReviews.length < 2) {
-    const generic = getAllReviews()
-      .filter(r => r.text.length > 100 && !serviceReviews.includes(r))
-      .slice(0, 3 - serviceReviews.length);
-    return [...serviceReviews, ...generic];
-  }
-  return serviceReviews;
+  return getAllReviews().filter(review => review.text && review.serviceTags?.includes(serviceSlug));
 }
 
 export function getFeaturedReviews(): Review[] {
   return getAllReviews().filter(r => r.featured);
 }
 
-/** Pick the single best review for a given service (for blade inserts) */
+/** Omit the featured quote until a service has a verified excerpt of its own. */
 export function getBestReviewForService(serviceSlug: string): Review | undefined {
-  const reviews = getReviewsForService(serviceSlug);
-  // Prefer one with images and a highlight quote
-  return reviews.find(r => r.localImages?.length > 0 && r.highlightQuote)
-    || reviews.find(r => r.highlightQuote)
-    || reviews[0];
+  return getReviewsForService(serviceSlug).find(review => review.featuredService === serviceSlug && review.highlightQuote);
 }
 
 const serviceNameMap: Record<string, string> = {
@@ -91,6 +80,8 @@ const serviceNameMap: Record<string, string> = {
   'window-film': 'window tinting',
   'premium-car-wash': 'premium car wash and detailing',
   'leather-upholstery': 'leather and upholstery',
+  'interior-deep-cleaning': 'interior deep cleaning',
+  'vehicle-wrapping': 'vehicle wrapping',
   'car-mats': 'custom car floor mats',
   'graphene-coating': 'graphene coating',
 };

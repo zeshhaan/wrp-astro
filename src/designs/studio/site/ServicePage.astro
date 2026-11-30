@@ -17,6 +17,7 @@ import PageHero from './sections/PageHero.astro';
 import WorkGallery from './sections/WorkGallery.astro';
 import ReviewQuote from './sections/ReviewQuote.astro';
 import ReviewCards from './sections/ReviewCards.astro';
+import { getReviewsForService } from '@/lib/reviews';
 import PostCards from './sections/PostCards.astro';
 import ServiceCards from './sections/ServiceCards.astro';
 import LeadForm from './sections/LeadForm.astro';
@@ -41,6 +42,7 @@ interface Props {
 
 const { service, locale = 'en', heroForm = true } = Astro.props;
 const slug = service.id.replace(/^ar\//, '');
+const reviews = getReviewsForService(slug).slice(0, 6);
 const isLab = isLabPath(Astro.url.pathname);
 const link = (href: string) => (isLab ? toLab(href) : href);
 const {
@@ -141,6 +143,7 @@ const quoteHref = heroForm ? '#quote' : studioQuoteHref(locale);
 ---
 
 <StudioPage
+  reviews={reviews}
   title={ar ? `${title} | WRP Detailing Studio` : metaTitle || `${title} | WRP Detailing Studio`}
   description={description}
   ogImage={ogImage}
@@ -491,7 +494,7 @@ const quoteHref = heroForm ? '#quote' : studioQuoteHref(locale);
   </Faq>
 
   <ReviewQuote serviceSlug={slug} locale={locale} />
-  <ReviewCards serviceSlug={slug} heading={ar ? title : w.reviewsHeading(title)} locale={locale} link={link} />
+  <ReviewCards reviews={reviews} heading={ar ? `آراء العملاء في خدمة ${title}` : w.reviewsHeading(title)} locale={locale} link={link} />
   <PostCards serviceId={slug} locale={locale} link={link} />
   <ServiceCards currentService={slug} locale={locale} link={link} />
 

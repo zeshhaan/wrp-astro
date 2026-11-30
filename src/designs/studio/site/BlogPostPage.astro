@@ -11,6 +11,7 @@ import StudioPage from './StudioPage.astro';
 import Breadcrumbs from './Breadcrumbs.astro';
 import ServiceCards from './sections/ServiceCards.astro';
 import ReviewQuote from './sections/ReviewQuote.astro';
+import { getBestReviewForService } from '@/lib/reviews';
 import Picture from '../../shared/Picture.astro';
 import FormattedDate from '@/components/FormattedDate.astro';
 import { localizeUrl, toLocalNum } from '@/i18n/utils';
@@ -24,6 +25,7 @@ type Props = CollectionEntry<'blog'>['data'] & {
 };
 
 const { title, description, pubDate, updatedDate, heroImage, socialImage, category, author, readingTime, tags, relatedServices, locale, slug } = Astro.props;
+const featuredReview = relatedServices?.[0] ? getBestReviewForService(relatedServices[0]) : undefined;
 const isLab = isLabPath(Astro.url.pathname);
 const link = (href: string) => (isLab ? toLab(href) : href);
 const num = (n: string | number) => toLocalNum(n, locale);
@@ -89,6 +91,7 @@ const heroBase = heroImage ? heroImage.replace(/\.(jpe?g|png|webp|avif)$/, '') :
 ---
 
 <StudioPage
+  reviews={featuredReview ? [{ ...featuredReview, text: featuredReview.highlightQuote }] : []}
   title={`${title} | ${ar ? 'مدونة WRP' : 'WRP Blog'}`}
   description={description}
   locale={locale}
@@ -187,7 +190,7 @@ const heroBase = heroImage ? heroImage.replace(/\.(jpe?g|png|webp|avif)$/, '') :
   </article>
 
   <ServiceCards serviceIds={relatedServices} locale={locale} link={link} />
-  {relatedServices && relatedServices.length > 0 && <ReviewQuote serviceSlug={relatedServices[0]} locale={locale} />}
+  {featuredReview && <ReviewQuote review={featuredReview} locale={locale} />}
 </StudioPage>
 
 <script>

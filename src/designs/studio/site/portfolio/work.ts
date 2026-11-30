@@ -12,7 +12,7 @@
  *    `portfolio: true`, under the post's first related service;
  *  - reviews (data/google-reviews.json): a review's photos when it says
  *    `"portfolio": true` (all of them) or `"portfolio": [1, 3]` (photo
- *    numbers), under its first service tag;
+ *    numbers), with a service label when the customer describes that service;
  *  - the portfolio projects (src/content/portfolio/*.md), under their first
  *    service, after the photos above.
  *
@@ -61,8 +61,8 @@ export type WorkPhoto = {
 };
 
 export type FeedPhoto = WorkPhoto & {
-  /** The service it shows: short name (e.g. "PPF") and page link. */
-  service: { slug: ServiceSlug; short: string; href: string };
+  /** Unattributed customer photos carry a review label and no service link. */
+  service: { short: string; href?: string };
 };
 
 const stripExt = (src: string) => src.replace(/^\/?/, '/').replace(/\.(webp|jpe?g|png|avif)$/i, '');
@@ -134,24 +134,31 @@ export async function loadWork(locale: Locale) {
     add(post.data.relatedServices[0], photo(seen, post.data.heroImage!, { title: local.data.title, alt: local.data.title, note: t(locale, 'blog.title') }));
   }
 
-  // 3. Review photos that are switched on.
+  // 3. Keep selected customer photos even when their review names no service.
+  const otherCustomerPhotos: FeedPhoto[] = [];
   for (const review of getAllReviews()) {
     if (!review.portfolio || !review.localImages?.length) continue;
-    const slug = review.serviceTags?.find(isService);
-    if (!slug) continue;
+    const slug = review.serviceTags.find(tag => serviceEn(tag));
     const numbers = review.portfolio === true ? review.localImages.map((_, k) => k + 1) : review.portfolio;
-    const service = serviceLocal(slug)?.data.title ?? slug;
+    const title = slug && serviceLocal(slug)?.data.title;
     for (const n of numbers) {
       const src = review.localImages[n - 1];
       if (!src) continue;
-      add(
-        slug,
-        photo(seen, `/${src}`, {
-          title: review.reviewerName,
-          note: t(locale, 'reviews.verified'),
-          alt: ar ? `صورة من تقييم ${review.reviewerName} على Google: ${service} في WRP Detailing Studio، دبي` : `Customer photo from ${review.reviewerName}'s Google review: ${service} at WRP Detailing Studio, Dubai`,
-        }),
-      );
+      const item = photo(seen, `/${src}`, {
+        title: review.reviewerName,
+        note: t(locale, 'reviews.verified'),
+        alt: ar
+          ? `صورة شاركها ${review.reviewerName} في تقييمه لاستوديو WRP في دبي${title ? ` لخدمة ${title}` : ''}`
+          : `Photo shared by ${review.reviewerName} in their Google review of WRP Detailing Studio, Dubai${title ? ` (${title})` : ''}`,
+      });
+      if (!item) continue;
+      if (isService(slug)) add(slug, item);
+      else {
+        const service = slug && title
+          ? { short: title, href: localizeUrl(`/services/${slug}/`, locale) }
+          : { short: t(locale, 'reviews.title') };
+        otherCustomerPhotos.push({ ...item, service });
+      }
     }
   }
 
@@ -176,7 +183,7 @@ export async function loadWork(locale: Locale) {
 
   const tag = (slug: ServiceSlug) => ({ slug, short: t(locale, shortKey[slug]), href: localizeUrl(`/services/${slug}/`, locale) });
   const feed = (m: Map<ServiceSlug, WorkPhoto[]>) => blend(ORDER.map((slug) => m.get(slug)!.map((p): FeedPhoto => ({ ...p, service: tag(slug) }))));
-  const photos = [...feed(work), ...feed(cars)];
+  const photos = [...feed(work), ...otherCustomerPhotos, ...feed(cars)];
 
   const big = (p: WorkPhoto) => `${p.base}-${p.widths[p.widths.length - 1]}w.webp`;
   const slides = photos.map((p) => ({ src: big(p), thumb: `${p.base}-480w.webp`, title: p.title, subtitle: [p.service.short, p.note].filter(Boolean).join(' · '), href: p.service.href }));

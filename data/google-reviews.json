@@ -2,15 +2,136 @@
   "business": {
     "name": "WRP Detailing Solutions",
     "rating": 5,
-    "totalReviews": 134,
+    "totalReviews": 140,
     "address": "5th street - Doha St - Al Nahda - Dubai",
     "phone": "054 717 3000",
     "website": "https://wrpdetailing.ae",
     "category": "Window tinting service",
     "googleMapsUrl": "https://www.google.com/maps/place/WRP+Detailing+Solutions/@25.2843892,55.0769251,11z/data=!4m12!1m2!2m1!1sWRP+Detailing+Dubai!3m8!1s0x3e5f5d10e6baa4e9:0x4eab63b124365b9b!8m2!3d25.2843892!4d55.3817957!9m1!1b1!15sChNXUlAgRGV0YWlsaW5nIER1YmFpWhUiE3dycCBkZXRhaWxpbmcgZHViYWmSARZ3aW5kb3dfdGludGluZ19zZXJ2aWNlmgFEQ2k5RFFVbFJRVU52WkVOb2RIbGpSamx2VDIxb1MxcFdiSFZaTWs1c1lraG9UMUZYTlZGVlIyaG1UakJXTWxWWVl4QULgAQD6AQUIqgMQRw!16s%2Fg%2F11ykml3b0l?entry=ttu&g_ep=EgoyMDI2MDIyMi4wIKXMDSoASAFQAw%3D%3D"
   },
-  "scrapedAt": "2026-10-29T12:25:00.000Z",
+  "scrapedAt": "2026-11-30T12:21:22.485Z",
   "reviews": [
+    {
+      "reviewId": "Ci9DQUlRQUNvZENodHljRjlvT2psNGRqTmlMVWRJUm5KSVNFeFBkVTlXTFhoSE5VRRAB",
+      "reviewerName": "Dilshan Dissanayake",
+      "reviewerInfo": "Local Guide · 53 reviews · 35 photos",
+      "profilePhoto": "https://lh3.googleusercontent.com/a-/ALV-UjWa54q_m6hcScUuZGet8f_Rzec9EU6Z7CMO6erxX7LrRr6bbKWZ=w72-h72-p-rp-mo-ba12-br100",
+      "profileLink": "",
+      "stars": 5,
+      "date": "November 2026",
+      "text": "Absolutely amazing service from WRP Detailing Solution! I had my Pajero’s seat upholstery and interior deep cleaning done today, and the transformation is unbelievable. My vehicle looks and feels brand new inside!\n\nThe quality of workmanship, attention to detail, and overall finish exceeded my expectations. Really impressed with the team's professionalism and dedication to delivering excellent results.\n\nI will definitely be coming back for the 8D carpet upgrade and steering wheel upholstery.\n\nHighly recommended to anyone looking for quality upholstery and professional car detailing. Keep up the fantastic work!",
+      "images": [],
+      "likes": 0,
+      "ownerResponse": "Thanks for trusting us with your Pajero, Dilshan! Glad the new seat upholstery and deep clean made it feel brand new inside. We appreciate you sharing the photos too. When you’re ready for the 8D carpet and steering wheel upholstery, we’d love to have you back.",
+      "ownerResponseDate": "November 2026",
+      "localImages": [],
+      "serviceTags": [
+        "interior-deep-cleaning",
+        "leather-upholstery"
+      ],
+      "highlightQuote": "I had my Pajero’s seat upholstery and interior deep cleaning done today, and the transformation is unbelievable. My vehicle looks and feels brand new inside!",
+      "featured": false,
+      "localAvatar": "review-avatars/dilshan_dissanayake.jpg",
+      "featuredService": "interior-deep-cleaning"
+    },
+    {
+      "reviewId": "Ci9DQUlRQUNvZENodHljRjlvT25CQmFETkJaRU4wYVVoWE9YRlBPR1E0U25GeVdYYxAB",
+      "reviewerName": "yalın karakök",
+      "reviewerInfo": "Local Guide · 17 reviews · 47 photos",
+      "profilePhoto": "https://lh3.googleusercontent.com/a/ACg8ocJ83Oalnk-S8wt7S8YPNQAYAckEPBVNrBhKTK9gspFYrUVVjw=w72-h72-p-rp-mo-ba12-br100",
+      "profileLink": "",
+      "stars": 5,
+      "date": "November 2026",
+      "text": "Very detailed and good job . They are trying to be a better job than the most",
+      "images": [],
+      "likes": 0,
+      "ownerResponse": "Thank you for your feedback. Going the extra mile to get every corner spotless during an interior deep cleaning is always our main focus. Thanks for choosing Yaco Automotive",
+      "ownerResponseDate": "November 2026",
+      "localImages": [],
+      "serviceTags": [],
+      "highlightQuote": "",
+      "featured": false,
+      "localAvatar": "review-avatars/yalin_karakok.jpg"
+    },
+    {
+      "reviewId": "Ci9DQUlRQUNvZENodHljRjlvT21kSmFFWkpORGw1UVVOcFVXdE5WWGhxVVhnMmFuYxAB",
+      "reviewerName": "Rohael Nj",
+      "reviewerInfo": "Local Guide · 28 reviews · 6 photos",
+      "profilePhoto": "https://lh3.googleusercontent.com/a-/ALV-UjVN73HqwpzXvLKvQEtfHnlJHJEkEHeNSzA6Pg97-butSME_zdyd=w72-h72-p-rp-mo-ba12-br100",
+      "profileLink": "",
+      "stars": 5,
+      "date": "November 2026",
+      "text": "Professional and they pay attention to details!\n100% recommended",
+      "images": [],
+      "likes": 0,
+      "ownerResponse": "Thank you for your review Rohael.  We always make sure not to miss a single detail when doing a decontamination wash. Drive safe and see you next time",
+      "ownerResponseDate": "November 2026",
+      "localImages": [],
+      "serviceTags": [],
+      "highlightQuote": "",
+      "featured": false,
+      "localAvatar": "review-avatars/rohael_nj.jpg"
+    },
+    {
+      "reviewId": "Ci9DQUlRQUNvZENodHljRjlvT2sxUFNVTk9iRXBxY0hadmIyaDBPRUZGWTBwMlVGRRAB",
+      "reviewerName": "Mohamed Yasir",
+      "reviewerInfo": "Local Guide · 22 reviews · 24 photos",
+      "profilePhoto": "https://lh3.googleusercontent.com/a-/ALV-UjUu2iKK0Xp19rH5YwrjexVv6sZ_sE33FMHHG55lpgZy3QByIOWw=w72-h72-p-rp-mo-ba12-br100",
+      "profileLink": "",
+      "stars": 5,
+      "date": "November 2026",
+      "text": "Good quality Job.Highly professional",
+      "images": [],
+      "likes": 0,
+      "ownerResponse": "Big thanks for the great feedback! We’re glad you’re happy with the quality of our work. Thanks for choosing WRP Detailing Solutions. See you next time",
+      "ownerResponseDate": "November 2026",
+      "localImages": [],
+      "serviceTags": [],
+      "highlightQuote": "",
+      "featured": false,
+      "localAvatar": "review-avatars/mohamed_yasir.jpg"
+    },
+    {
+      "reviewId": "Ci9DQUlRQUNvZENodHljRjlvT2pCd2QxSmlVVUphT1RCSWNXTjZla05yYVhFMFMyYxAB",
+      "reviewerName": "dharvesh ravuthar",
+      "reviewerInfo": "7 reviews",
+      "profilePhoto": "https://lh3.googleusercontent.com/a-/ALV-UjVmXFUJoo5GHT_m2iasY-t0kRfF8R1LRWSs5xklxywnWOogSCl31g=w72-h72-p-rp-mo-br100",
+      "profileLink": "",
+      "stars": 5,
+      "date": "November 2026",
+      "text": "",
+      "images": [],
+      "likes": 0,
+      "ownerResponse": "Thank you for choosing us! It’s great to hear that you felt you got real value and top quality out of our Level 1 Premium Wash. We appreciate your support and look forward to serving you again soon!",
+      "ownerResponseDate": "November 2026",
+      "localImages": [],
+      "serviceTags": [],
+      "highlightQuote": "",
+      "featured": false,
+      "localAvatar": "review-avatars/dharvesh_ravuthar.jpg"
+    },
+    {
+      "reviewId": "Ci9DQUlRQUNvZENodHljRjlvT20welUyTkdlVFpLVkhaaWEzUjVNMjh6YzE5WGJuYxAB",
+      "reviewerName": "Abu Bakar Khan",
+      "reviewerInfo": "9 reviews · 5 photos",
+      "profilePhoto": "https://lh3.googleusercontent.com/a/ACg8ocIDrfHQlIuN7xvvyTUNw9v6kkoKYmHTQPDnJEFHutpA3wvdQg=w72-h72-p-rp-mo-br100",
+      "profileLink": "",
+      "stars": 5,
+      "date": "November 2026",
+      "text": "Brought my car to WRP for a wash and they did an absolutely fantastic job!\n\nThey started with a thorough interior vacuum and wipe-down, followed by an engine bay clean and a full exterior wash. They took the time to do a proper two-bucket wash, starting with a pre-rinse, followed by a foam wash, and finishing with a polish. You can really tell they take care when working on your car, paying attention to the little details and taking every precaution to prevent swirl marks and scratches. They genuinely treat your car as if it were their own.\n\nBooking an appointment through WhatsApp was super easy, and Azar and Afzal are fantastic blokes who go out of their way to make sure you have the best possible experience.\n\nReally impressed with the quality of their work and the overall service. I’ll definitely be bringing my car back for all future washes. Highly recommend WRP!",
+      "images": [],
+      "likes": 0,
+      "ownerResponse": "Thank you so much for the detailed review and recommendation! We are so happy to hear that your car received the full treatment with our premium level 2 wash. Afzal, Azar, and the entire team take immense pride in precise, scratch-free techniques to keep every vehicle looking showroom-ready.  Thank you for choosing WRP Detailing Solutions. Drive safe, and see you next time .",
+      "ownerResponseDate": "November 2026",
+      "localImages": [],
+      "serviceTags": [
+        "premium-car-wash"
+      ],
+      "highlightQuote": "They took the time to do a proper two-bucket wash, starting with a pre-rinse, followed by a foam wash, and finishing with a polish.",
+      "featured": false,
+      "localAvatar": "review-avatars/abu_bakar_khan.jpg",
+      "featuredService": "premium-car-wash"
+    },
     {
       "reviewId": "Ci9DQUlRQUNvZENodHljRjlvT2tkSmNEaGFSWFZ1TVRSTVFUUm1hMDVhVEdwR1prRRAB",
       "reviewerName": "Sudhir KV",
@@ -25,9 +146,7 @@
       "ownerResponse": "Thank you for trusting us with your vehicle! Knowing you’re happy with our work means a lot. See you next time!",
       "ownerResponseDate": "",
       "localImages": [],
-      "serviceTags": [
-        "premium-car-wash"
-      ],
+      "serviceTags": [],
       "highlightQuote": "",
       "featured": false,
       "localAvatar": "review-avatars/sudhir_kv.jpg"
@@ -92,9 +211,7 @@
       "localImages": [
         "review-images/aadithya_dhanesh_1.jpg"
       ],
-      "serviceTags": [
-        "premium-car-wash"
-      ],
+      "serviceTags": [],
       "highlightQuote": "",
       "featured": false,
       "localAvatar": "review-avatars/aadithya_dhanesh.jpg",
@@ -120,7 +237,9 @@
         "review-images/a_khalid_1.jpg",
         "review-images/a_khalid_2.jpg"
       ],
-      "serviceTags": [],
+      "serviceTags": [
+        "vehicle-wrapping"
+      ],
       "highlightQuote": "",
       "featured": false,
       "localAvatar": "review-avatars/a_khalid.jpg"
@@ -140,7 +259,7 @@
       "ownerResponseDate": "",
       "localImages": [],
       "serviceTags": [
-        "leather-upholstery",
+        "interior-deep-cleaning",
         "premium-car-wash"
       ],
       "highlightQuote": "",
@@ -161,9 +280,7 @@
       "ownerResponse": "Thank you so much Sunith. Feedback like this makes our day. Glad you loved the detailing quality! We always try to treat every car like it’s our own. Happy to invite you again for your next service",
       "ownerResponseDate": "",
       "localImages": [],
-      "serviceTags": [
-        "premium-car-wash"
-      ],
+      "serviceTags": [],
       "highlightQuote": "",
       "featured": false,
       "localAvatar": "review-avatars/sunit_gonsalves.jpg"
@@ -187,8 +304,7 @@
         "review-images/james_daniel_1.jpg"
       ],
       "serviceTags": [
-        "ceramic-coating",
-        "premium-car-wash"
+        "ceramic-coating"
       ],
       "highlightQuote": "",
       "featured": false,
@@ -210,7 +326,7 @@
       "ownerResponseDate": "",
       "localImages": [],
       "serviceTags": [
-        "premium-car-wash"
+        "interior-deep-cleaning"
       ],
       "highlightQuote": "",
       "featured": false,
@@ -236,13 +352,13 @@
         "review-images/chacko_jacob_1.jpg",
         "review-images/chacko_jacob_2.jpg"
       ],
-      "serviceTags": [
-        "premium-car-wash"
-      ],
+      "serviceTags": [],
       "highlightQuote": "",
       "featured": false,
       "localAvatar": "review-avatars/chacko_jacob.jpg",
-      "portfolio": [1]
+      "portfolio": [
+        1
+      ]
     },
     {
       "reviewId": "Ci9DQUlRQUNvZENodHljRjlvT25FdFlrWlhORkpIU0dwZmEyUjZhMVo0YW1SeWMyYxAB",
@@ -265,9 +381,10 @@
       "serviceTags": [
         "paint-protection-film"
       ],
-      "highlightQuote": "",
+      "highlightQuote": "They just finished a matte finish STEK PPF job on my Golf GTI, and it has completely transformed the car.",
       "featured": false,
-      "localAvatar": "review-avatars/arun_prasad.jpg"
+      "localAvatar": "review-avatars/arun_prasad.jpg",
+      "featuredService": "paint-protection-film"
     },
     {
       "reviewId": "Ci9DQUlRQUNvZENodHljRjlvT2pOM2QxQnpWamhuTlVWU2RsVTJNRVZVYUdsWGRWRRAB",
@@ -283,9 +400,7 @@
       "ownerResponse": "Wow, thank you for such a kind review! Comments like this genuinely make our day. So glad our car detailing service left your car looking spotless, inside and out that's exactly the kind of result we aim for every time.\n\nAnd we're happy the waiting area worked out too! We figured if folks are going to wait, they might as well be comfortable coffee, TV, maybe even a game of pool. Glad it made the time fly by.\n\nThanks again for trusting us with your car, and for taking the time to write this. Can't wait to see you back for your next car detailing service. See you soon!",
       "ownerResponseDate": "",
       "localImages": [],
-      "serviceTags": [
-        "premium-car-wash"
-      ],
+      "serviceTags": [],
       "highlightQuote": "",
       "featured": false,
       "localAvatar": "review-avatars/lithin_devassy.jpg"
@@ -358,9 +473,7 @@
       "localImages": [
         "review-images/andrew_dalida_1.jpg"
       ],
-      "serviceTags": [
-        "premium-car-wash"
-      ],
+      "serviceTags": [],
       "highlightQuote": "",
       "featured": false,
       "localAvatar": "review-avatars/andrew_dalida.jpg",
@@ -383,9 +496,10 @@
       "serviceTags": [
         "window-film"
       ],
-      "highlightQuote": "",
+      "highlightQuote": "Absolutely thrilled with my window tinting! The team was friendly and professional. The process was smooth, the quality is outstanding, and my car looks so much better.",
       "featured": false,
-      "localAvatar": "review-avatars/salwa_shaikh.jpg"
+      "localAvatar": "review-avatars/salwa_shaikh.jpg",
+      "featuredService": "window-film"
     },
     {
       "reviewId": "Ci9DQUlRQUNvZENodHljRjlvT2w5a2NuaFdPVmh2TVZVeVQwTlBNMEo0TFdFNVUxRRAB",
@@ -427,7 +541,7 @@
       "ownerResponseDate": "",
       "localImages": [],
       "serviceTags": [
-        "premium-car-wash"
+        "interior-deep-cleaning"
       ],
       "highlightQuote": "",
       "featured": false,
@@ -447,9 +561,7 @@
       "ownerResponse": "",
       "ownerResponseDate": "",
       "localImages": [],
-      "serviceTags": [
-        "premium-car-wash"
-      ],
+      "serviceTags": [],
       "highlightQuote": "",
       "featured": false,
       "localAvatar": "review-avatars/bahram_kargar.jpg"
@@ -480,13 +592,13 @@
         "review-images/andrew_paul_joseph_braganza_4.jpg",
         "review-images/andrew_paul_joseph_braganza_5.jpg"
       ],
-      "serviceTags": [
-        "premium-car-wash"
-      ],
+      "serviceTags": [],
       "highlightQuote": "",
       "featured": false,
       "localAvatar": "review-avatars/andrew_paul_joseph_braganza.jpg",
-      "portfolio": [3]
+      "portfolio": [
+        3
+      ]
     },
     {
       "reviewId": "Ci9DQUlRQUNvZENodHljRjlvT21kRmJIRnVhV1ZaUWpKSVFtSnZNSEZzVW1ORVJWRRAB",
@@ -502,9 +614,7 @@
       "ownerResponse": "",
       "ownerResponseDate": "",
       "localImages": [],
-      "serviceTags": [
-        "premium-car-wash"
-      ],
+      "serviceTags": [],
       "highlightQuote": "",
       "featured": false,
       "localAvatar": "review-avatars/ashik_mubarak.jpg"
@@ -595,7 +705,9 @@
       "highlightQuote": "",
       "featured": false,
       "localAvatar": "review-avatars/kevin_s.jpg",
-      "portfolio": [1]
+      "portfolio": [
+        1
+      ]
     },
     {
       "reviewId": "Ci9DQUlRQUNvZENodHljRjlvT21nMFRXUjFObE5TYzFKNVJtRmliV1JWYVVOd04yYxAB",
@@ -641,9 +753,10 @@
       "serviceTags": [
         "polish"
       ],
-      "highlightQuote": "",
+      "highlightQuote": "Shahul and his team did an amazing job and restored the car bonnet & the paint with some polishing and looked like the issue never existed!",
       "featured": false,
-      "localAvatar": "review-avatars/shamim_j_mahal.jpg"
+      "localAvatar": "review-avatars/shamim_j_mahal.jpg",
+      "featuredService": "polish"
     },
     {
       "reviewId": "Ci9DQUlRQUNvZENodHljRjlvT2xWelRXZEpTMk0xV25SUU9HeG5MVTQyTTFaVVUxRRAB",
@@ -703,10 +816,13 @@
       "ownerResponse": "Thankyou for your review Mr. Nabil it was a god choice of color we absolutely enjoyed working on your vehicle. Hope to see you soon",
       "ownerResponseDate": "",
       "localImages": [],
-      "serviceTags": [],
-      "highlightQuote": "",
+      "serviceTags": [
+        "vehicle-wrapping"
+      ],
+      "highlightQuote": "The wrap was installed perfectly and the color turned out exactly how I wanted.",
       "featured": false,
-      "localAvatar": "review-avatars/nabil_lahir.jpg"
+      "localAvatar": "review-avatars/nabil_lahir.jpg",
+      "featuredService": "vehicle-wrapping"
     },
     {
       "reviewId": "Ci9DQUlRQUNvZENodHljRjlvT25CWWFuTTBkVXBXV1Y4NFFscEJWVkkzV0hNdGNrRRAB",
@@ -793,8 +909,7 @@
       "localImages": [],
       "serviceTags": [
         "paint-protection-film",
-        "window-film",
-        "premium-car-wash"
+        "car-mats"
       ],
       "highlightQuote": "",
       "featured": false,
@@ -814,9 +929,7 @@
       "ownerResponse": "Thankyou Mathieu for your feedback. Looking forward to serve you again.",
       "ownerResponseDate": "2 weeks ago",
       "localImages": [],
-      "serviceTags": [
-        "premium-car-wash"
-      ],
+      "serviceTags": [],
       "highlightQuote": "",
       "featured": false,
       "localAvatar": "review-avatars/mathieu_garvi_france.jpg"
@@ -843,9 +956,7 @@
         "review-images/vinod_kumar_2.jpg",
         "review-images/vinod_kumar_3.jpg"
       ],
-      "serviceTags": [
-        "premium-car-wash"
-      ],
+      "serviceTags": [],
       "highlightQuote": "car looked like a brand new car after the detailing service",
       "featured": false,
       "localAvatar": "review-avatars/vinod_kumar.jpg",
@@ -875,8 +986,7 @@
       ],
       "serviceTags": [
         "paint-protection-film",
-        "window-film",
-        "premium-car-wash"
+        "window-film"
       ],
       "highlightQuote": "Best place for ppf, window tint and detailing in Dubai",
       "featured": false,
@@ -920,12 +1030,12 @@
       "ownerResponseDate": "2 weeks ago",
       "localImages": [],
       "serviceTags": [
-        "leather-upholstery",
-        "premium-car-wash"
+        "leather-upholstery"
       ],
-      "highlightQuote": "",
+      "highlightQuote": "The seat stitching quality is flawless and looks factory-finished.",
       "featured": false,
-      "localAvatar": "review-avatars/abhi_urs.jpg"
+      "localAvatar": "review-avatars/abhi_urs.jpg",
+      "featuredService": "leather-upholstery"
     },
     {
       "reviewId": "Ci9DQUlRQUNvZENodHljRjlvT2xsYVVtcHdVWGxTUTJ4alRpMVdjVVpQWDJsdVUyYxAB",
@@ -942,7 +1052,7 @@
       "ownerResponseDate": "2 weeks ago",
       "localImages": [],
       "serviceTags": [
-        "premium-car-wash"
+        "interior-deep-cleaning"
       ],
       "highlightQuote": "",
       "featured": false,
@@ -972,13 +1082,13 @@
         "review-images/mark_ban_3.jpg",
         "review-images/mark_ban_4.jpg"
       ],
-      "serviceTags": [
-        "premium-car-wash"
-      ],
+      "serviceTags": [],
       "highlightQuote": "The service is top-tier, the results speak for themselves",
       "featured": true,
       "localAvatar": "review-avatars/mark_ban.jpg",
-      "portfolio": [3]
+      "portfolio": [
+        3
+      ]
     },
     {
       "reviewId": "Ci9DQUlRQUNvZENodHljRjlvT25SQmVHaEhTRXhOZVVabWJXNXJUMmRpT1RCSlYxRRAB",
@@ -999,8 +1109,7 @@
         "review-images/abdul_ansaf_1.jpg"
       ],
       "serviceTags": [
-        "window-film",
-        "premium-car-wash"
+        "window-film"
       ],
       "highlightQuote": "The work is super clean, professional and makes my car look amazing",
       "featured": false,
@@ -1037,7 +1146,11 @@
       "highlightQuote": "our car just looked very new after the wash",
       "featured": false,
       "localAvatar": "review-avatars/ritha_farzana.jpg",
-      "portfolio": [1, 3, 4]
+      "portfolio": [
+        1,
+        3,
+        4
+      ]
     },
     {
       "reviewId": "Ci9DQUlRQUNvZENodHljRjlvT21ScVdUbFlNWE5UYTFKVVFTMTVUekY0TjBKTk5IYxAB",
@@ -1075,9 +1188,7 @@
       "ownerResponse": "Hi Manohar!\nThank you so much for taking the time to share such a detailed and wonderful review. We’re thrilled to know that you enjoyed not only the quality of our detailing but also the comfort and atmosphere we work hard to provide.\n\nOur team truly appreciates your kind words about their professionalism and attention to detail, it means a lot. And we’re glad you loved the billiards lounge experience while your car was being pampered!\n\nWe take great pride in delivering the best care and premium results for every vehicle, and hearing that we exceeded your expectations motivates us even more.\n\nLooking forward to welcoming you again soon. Thanks for choosing WRP Detailer and for the high recommendation! 🚘✨",
       "ownerResponseDate": "2 months ago",
       "localImages": [],
-      "serviceTags": [
-        "premium-car-wash"
-      ],
+      "serviceTags": [],
       "highlightQuote": "",
       "featured": false,
       "localAvatar": "review-avatars/manohar_c.jpg"
@@ -1096,9 +1207,7 @@
       "ownerResponse": "Thank you Nipun for trusting WRP with your vehicle. We appreciate your 5 star review. Hope to see you again",
       "ownerResponseDate": "2 weeks ago",
       "localImages": [],
-      "serviceTags": [
-        "premium-car-wash"
-      ],
+      "serviceTags": [],
       "highlightQuote": "",
       "featured": false,
       "localAvatar": "review-avatars/nipun_benny.jpg"
@@ -1140,8 +1249,7 @@
       "ownerResponseDate": "2 weeks ago",
       "localImages": [],
       "serviceTags": [
-        "ceramic-coating",
-        "premium-car-wash"
+        "ceramic-coating"
       ],
       "highlightQuote": "",
       "featured": false,
@@ -1161,9 +1269,7 @@
       "ownerResponse": "Thank you Chad, we are WRP are very thrilled to hear about your review. Thankyou for trusting us with your vehicle.",
       "ownerResponseDate": "2 weeks ago",
       "localImages": [],
-      "serviceTags": [
-        "premium-car-wash"
-      ],
+      "serviceTags": [],
       "highlightQuote": "",
       "featured": false,
       "localAvatar": "review-avatars/chad_nikko_alticen_germanes.jpg"
@@ -1189,12 +1295,14 @@
         "review-images/sujith_prasad_2.jpg"
       ],
       "serviceTags": [
-        "premium-car-wash"
+        "interior-deep-cleaning"
       ],
       "highlightQuote": "They managed to remove stains and marks I thought would never come out",
       "featured": true,
       "localAvatar": "review-avatars/sujith_prasad.jpg",
-      "portfolio": [1]
+      "portfolio": [
+        1
+      ]
     },
     {
       "reviewId": "Ci9DQUlRQUNvZENodHljRjlvT20xS2RtOVVXazVhZFdZd1lWcDVXa2xoV0Vjek9XYxAB",
@@ -1220,9 +1328,7 @@
         "review-images/venkat_k_3.jpg",
         "review-images/venkat_k_4.jpg"
       ],
-      "serviceTags": [
-        "premium-car-wash"
-      ],
+      "serviceTags": [],
       "highlightQuote": "They treat everyone with the same enthusiasm and respect",
       "featured": false,
       "localAvatar": "review-avatars/venkat_k.jpg"
@@ -1245,9 +1351,7 @@
       "localImages": [
         "review-images/michael_maninantan_1.jpg"
       ],
-      "serviceTags": [
-        "premium-car-wash"
-      ],
+      "serviceTags": [],
       "highlightQuote": "My car looked like it had just rolled out of the showroom",
       "featured": false,
       "localAvatar": "review-avatars/michael_maninantan.jpg",
@@ -1276,10 +1380,11 @@
       "serviceTags": [
         "ceramic-coating"
       ],
-      "highlightQuote": "it now looks like brand-new showroom condition",
+      "highlightQuote": "Gave my FJ Cruiser to WRP for Adam’s ceramic coating and the experience was excellent.",
       "featured": true,
       "localAvatar": "review-avatars/leno_thomas.jpg",
-      "portfolio": true
+      "portfolio": true,
+      "featuredService": "ceramic-coating"
     },
     {
       "reviewId": "Ci9DQUlRQUNvZENodHljRjlvT25sUFoyWkJRakpqWm5ocGFYZFpSWFI2WVVObmIxRRAB",
@@ -1296,8 +1401,7 @@
       "ownerResponseDate": "19 hours ago",
       "localImages": [],
       "serviceTags": [
-        "polish",
-        "premium-car-wash"
+        "polish"
       ],
       "highlightQuote": "",
       "featured": false,
@@ -1338,9 +1442,7 @@
       "ownerResponse": "Hi Siju,\n\nThank you for trusting us with your Mercedes Benz! We’re delighted to hear that your car looks brand new inside and out — that’s exactly the standard we aim for.\n\nYour appreciation of our professionalism truly means a lot to our team. We look forward to welcoming you back soon! 🚘✨",
       "ownerResponseDate": "19 hours ago",
       "localImages": [],
-      "serviceTags": [
-        "premium-car-wash"
-      ],
+      "serviceTags": [],
       "highlightQuote": "",
       "featured": false,
       "localAvatar": "review-avatars/siju_chikku.jpg"
@@ -1359,9 +1461,7 @@
       "ownerResponse": "Hi Sabir,\n\nThank you for your wonderful feedback! It was a pleasure working on your Land Cruiser. We take great pride in delivering showroom-level results, and we’re thrilled that we exceeded your expectations.\n\nYour recommendation means a lot to us ❤️ See you again soon! 🤜 🤛",
       "ownerResponseDate": "19 hours ago",
       "localImages": [],
-      "serviceTags": [
-        "premium-car-wash"
-      ],
+      "serviceTags": [],
       "highlightQuote": "",
       "featured": false,
       "localAvatar": "review-avatars/sabir_sabir.jpg"
@@ -1380,9 +1480,7 @@
       "ownerResponse": "Hi Badsha,\n\nThank you for your amazing feedback! We’re thrilled to hear that you appreciated both our detailing quality and customer care.\n\nEnsuring every vehicle leaves with a true showroom shine is our priority, and we’re glad you experienced that. We look forward to serving you again! 🚗✨",
       "ownerResponseDate": "19 hours ago",
       "localImages": [],
-      "serviceTags": [
-        "premium-car-wash"
-      ],
+      "serviceTags": [],
       "highlightQuote": "",
       "featured": false,
       "localAvatar": "review-avatars/badsha_abdulla.jpg"
@@ -1401,10 +1499,7 @@
       "ownerResponse": "Hi Fathima,\n\nThank you so much for your detailed review and for trusting us with your BMW! We’re especially glad to hear that the minor scratches were successfully handled and that the final result exceeded your expectations.\n\nOur team truly values attention to detail and customer satisfaction, so your kind words mean everything to us. We look forward to serving you again soon! 🚘✨",
       "ownerResponseDate": "19 hours ago",
       "localImages": [],
-      "serviceTags": [
-        "polish",
-        "premium-car-wash"
-      ],
+      "serviceTags": [],
       "highlightQuote": "",
       "featured": false,
       "localAvatar": "review-avatars/fathima_said24.jpg"
@@ -1423,9 +1518,7 @@
       "ownerResponse": "Thanks, Rohan! 🔥 Glad you loved how the car turned out. We appreciate you trusting us with it — we’ll be ready next time for another round of spotless perfection. Keep shining, brother! …",
       "ownerResponseDate": "3 months ago",
       "localImages": [],
-      "serviceTags": [
-        "premium-car-wash"
-      ],
+      "serviceTags": [],
       "highlightQuote": "",
       "featured": false,
       "localAvatar": "review-avatars/rohan_jacob.jpg"
@@ -1463,9 +1556,7 @@
       "ownerResponse": "Hi Ziya, we truly appreciate your recognition of our team and quality. Can’t wait to work on your ride again 🤜 …",
       "ownerResponseDate": "3 months ago",
       "localImages": [],
-      "serviceTags": [
-        "premium-car-wash"
-      ],
+      "serviceTags": [],
       "highlightQuote": "",
       "featured": false,
       "localAvatar": "review-avatars/ziyavuddeen_mohiyudeen.jpg"
@@ -1484,9 +1575,7 @@
       "ownerResponse": "Hi Khadeeja Rizwana, that means a lot. We’re here to keep your vehicle looking perfect whenever you need us 💯 …",
       "ownerResponseDate": "3 months ago",
       "localImages": [],
-      "serviceTags": [
-        "premium-car-wash"
-      ],
+      "serviceTags": [],
       "highlightQuote": "",
       "featured": false,
       "localAvatar": "review-avatars/khadeeja_rizwana.jpg"

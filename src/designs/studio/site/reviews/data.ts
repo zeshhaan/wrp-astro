@@ -39,7 +39,6 @@ export function reviewsPage(locale: Locale) {
       author: { '@type': 'Person', name: r.reviewerName },
       reviewRating: { '@type': 'Rating', ratingValue: r.stars.toString(), bestRating: '5' },
       reviewBody: r.text.slice(0, 500),
-      datePublished: new Date().toISOString().split('T')[0],
     })),
   };
 
