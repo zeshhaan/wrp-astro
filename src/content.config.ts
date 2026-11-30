@@ -57,6 +57,7 @@ const services = defineCollection({
 		mainDescription1: z.string().optional(),
 		mainDescription2: z.string().optional(),
 		mainImage: z.string().optional(),
+			mainImageWidths: z.array(z.number()).nonempty().optional(),
 		mainImageAlt: z.string().optional(),
 		// Icon features (4 features with icons)
 		iconFeatures: z.array(z.object({

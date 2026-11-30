@@ -125,7 +125,6 @@ function applyState() {
   check('ppfFinish', S.ppf.finish);
   check('ppfFilm', S.ppf.film);
   input('ppfCeramic')!.checked = S.ppf.ceramicTop;
-  check('ceramicPkg', S.ceramic.pkg);
   input('ceramicWheels')!.checked = S.ceramic.wheelsGlass;
   check('polish', S.polish.condition);
   check('washLevel', S.wash.level ? String(S.wash.level) : null);
@@ -195,9 +194,6 @@ function onChange(e: Event) {
       break;
     case 'ppfCeramic':
       S.ppf.ceramicTop = t.checked;
-      break;
-    case 'ceramicPkg':
-      S.ceramic.pkg = v;
       break;
     case 'ceramicWheels':
       S.ceramic.wheelsGlass = t.checked;
@@ -307,7 +303,6 @@ function seedDefaults(id: ServiceId) {
     check('ppfFinish', S.ppf.finish);
     check('ppfFilm', S.ppf.film);
   }
-  if (id === 'ceramic') check('ceramicPkg', S.ceramic.pkg);
   if (id === 'wrap' && !S.wrap.parts.length) {
     S.wrap.parts = ['bonnet', 'roof', 'mirror-l', 'mirror-r'].filter((p) => available().has(p as PanelId)) as PanelId[];
     S.wrap.parts.forEach((p) => check('wrapPart', p));

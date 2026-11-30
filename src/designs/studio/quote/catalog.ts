@@ -4,7 +4,7 @@
  *
  * Price rules (same as the live site): only published service starting prices and the wash
  * levels (the one page with showPackages: true) are shown. Package prices in the
- * PPF / ceramic / polish / tint .mdx are NOT shown; we use their names and
+ * PPF / polish / tint .mdx are NOT shown; we use their names and
  * inclusions only.
  */
 import { quoteLabel } from './labels';
@@ -32,8 +32,6 @@ export async function buildCatalog(locale: Locale = 'en'): Promise<Catalog> {
   const ppf = mdx('paint-protection-film');
   const prefix = locale === 'ar' ? 'ar/' : '';
   const label = (text: string) => quoteLabel(text, locale);
-  const ceramic = mdx('ceramic-coating');
-  const ceramicCopy = mdx(prefix + 'ceramic-coating');
   const polish = mdx(prefix + 'polish');
   const wash = mdx('premium-car-wash');
   const washCopy = mdx(prefix + 'premium-car-wash');
@@ -79,7 +77,6 @@ export async function buildCatalog(locale: Locale = 'en'): Promise<Catalog> {
       }),
       svc('tint', 'window-film', { name: 'Window tint', short: 'Tint' }),
       svc('interior', 'leather-upholstery', { name: 'Upholstery & restoration', short: 'Interior' }),
-      svc('borophene', 'borophene-coating'),
       svc('cleaning', 'interior-deep-cleaning'),
       svc('vinyl', 'vehicle-wrapping'),
       svc('wrap', null, {
@@ -94,15 +91,6 @@ export async function buildCatalog(locale: Locale = 'en'): Promise<Catalog> {
       presets: ppfPresets.map((p) => ({ ...p, name: label(p.name), note: label(p.note), features: feat(ppf, p.name) })),
       facts: bySlug('paint-protection-film').facts,
       films: proof.films,
-      ceramicOnFilm: ceramic.faqs?.find((f) => /over PPF/i.test(f.question))?.answer ?? '',
-    },
-    ceramic: {
-      packages: (ceramic.packages ?? []).map((p, i) => ({
-        id: p.name.split(' ')[0].toLowerCase(),
-        name: ceramicCopy.packages?.[i]?.name ?? p.name,
-        features: ceramicCopy.packages?.[i]?.features ?? p.features,
-      })),
-      facts: bySlug('ceramic-coating').facts,
     },
     polish: {
       packages: (polish.packages ?? []).map((p) => ({ name: p.name, features: p.features })),

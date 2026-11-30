@@ -38,7 +38,7 @@ const arabic: Record<string, string> = {
   'Not sure': 'لست متأكداً', 'We measure the paint depth and tell you.': 'نقيس سماكة الطلاء ونقترح المعالجة المناسبة.',
   'Matte black': 'أسود مطفي', 'Gloss black': 'أسود لامع', 'Satin black': 'أسود ساتان', 'A colour, ask us': 'لون آخر بالتشاور معنا',
   Morning: 'صباحاً', Afternoon: 'بعد الظهر', Evening: 'مساءً', '9 AM – 12 PM': '٩ صباحاً – ١٢ ظهراً', '12 – 5 PM': '١٢ ظهراً – ٥ مساءً', '5 – 9:30 PM': '٥ مساءً – ٩:٣٠ مساءً',
-  'Borophene Coating': 'طلاء البوروفين', 'Interior Deep Cleaning': 'التنظيف العميق للمقصورة', 'Vehicle Wrapping': 'تغليف السيارات بالفينيل',
+  'Interior Deep Cleaning': 'التنظيف العميق للمقصورة', 'Vehicle Wrapping': 'تغليف السيارات بالفينيل',
   'Upholstery & restoration': 'تنجيد المقصورة وترميمها', 'Partial wrap & styling': 'التغليف الجزئي وتعديل المظهر',
   'Headliner restoration': 'ترميم بطانة السقف', 'Renew the interior roof lining.': 'تجديد الكسوة الداخلية لسقف السيارة.',
   'Paint protection film': 'فيلم حماية الطلاء', 'Ceramic coating': 'طلاء السيراميك', 'Polish & correction': 'التلميع وتصحيح الطلاء',

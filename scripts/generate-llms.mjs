@@ -8,7 +8,7 @@ const SITE_URL = 'https://wrpdetailing.ae';
 const SITE = {
   title: 'WRP Detailing Studio - Premium Car Detailing in Dubai',
   description:
-    "WRP Detailing Studio is a premium automotive detailing studio in Al Qusais, Dubai for Paint Protection Film (PPF), ceramic and borophene coatings, vehicle wrapping, window tinting, body polishing, upholstery restoration, interior deep cleaning and premium car washes.",
+    "WRP Detailing Studio is a premium automotive detailing studio in Al Qusais, Dubai for Paint Protection Film (PPF), ceramic coating using borophene, vehicle wrapping, window tinting, body polishing, upholstery restoration, interior deep cleaning and premium car washes.",
 };
 
 const STATIC_PAGES = [
@@ -319,7 +319,7 @@ const fullSections = [
   '',
   '- WRP Detailing Studio is a Dubai-based automotive detailing and protection studio.',
   '- The studio serves English and Arabic audiences.',
-  '- Primary commercial topics are PPF, vehicle wrapping, ceramic and borophene coatings, tint, body polishing, upholstery restoration, interior deep cleaning and premium wash services.',
+  '- Primary commercial topics are PPF, vehicle wrapping, ceramic coating using borophene, tint, body polishing, upholstery restoration, interior deep cleaning and premium wash services.',
   '- The site includes service pages, educational blog content, portfolio case studies, reviews, and bilingual core pages.',
   '',
   '## Core pages',

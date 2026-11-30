@@ -7,8 +7,8 @@ import type { Locale } from '@/i18n/translations';
 import { latinDigits, quoteAmount, quoteLabel, quoteNumber } from './labels';
 import { bodyTypes, panels, tintOptions, type BodyType, type PanelId } from './panels';
 
-export type ServiceId = 'ppf' | 'ceramic' | 'polish' | 'wash' | 'tint' | 'interior' | 'wrap' | 'borophene' | 'cleaning' | 'vinyl';
-export const serviceOrder: ServiceId[] = ['ppf', 'ceramic', 'polish', 'wash', 'tint', 'interior', 'wrap', 'borophene', 'cleaning', 'vinyl'];
+export type ServiceId = 'ppf' | 'ceramic' | 'polish' | 'wash' | 'tint' | 'interior' | 'wrap' | 'cleaning' | 'vinyl';
+export const serviceOrder: ServiceId[] = ['ppf', 'ceramic', 'polish', 'wash', 'tint', 'interior', 'wrap', 'cleaning', 'vinyl'];
 
 export type ScreenId = 'car' | 'services' | 'helper' | ServiceId | 'when' | 'you' | 'review' | 'done';
 
@@ -28,9 +28,7 @@ export type Catalog = {
     presets: { id: string; name: string; panels: PanelId[]; partial?: PanelId[]; note: string; features: string[] }[];
     facts: string[];
     films: { name: string; logo: string; lines: string[]; finishes?: string }[];
-    ceramicOnFilm: string;
   };
-  ceramic: { packages: { id: string; name: string; features: string[] }[]; facts: string[] };
   polish: { packages: { name: string; features: string[] }[] };
   wash: { levels: { level: 1 | 2 | 3; name: string; tagline: string; sedan: number; suv: number; features: string[] }[] };
   tint: { options: { id: string; name: string; features: string[] }[] };
@@ -98,7 +96,7 @@ export type QuoteState = {
   paintOther: string;
   services: ServiceId[];
   ppf: { preset: string | null; panels: PanelId[]; finish: 'gloss' | 'matte' | 'colour'; film: 'avery' | 'stek' | 'recommend'; ceramicTop: boolean };
-  ceramic: { pkg: string; wheelsGlass: boolean };
+  ceramic: { wheelsGlass: boolean; pkg?: string }; // Older drafts may include a requested package.
   polish: { condition: string | null };
   wash: { level: 1 | 2 | 3 | null };
   tint: { option: string | null; shade: string | null };
@@ -123,7 +121,7 @@ export function freshState(): QuoteState {
     paintOther: '',
     services: [],
     ppf: { preset: null, panels: [], finish: 'gloss', film: 'recommend', ceramicTop: false },
-    ceramic: { pkg: 'recommend', wheelsGlass: false },
+    ceramic: { wheelsGlass: false },
     polish: { condition: null },
     wash: { level: null },
     tint: { option: null, shade: null },
@@ -145,7 +143,10 @@ export function loadDraft(key = KEY): QuoteState | null {
   try {
     const raw = localStorage.getItem(key);
     if (!raw) return null;
-    const parsed = JSON.parse(raw) as Partial<QuoteState>;
+    const parsed = JSON.parse(raw) as Omit<Partial<QuoteState>, 'services' | 'screen'> & {
+      services?: (ServiceId | 'borophene')[];
+      screen?: ScreenId | 'borophene';
+    };
     if (parsed.v !== 1) return null;
     // Merge onto defaults so older drafts missing a field still work.
     const base = freshState();
@@ -156,7 +157,9 @@ export function loadDraft(key = KEY): QuoteState | null {
     const known = new Set(panels.map((p) => p.id));
     merged.ppf.panels = merged.ppf.panels.filter((p) => known.has(p));
     merged.wrap.parts = merged.wrap.parts.filter((p) => known.has(p));
-    merged.services = merged.services.filter((s) => serviceOrder.includes(s));
+    const selected = new Set((parsed.services ?? []).map((id) => id === 'borophene' ? 'ceramic' : id));
+    merged.services = serviceOrder.filter((id) => selected.has(id));
+    if (parsed.screen === 'borophene') merged.screen = 'ceramic';
     return merged;
   } catch {
     return null;
@@ -254,8 +257,14 @@ export function lines(s: QuoteState, c: Catalog, verbose = false): Line[] {
         break;
       }
       case 'ceramic': {
-        const pkg = c.ceramic.packages.find((p) => p.id === s.ceramic.pkg);
-        detail.push(pkg ? pkg.name : (ar ? 'الباقة حسب توصيتكم' : 'Package: recommend for me'));
+        // Keep a returning customer's earlier request visible without offering the retired tiers.
+        const priorPackages = new Map([
+          ['silver', ar ? 'الدرع الفضي' : 'Silver Shield'],
+          ['gold', ar ? 'الدرع الذهبي' : 'Gold Shield'],
+          ['platinum', ar ? 'الدرع البلاتيني' : 'Platinum Shield'],
+        ]);
+        const priorPackage = priorPackages.get(s.ceramic.pkg ?? '');
+        if (priorPackage) detail.push(`${ar ? 'الباقة المطلوبة سابقاً' : 'Previously requested'}: ${priorPackage}`);
         if (s.ceramic.wheelsGlass) detail.push((ar ? 'إضافة الجنوط والزجاج' : '+ wheels & glass'));
         break;
       }

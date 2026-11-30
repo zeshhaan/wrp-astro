@@ -61,7 +61,7 @@ export const serviceCards: Card[] = [
     linkLabel: 'Learn more about paint correction and polish',
     focus: '50% 30%',
   }),
-  fromService('borophene-coating', {
+  fromService('ceramic-coating', {
     image: '/service-photos/audi-q8-borophene',
     alt: 'Workshop lights reflected in the blue paint of an Audi Q8 after borophene coating',
     focus: '50% 45%',
@@ -70,12 +70,6 @@ export const serviceCards: Card[] = [
   }),
   fromService('interior-deep-cleaning', { focus: '50% 30%' }),
   fromService('vehicle-wrapping'),
-  fromService('ceramic-coating', {
-    line: 'Hydrophobic nano-ceramic glass layer providing ultra-high gloss, chemical resistance, and effortless maintenance washing.',
-    image: '/service-photos/coating-applicator',
-    alt: 'A gloved hand moving a coating applicator across glossy black paint',
-    focus: '57% 45%',
-  }),
   {
     key: 'detailing',
     name: 'Detailing',
@@ -135,7 +129,6 @@ export const serviceOptions = [
   'Detailing',
   'Polish & paint correction',
   'Ceramic coating',
-  'Borophene coating',
   'Vehicle wrapping film',
   'Interior deep cleaning',
   'Leather & upholstery',
@@ -212,7 +205,7 @@ export const whyPoints = [
   },
   {
     title: 'Proper films, real warranties',
-    body: 'PPF warranties start at five years and vary by film. Ceramic coatings carry 2 to 7 years.',
+    body: 'PPF warranties start at five years and vary by film.',
     quote: 'I choose avery dennison ppf for my car.',
     author: 'Salim Sali',
   },
@@ -260,7 +253,7 @@ export const stats = [
 export const aboutChecklist = [
   'Official STEK paint protection film (self-healing technology)',
   'PPF warranty from five years, depending on the film',
-  'Multi-layer 9H ceramic coatings with 2 to 7-year defense',
+  'Borophene coating for paint, glass and wheels',
   'Safe-touch hand washes using filtered deionized water',
 ];
 
