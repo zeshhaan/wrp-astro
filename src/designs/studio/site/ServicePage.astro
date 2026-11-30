@@ -17,6 +17,7 @@ import PageHero from './sections/PageHero.astro';
 import WorkGallery from './sections/WorkGallery.astro';
 import ReviewQuote from './sections/ReviewQuote.astro';
 import ReviewCards from './sections/ReviewCards.astro';
+import { getReviewsForService } from '@/lib/reviews';
 import PostCards from './sections/PostCards.astro';
 import ServiceCards from './sections/ServiceCards.astro';
 import LeadForm from './sections/LeadForm.astro';
@@ -24,7 +25,7 @@ import Faq from './sections/Faq.astro';
 import EndCta from './sections/EndCta.astro';
 import Picture from '../../shared/Picture.astro';
 import Icon from '../Icon.astro';
-import LucideIcon from '@/components/Icon.astro';
+import ServiceFeatureIcon from './ServiceFeatureIcon.astro';
 import ServiceSchema from '@/components/ServiceSchema.astro';
 import { localizeUrl, toLocalNum } from '@/i18n/utils';
 import { t, type Locale } from '@/i18n/translations';
@@ -41,6 +42,7 @@ interface Props {
 
 const { service, locale = 'en', heroForm = true } = Astro.props;
 const slug = service.id.replace(/^ar\//, '');
+const reviews = getReviewsForService(slug).slice(0, 6);
 const isLab = isLabPath(Astro.url.pathname);
 const link = (href: string) => (isLab ? toLab(href) : href);
 const {
@@ -142,6 +144,7 @@ const quoteHref = heroForm ? '#quote' : studioQuoteHref(locale);
 ---
 
 <StudioPage
+  reviews={reviews}
   title={ar ? `${title} | WRP Detailing Studio` : metaTitle || `${title} | WRP Detailing Studio`}
   description={description}
   ogImage={ogImage}
@@ -199,18 +202,18 @@ const quoteHref = heroForm ? '#quote' : studioQuoteHref(locale);
 
   {
     mainHeading && mainDescription1 && (
-      <section class="intro st-section st-light">
+      <section id="service-intro" class="intro st-section st-light">
         <div class="st-wrap intro__grid">
           <div class="intro__text">
             <h2 class="st-h2">{mainHeading}</h2>
             <p class="intro__p">{mainDescription1}</p>
             {mainDescription2 && <p class="intro__p">{mainDescription2}</p>}
             {iconFeatures && iconFeatures.length > 0 && (
-              <ul class="feats" role="list">
+              <ul class="feats" role="list" id="service-features">
                 {iconFeatures.map((feature) => (
                   <li class="feat">
                     <span class="feat__icon">
-                      <LucideIcon name={`lucide:${feature.icon}`} width="22" height="22" />
+                      <ServiceFeatureIcon name={feature.icon} />
                     </span>
                     <div>
                       <h3 class="feat__title">{feature.title}</h3>
@@ -480,20 +483,16 @@ const quoteHref = heroForm ? '#quote' : studioQuoteHref(locale);
       })),
     }}
   >
-    {
-      !ar && (
-        <>
-          {slug === 'ceramic-coating' && (
-            <><a href={link('/blog/ceramic-coating-dubai-guide/')}>Read our guide to ceramic coating costs and aftercare.</a>{' '}</>
-          )}
-          {t(locale, 'services.faqMore')} <a href={link(localizeUrl('/contact-us/', locale))}>{t(locale, 'services.faqContact')}</a>
-        </>
-      )
-    }
+    {slug === 'ceramic-coating' && (
+      <><a href={link(localizeUrl('/blog/ceramic-coating-dubai-guide/', locale))}>
+        {ar ? 'اقرأ دليل تكلفة طلاء السيراميك والعناية به.' : 'Read our guide to ceramic coating costs and aftercare.'}
+      </a>{' '}</>
+    )}
+    {!ar && <>{t(locale, 'services.faqMore')} <a href={link(localizeUrl('/contact-us/', locale))}>{t(locale, 'services.faqContact')}</a></>}
   </Faq>
 
   <ReviewQuote serviceSlug={slug} locale={locale} servicePhotos />
-  <ReviewCards serviceSlug={slug} heading={ar ? title : w.reviewsHeading(title)} locale={locale} link={link} />
+  <ReviewCards reviews={reviews} heading={ar ? `آراء العملاء في خدمة ${title}` : w.reviewsHeading(title)} locale={locale} link={link} />
   <PostCards serviceId={slug} locale={locale} link={link} />
   <ServiceCards currentService={slug} locale={locale} link={link} />
 
@@ -534,6 +533,9 @@ const quoteHref = heroForm ? '#quote' : studioQuoteHref(locale);
   }
 
   /* What it is: text beside a tall photo. */
+  .intro {
+    scroll-margin-block-start: 7rem;
+  }
   .intro__grid {
     display: grid;
     gap: 2.5rem;
@@ -559,6 +561,7 @@ const quoteHref = heroForm ? '#quote' : studioQuoteHref(locale);
     object-fit: cover;
   }
   .feats {
+    scroll-margin-block-start: 7rem;
     container-type: inline-size;
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));

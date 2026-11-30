@@ -1,0 +1,26 @@
+{
+  "version": 2,
+  "skills": {
+    "better-icons": {
+      "source": "better-auth/better-icons",
+      "commit": "033316ecb8f4982235af4111a2257e80231f5ab1",
+      "sourceType": "github",
+      "skillPath": "skills/SKILL.md",
+      "computedHash": "3a2fcd05ef1f2d88ecd94578718c2dec6b98f5f0b660e52e713266eb0fc32962"
+    },
+    "custom-icons": {
+      "source": "JKc66/custom-icons-skill",
+      "commit": "626d4a16bb3e98ba4e8575c5e3dad1ff7c798e50",
+      "sourceType": "github",
+      "skillPath": "skills/SKILL.md",
+      "computedHash": "e6aedc1be93895279cc87b522cbc7c1b5bf4f63b278954513cf61b83749ce5b1"
+    },
+    "svg-animation": {
+      "source": "iart-ai/web-animation-skills",
+      "commit": "ed3a045192679b24d32090ee7a983871311ababd",
+      "sourceType": "github",
+      "skillPath": "skills/svg-animation/SKILL.md",
+      "computedHash": "cfcf1a801009db1ee4d5141c749acbf6c5eff23534610c4ac3c87c16580809df"
+    }
+  }
+}

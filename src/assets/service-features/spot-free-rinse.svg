@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+  <!-- Parallel water streams from a rinse nozzle leave a clean panel. -->
+  <path d="m4.3 7.4 4.5 2.5 3-4.9L7.4 2.7M8.5 10.5l4.8-7.7 3.1 1.8-4.8 7.8Z"/>
+  <g class="rinse-streams">
+    <path pathLength="1" d="m15.9 8.5 8.9 3.1"/><path pathLength="1" d="m14.7 10.8 8.2 4.5"/><path pathLength="1" d="m13.3 12.9 6.4 5.4"/>
+  </g>
+  <path d="M3.9 24.7q10.5-4.8 24.1-4.2m-21 7.1q7-2.6 13-2.8"/>
+  <path class="rinse-shine" d="M24 16.4q0 2.6 2.3 2.6-2.3 0-2.3 2.6 0-2.6-2.3-2.6 2.3 0 2.3-2.6Z" fill="currentColor" stroke="none"/>
+</svg>

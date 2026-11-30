@@ -39,7 +39,6 @@ export function reviewsPage(locale: Locale) {
       author: { '@type': 'Person', name: r.reviewerName },
       reviewRating: { '@type': 'Rating', ratingValue: r.stars.toString(), bestRating: '5' },
       reviewBody: r.text.slice(0, 500),
-      datePublished: new Date().toISOString().split('T')[0],
     })),
   };
 
@@ -58,7 +57,7 @@ export function reviewsPage(locale: Locale) {
     schema,
     marquee,
     withImages: getReviewsWithImages(),
-    textOnly: getAllReviews().filter((r) => !r.localImages?.length && r.text.length > 30),
+    textOnly: getAllReviews().filter((r) => !r.localImages?.length && r.text.trim().length > 0),
     joinLine,
   };
 }

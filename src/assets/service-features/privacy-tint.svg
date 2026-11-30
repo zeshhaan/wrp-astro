@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+  <!-- The tint deepens over a seat seen through a side window. -->
+  <path d="M3.5 22.5v-6l7.8-9.4h14.1a2 2 0 0 1 2 2v13.4Z"/>
+  <g class="cabin-silhouette" opacity=".78">
+    <rect x="17.8" y="10" width="4.3" height="4.6" rx="1.3"/>
+    <path d="M16.2 21.8v-3.1a2.5 2.5 0 0 1 2.5-2.5h2.6a2.3 2.3 0 0 1 2.3 2.2v3.4"/>
+  </g>
+  <path class="tint-film" fill="currentColor" stroke="none" opacity=".12" d="M4.5 21.7v-4.8l7.2-8.8h13.4c.9 0 1.3.3 1.3 1.3v12.3Z"/>
+  <path d="M3.5 26h24m-19.3-7.3 5.2-5.9" />
+</svg>

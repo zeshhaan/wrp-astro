@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+  <!-- A folded microfiber towel glides over the last water beads. -->
+  <path d="M3 26h26"/>
+  <g class="drying-beads">
+    <path d="M22 18c-.4 1.2-1.8 2.4-1.8 3.5a1.8 1.8 0 0 0 3.6 0c0-1.1-1.4-2.3-1.8-3.5Z"/>
+    <circle cx="27" cy="23" r="1" fill="currentColor" stroke="none"/>
+  </g>
+  <g class="drying-towel">
+    <path d="m4 16.8 6.3-8.2 12.2 2.3-5.9 8.2Z"/>
+    <path d="M4 16.8v3.7l12.6 2.7 5.9-8.3v-4m-6 8.3v3.5"/>
+    <path d="m10.7 12.1 6.3 1.2" stroke-dasharray="1 2" stroke-width="1.2"/>
+  </g>
+</svg>

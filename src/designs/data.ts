@@ -74,8 +74,8 @@ export const services: Service[] = [
     short: 'Ceramic',
     line: 'We use borophene for a glossy finish that repels water and makes the car easier to wash.',
     from: 1399,
-    time: '1–2 days',
-    minutes: 24 * 60,
+    time: 'Confirmed after inspection',
+    minutes: 0,
     facts: ['Borophene coating', 'Water-repellent finish', 'Available for paint, glass and wheels'],
     image: '/portfolio/green-porsche-911-showroom-event',
     imageAlt: 'Green Porsche 911 with fresh ceramic coating at a WRP showroom event',
@@ -243,15 +243,6 @@ export const lounge = {
 };
 
 const business = getBusiness();
-/**
- * Live Google Maps figures, read 29 Oct 2026 via Firecrawl Maps: 5.0 from 134
- * reviews, the newest 60 all 5-star. The count lives in data/google-reviews.json
- * (shared with the live site), and the display rounds down ("130+") so it
- * never overstates.
- * Google's topic chips: professional team 23, car detailing 12, attention to
- * work 9, interior cleaning 7, window tint 5, detailed wash 4, polite team 4,
- * clear explanations 3, ceramic coating 2, showroom shine 2.
- */
 export const proof = {
   rating: business.rating.toFixed(1),
   reviewCount: business.totalReviews,

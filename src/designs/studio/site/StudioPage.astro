@@ -20,6 +20,7 @@ import { SEO } from 'astro-seo';
 import pageCards from '../../../../data/og-pages.json';
 import { Font } from 'astro:assets';
 import Schema from '@/components/Schema.astro';
+import type { Review } from '@/lib/reviews';
 import Analytics from '@/components/Analytics.astro';
 import Clarity from '@/components/Clarity.astro';
 import Attribution from '@/components/Attribution.astro';
@@ -36,6 +37,7 @@ import '../theme.css';
 import './hero-form.css';
 
 interface Props {
+  reviews?: Review[];
   title: string;
   description: string;
   locale?: Locale;
@@ -195,7 +197,7 @@ const altHref = lab(alternatePath);
       extend={{ link: extendLinks, meta: extendMeta }}
     />
 
-    <Schema />
+    <Schema reviews={Astro.props.reviews} />
     <Schema type="SiteNavigationElement" />
 
     <link rel="alternate" hreflang="en-AE" href={isArabic ? alternateUrl : canonicalURL} />

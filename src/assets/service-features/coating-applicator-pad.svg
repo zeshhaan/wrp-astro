@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+  <path d="M3 26.8q12-2 26-.4"/>
+  <g class="coating-pad">
+    <path d="m5.2 17.6 8.8-4.9 10.3 2.5-8.6 5.1Z"/>
+    <path d="M5.2 17.6v4.2l10.5 2.7 8.6-5.1v-4.2m-8.6 5.1v4.2"/>
+  </g>
+  <path class="coating-drop" d="M18.8 3.1c-.6 1.9-2.6 3.7-2.6 5.1a2.6 2.6 0 0 0 5.2 0c0-1.4-2-3.3-2.6-5.1Z"/>
+</svg>

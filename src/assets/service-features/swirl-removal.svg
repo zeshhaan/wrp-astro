@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+  <!-- Curved wash marks around the reflection of an inspection light. -->
+  <path d="M5.1 17.3A10.9 10.9 0 0 1 21.5 6.6M25.5 10.2a11 11 0 0 1-17.8 12.7" opacity=".72"/>
+  <g class="wash-marks">
+    <path pathLength="1" d="M8.1 16.8A7.9 7.9 0 0 1 19.3 9M23.6 14.2a7.8 7.8 0 0 1-12.3 8.1"/>
+    <path pathLength="1" d="M11.7 15.7a4.4 4.4 0 0 1 3.5-4.1m5 5.1a4.4 4.4 0 0 1-5 3.5" opacity=".75"/>
+  </g>
+  <path d="M16.3 12.9q0 2.8 2.6 2.8-2.6 0-2.6 2.8 0-2.8-2.6-2.8 2.6 0 2.6-2.8Z" fill="currentColor" stroke="none"/>
+</svg>

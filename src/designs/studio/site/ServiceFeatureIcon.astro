@@ -1,0 +1,44 @@
+---
+import './service-feature-icons.css';
+import LucideIcon from '@/components/Icon.astro';
+
+// Only locally authored SVGs enter the inline artwork registry.
+const artwork = import.meta.glob<string>('/src/assets/service-features/*.svg', {
+  eager: true, query: '?raw', import: 'default',
+});
+interface Props { name: string }
+const { name } = Astro.props;
+const svg = artwork[`/src/assets/service-features/${name}.svg`];
+---
+
+{svg
+  ? <span class="service-art" data-service-art={name} aria-hidden="true" set:html={svg} />
+  : <LucideIcon name={`lucide:${name}`} width="22" height="22" aria-hidden="true" />}
+
+<script>
+  const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+  if ('IntersectionObserver' in window) {
+    const play = (icon: HTMLElement) => {
+      if (reducedMotion.matches) return;
+      if (icon.getAnimations({ subtree: true }).some((animation) => animation.playState === 'running')) return;
+      icon.classList.remove('is-playing');
+      void icon.offsetWidth;
+      icon.classList.add('is-playing');
+    };
+    const observer = new IntersectionObserver((entries) => {
+      for (const entry of entries) {
+        const icon = entry.target as HTMLElement;
+        if (entry.intersectionRatio >= 0.75) play(icon);
+      }
+    }, { threshold: 0.75 });
+
+    for (const icon of document.querySelectorAll<HTMLElement>('[data-service-art]')) {
+      observer.observe(icon);
+      const row = icon.closest('li');
+      row?.addEventListener('pointerenter', (event) => {
+        if (event.pointerType === 'mouse') play(icon);
+      });
+      row?.addEventListener('click', () => play(icon));
+    }
+  }
+</script>

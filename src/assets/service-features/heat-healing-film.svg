@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+  <!-- Heat closes the V-shaped nick in the top layer of film. -->
+  <g class="heat-rises">
+    <path d="M10.2 14c2.8-3-2.4-3.4.5-6.8m5 5.2c3-3.4-2.5-4.2.9-8.1m4.9 10.1c2.9-3-2.5-3.5.4-6.9"/>
+  </g>
+  <path d="M3 19h9m9 0h8M3 24h26"/>
+  <path class="healing-cut" d="m12 19 4 3.2 5-3.2"/>
+  <path class="healed-seam" opacity="0" d="M12 19h9"/>
+</svg>

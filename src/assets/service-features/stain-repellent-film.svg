@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+  <!-- A contaminant beads up and rolls off the sloped film. -->
+  <path d="m3 19 25 5m-25-1 25 5"/>
+  <g class="rolling-bead">
+    <path d="M13.1 6.2c-1 3.4-5.1 5.7-5.1 9a5 5 0 0 0 9.9 0c0-3.1-3.5-6.1-4.8-9Z"/>
+    <path d="M10.9 15.1c0 1.1.6 1.9 1.5 2.1" stroke-width="1.2"/>
+  </g>
+</svg>

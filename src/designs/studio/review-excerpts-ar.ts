@@ -1,6 +1,30 @@
 // Match the exact excerpt so an edited or different review never gets an old translation.
 const excerpts = new Map<string, string>([
   [
+    "I had my Pajero’s seat upholstery and interior deep cleaning done today, and the transformation is unbelievable. My vehicle looks and feels brand new inside!",
+    "جدّدت اليوم تنجيد مقاعد الباجيرو ونظّفت المقصورة تنظيفاً عميقاً، والفرق لا يُصدّق. أشعر وكأن سيارتي جديدة من الداخل!",
+  ],
+  [
+    "The seat stitching quality is flawless and looks factory-finished.",
+    "خياطة المقاعد متقنة وتبدو وكأنها من المصنع.",
+  ],
+  [
+    "They just finished a matte finish STEK PPF job on my Golf GTI, and it has completely transformed the car.",
+    "انتهوا للتو من تركيب فيلم حماية الطلاء المطفي من STEK على سيارتي غولف GTI، وتغيّر شكلها تماماً.",
+  ],
+  [
+    "Gave my FJ Cruiser to WRP for Adam’s ceramic coating and the experience was excellent.",
+    "سلّمت سيارتي إف جي كروزر إلى WRP لتطبيق طلاء السيراميك من آدمز، وكانت تجربتي ممتازة.",
+  ],
+  [
+    "The wrap was installed perfectly and the color turned out exactly how I wanted.",
+    "ركّبوا التغليف بإتقان، وجاء اللون تماماً كما أردت.",
+  ],
+  [
+    "They took the time to do a proper two-bucket wash, starting with a pre-rinse, followed by a foam wash, and finishing with a polish.",
+    "أخذوا وقتهم في غسل السيارة بطريقة الدلوين، فبدأوا بشطفها، ثم غسلوها بالرغوة، وأنهوا العمل بالتلميع.",
+  ],
+  [
     "They just finished a matte finish STEK PPF job on my Golf GTI, and it has completely transformed the car. The team's expertise and professionalism are unmatched, but what really blew me away was the pricing—extremely fair and well below the current market rates for premium PPF.",
     "ركّبوا لسيارتي جولف GTI فيلم STEK المطفي، وتغيّر شكل السيارة بالكامل. خبرة الفريق واحترافيته ممتازتان، وأكثر ما فاجأني السعر. كان منصفاً جداً وأقل بكثير من أسعار أفلام الحماية الممتازة في السوق.",
   ],

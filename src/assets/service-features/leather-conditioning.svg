@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+  <path d="M8.8 6c-.4-1.4.4-2.7 1.7-2.7h4.2l1.1 4.9H10Z"/>
+  <path d="m10.5 8.4.8 2.8m3.4-3 .8 2.7M7 11.9l4.3-.8c2.2-.4 3.1 1 3.7 3l2 6.4 7.9-1.1c1.3-.2 2.3.6 2.4 1.9l.1 3.2-10.7 2c-3.3.6-5.4-.7-6.3-3.9Z"/>
+  <path d="m12.4 24.4-.8 4h12"/>
+  <g class="leather-cloth">
+    <path d="m18.1 15 3-3.6 7 1.5-3.1 3.6Z" fill="var(--st-black, #101112)"/>
+    <path d="m18.2 15 .2 2.1 6.6 1.3 3.1-3.5v-2"/>
+  </g>
+</svg>

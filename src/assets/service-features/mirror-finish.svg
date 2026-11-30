@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+  <!-- Parallel strip-light reflections following the curve of a bonnet. -->
+  <path d="M4 21c3.1-6.9 9.4-11.3 20.9-12.2l3.5 9.6c-5.8.2-10.3 1.5-15.2 4.9L4 24Z"/>
+  <g class="reflections">
+    <path d="M9.3 19.2c3-3.1 6.5-5.2 11.7-6.4" stroke-width="2.1"/>
+    <path d="M14.3 19.1c2.1-1.7 4.6-2.8 7.6-3.6" stroke-width="1.25"/>
+  </g>
+  <path d="M4.5 5.5q0 3.3 2.8 3.3-2.8 0-2.8 3.3 0-3.3-2.8-3.3 2.8 0 2.8-3.3Z" fill="currentColor" stroke="none"/>
+</svg>
