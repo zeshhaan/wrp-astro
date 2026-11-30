@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+  <path d="M3.6 21.1h13.7c3.5 0 5.8 2.1 5.8 5V29"/>
+  <path class="feature-trace" pathLength="1" d="M3.6 17.8h14c5.7 0 9 3.3 9 8.7V29"/>
+  <g class="wrap-squeegee">
+    <path d="m8.5 8.1 9-4.9 5.4 8.8-9.6 5.3Z"/>
+    <path d="m12 14.4 9.1-5m-10.3 2.2 7.7-4.2" stroke-width="1.15"/>
+  </g>
+</svg>

@@ -116,7 +116,32 @@
     .model-suv { --approach: -2.5px; }
     .model-sedan { --approach: 3px; animation-delay: .18s; }
     .selvedge-stitches { animation: wrp-feed-material 1.3s ease-in-out both; }
+
+    /* Drop the coating onto the pad before its first pass. */
+    .coating-drop, .treatment-drop { animation: wrp-dispense-drop 1s ease-in both; }
+    .coating-pad { animation: wrp-tool-pass 1s .45s ease-in-out both; }
+
+    /* Interior detailing */
+    .extractor-head { animation: wrp-tool-pass 1.5s ease-in-out both; }
+    .extractor-grit, .spot-lifts { animation: wrp-clear-mark 1.45s ease-in-out both; }
+    .leather-cloth { animation: wrp-soap-pass 1.5s ease-in-out both; }
+    .vent-brush {
+      transform-origin: 17px 16px;
+      animation: wrp-brush-vent 1.4s ease-in-out both;
+    }
+
+    .wrap-squeegee, .scuff-key { animation: wrp-tool-pass 1.25s ease-in-out both; }
   }
+}
+
+@keyframes wrp-tool-pass {
+  0%, 12% { transform: translate(-2px, -1px); }
+  78%, 100% { transform: translate(3px, .6px); }
+}
+@keyframes wrp-brush-vent {
+  0%, 100% { transform: none; }
+  32% { transform: translateX(-2px) rotate(-12deg); }
+  67% { transform: translateX(1px) rotate(9deg); }
 }
 
 @keyframes wrp-trace-feature {
