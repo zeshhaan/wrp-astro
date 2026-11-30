@@ -38,7 +38,7 @@ const related = all
   .slice(0, latest ? count : 3);
 
 const categoryLabels: Record<string, string> = blog[locale].categoryLabels;
-const coverBase = (src: string) => src.replace(/\.(jpe?g|png|webp)$/i, '');
+const coverBase = (src = '') => src.replace(/\.(jpe?g|png|webp)$/i, '');
 const scrim = `linear-gradient(to bottom, ${scrimStops({ rgb: '12 13 15', from: 18, to: 78, max: 0.94 })}, rgb(12 13 15 / 0.94) 100%)`;
 ---
 
@@ -53,9 +53,9 @@ const scrim = `linear-gradient(to bottom, ${scrimStops({ rgb: '12 13 15', from: 
         <ul class="pc__list" role="list" data-count={related.length}>
           {related.map((post) => (
             <li class="pc__card" style={`--scrim:${scrim}`}>
-              {post.data.heroImage && (
+              {(post.data.cardImage || post.data.heroImage) && (
                 <Picture
-                  base={coverBase(post.data.heroImage)}
+                  base={coverBase(post.data.cardImage ?? post.data.heroImage)}
                   alt={post.data.title}
                   sizes="(min-width: 60rem) 30vw, (min-width: 40rem) 50vw, 100vw"
                   widths={[480, 800]}

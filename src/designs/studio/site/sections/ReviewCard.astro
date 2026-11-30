@@ -19,10 +19,11 @@ interface Props {
   max?: number;
   highlight?: boolean;
   photos?: false | 'first' | 'all';
+  servicePhotos?: boolean;
   tone?: 'paper' | 'white' | 'dark';
 }
 
-const { review: r, locale = 'en', max = 0, highlight = false, photos = false, tone = 'paper' } = Astro.props;
+const { review: r, locale = 'en', max = 0, highlight = false, photos = false, servicePhotos = false, tone = 'paper' } = Astro.props;
 const words = highlight && r.highlightQuote ? [r.highlightQuote] : [];
 const escape = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 const mark = (text: string) => {
@@ -34,7 +35,7 @@ const mark = (text: string) => {
 const long = max > 0 && r.text.length > max;
 const short = long ? r.text.substring(0, max).replace(/\s+\S*$/, '') + '…' : r.text;
 const initials = r.reviewerName.split(' ').map((n) => n[0]).join('').toUpperCase().slice(0, 2);
-const available = photos ? getReviewPhotos(r, locale, photos === 'first') : [];
+const available = photos ? getReviewPhotos(r, locale, servicePhotos) : [];
 const images = photos === 'first' ? available.slice(0, 1) : available;
 ---
 
@@ -77,7 +78,7 @@ const images = photos === 'first' ? available.slice(0, 1) : available;
   }
   <p class="rv__who">
     <span class="rv__avatar" aria-hidden="true">
-      <img src={r.localAvatar ? `/${r.localAvatar}` : r.profilePhoto} alt="" width="36" height="36" loading="lazy" onerror="this.remove()" />
+      {!servicePhotos && <img src={r.localAvatar ? `/${r.localAvatar}` : r.profilePhoto} alt="" width="36" height="36" loading="lazy" onerror="this.remove()" />}
       {initials}
     </span>
     <span>

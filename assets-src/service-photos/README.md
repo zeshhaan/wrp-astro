@@ -9,4 +9,5 @@
 | pajero-bonnet-polishing.jpg | ImageGen-edited close-up based on photo 3 in [Andrew’s review](https://maps.app.goo.gl/z8mug8hdsnm7D2qP7). The original shows a polishing pad on the white bonnet and a second technician holding a bottle. The review does not specify a paint-correction package. |
 | matte-bonnet-styling.jpg | Photo 1 in [A Khalid’s Google review](https://maps.app.goo.gl/JVRgNFWZiZfQAeW76). The customer describes a matte-black bonnet and spoiler. WRP identifies the work as custom wrapping. Neither specifies the film material. |
 | coating-applicator.jpg | Applicator on paint in the WRP homepage film, `public/video/hero/hero-1080.h264.mp4`, at 1.46 seconds. |
+| subaru-foam-wash.jpg | Detail of WRP's existing wash photograph, `public/wash-hero.jpg`, framed around the foamed Subaru and wash mitt. |
 | architectural-window-film.jpg | AI-generated illustration of residential film installation for the service card. |
