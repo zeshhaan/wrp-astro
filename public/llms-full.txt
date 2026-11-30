@@ -1921,7 +1921,7 @@ If your interior needs a reset, start with [Leather & Upholstery Care](/services
 
 ---
 
-## STEK PPF for Mini Cooper: Step-by-Step Workflow by WRP Detailing Solutions
+## Fitting STEK PPF to a Mini Cooper
 
 > See how WRP fits STEK Force Shield around a Mini Cooper’s rounded headlights, bonnet, wheel arches and hatch, from paint preparation to the final edge check.
 URL: https://wrpdetailing.ae/blog/mini-cooper-stek-ppf-installation/
@@ -1931,7 +1931,8 @@ When a Mini Cooper rolls into our PPF studio in Al Qusais, Dubai, its compact cu
 ## Watch the six-step fitting guide
 
 <figure class="workshop-overview" id="watch-guide">
-  <video controls playsinline preload="none" width="720" height="840" poster="/workshop-films/mini-en.webp" aria-label="Mini Cooper paint protection film installation with English on-screen captions">
+  <div class="workshop-film-product" dir="ltr"><img src="/logos/stek.png" alt="STEK" width="384" height="90" /> <span>Force Shield</span></div>
+  <video controls playsinline preload="none" width="720" height="840" poster="/workshop-films/mini-en.webp?v=stek-install" aria-label="Mini Cooper paint protection film installation with English on-screen captions">
     <source src="/workshop-films/mini-en.mp4" type="video/mp4" />
     <track kind="chapters" src="/workshop-films/mini-en.vtt" srclang="en" label="Steps" default />
   </video>
@@ -4166,7 +4167,7 @@ URL: https://wrpdetailing.ae/ar/blog/leather-upholstery-care-dubai-guide/
 
 ---
 
-## كيف يركّب فريق WRP فيلم حماية الطلاء STEK على ميني كوبر؟
+## تركيب فيلم حماية الطلاء STEK على ميني كوبر
 
 > ست مراحل لتركيب فيلم STEK Force Shield على ميني كوبر في دبي، من تنظيف مجاري السقف وفحص الطلاء إلى ضبط الفيلم حول المصابيح وأقواس العجلات.
 URL: https://wrpdetailing.ae/ar/blog/mini-cooper-stek-ppf-installation/
@@ -4176,7 +4177,8 @@ URL: https://wrpdetailing.ae/ar/blog/mini-cooper-stek-ppf-installation/
 ## شاهد خطوات تركيب الفيلم الستّ
 
 <figure class="workshop-overview" id="watch-guide">
-  <video controls playsinline preload="none" width="720" height="840" poster="/workshop-films/mini-ar.webp" aria-label="تركيب فيلم الحماية على ميني كوبر، مع شرح مكتوب بالعربية">
+  <div class="workshop-film-product" dir="ltr"><img src="/logos/stek.png" alt="STEK" width="384" height="90" /> <span>Force Shield</span></div>
+  <video controls playsinline preload="none" width="720" height="840" poster="/workshop-films/mini-ar.webp?v=stek-install" aria-label="تركيب فيلم الحماية على ميني كوبر، مع شرح مكتوب بالعربية">
     <source src="/workshop-films/mini-ar.mp4" type="video/mp4" />
     <track kind="chapters" src="/workshop-films/mini-ar.vtt" srclang="ar" label="الخطوات" default />
   </video>

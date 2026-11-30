@@ -1,5 +1,5 @@
 ---
-title: "كيف يركّب فريق WRP فيلم حماية الطلاء STEK على ميني كوبر؟"
+title: "تركيب فيلم حماية الطلاء STEK على ميني كوبر"
 description: "ست مراحل لتركيب فيلم STEK Force Shield على ميني كوبر في دبي، من تنظيف مجاري السقف وفحص الطلاء إلى ضبط الفيلم حول المصابيح وأقواس العجلات."
 pubDate: 2026-11-29
 lang: ar
@@ -23,7 +23,8 @@ relatedServices:
 ## شاهد خطوات تركيب الفيلم الستّ
 
 <figure class="workshop-overview" id="watch-guide">
-  <video controls playsinline preload="none" width="720" height="840" poster="/workshop-films/mini-ar.webp" aria-label="تركيب فيلم الحماية على ميني كوبر، مع شرح مكتوب بالعربية">
+  <div class="workshop-film-product" dir="ltr"><img src="/logos/stek.png" alt="STEK" width="384" height="90" /> <span>Force Shield</span></div>
+  <video controls playsinline preload="none" width="720" height="840" poster="/workshop-films/mini-ar.webp?v=stek-install" aria-label="تركيب فيلم الحماية على ميني كوبر، مع شرح مكتوب بالعربية">
     <source src="/workshop-films/mini-ar.mp4" type="video/mp4" />
     <track kind="chapters" src="/workshop-films/mini-ar.vtt" srclang="ar" label="الخطوات" default />
   </video>
