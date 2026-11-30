@@ -478,16 +478,12 @@ const quoteHref = heroForm ? '#quote' : studioQuoteHref(locale);
       })),
     }}
   >
-    {
-      !ar && (
-        <>
-          {slug === 'ceramic-coating' && (
-            <><a href={link('/blog/ceramic-coating-dubai-guide/')}>Read our guide to ceramic coating costs and aftercare.</a>{' '}</>
-          )}
-          {t(locale, 'services.faqMore')} <a href={link(localizeUrl('/contact-us/', locale))}>{t(locale, 'services.faqContact')}</a>
-        </>
-      )
-    }
+    {slug === 'ceramic-coating' && (
+      <><a href={link(localizeUrl('/blog/ceramic-coating-dubai-guide/', locale))}>
+        {ar ? 'اقرأ دليل تكلفة طلاء السيراميك والعناية به.' : 'Read our guide to ceramic coating costs and aftercare.'}
+      </a>{' '}</>
+    )}
+    {!ar && <>{t(locale, 'services.faqMore')} <a href={link(localizeUrl('/contact-us/', locale))}>{t(locale, 'services.faqContact')}</a></>}
   </Faq>
 
   <ReviewQuote serviceSlug={slug} locale={locale} />
