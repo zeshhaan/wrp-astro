@@ -1,6 +1,13 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { indexedPath, missingPageTerms, rankByWords } from './wrp-page-search';
+import { indexedPath, matchingServices, missingPageTerms, rankByWords } from './wrp-page-search';
+
+test('matches a named service before semantic suggestions in English and Arabic', () => {
+  const wash = { href: '/ar/services/premium-car-wash/', title: 'غسيل سيارات فاخر' };
+  assert.deepEqual(matchingServices([wash], 'غسيل السيارات'), [wash]);
+  assert.deepEqual(matchingServices([wash], 'premium car wash'), [wash]);
+  assert.deepEqual(matchingServices([wash], 'how often should I wash the car'), []);
+});
 
 test('recovers descriptive terms and ignores unrelated URL parameters', () => {
   assert.equal(missingPageTerms(new URL('https://wrp.example/old/wash?email=private@example.org&q=car+wash&utm_source=ad')), 'car wash');

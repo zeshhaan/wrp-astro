@@ -2,7 +2,7 @@ import type { APIRoute } from 'astro';
 import { env } from 'cloudflare:workers';
 import cards from '../../../data/og-pages.json';
 import { getLocalizedBlogPosts, getLocalizedServices, getBaseSlug } from '@/i18n/content';
-import { cleanSearchTerms, indexedPath, rankByWords, type PageMatch } from '@/lib/wrp-page-search';
+import { cleanSearchTerms, indexedPath, matchingServices, rankByWords, type PageMatch } from '@/lib/wrp-page-search';
 
 export const POST: APIRoute = async ({ request, url }) => {
   const reply = (pages: PageMatch[], source: string, status = 200) =>
@@ -21,8 +21,11 @@ export const POST: APIRoute = async ({ request, url }) => {
   const locale = input.locale as 'en' | 'ar';
   const prefix = locale === 'ar' ? '/ar' : '';
   const [services, posts] = await Promise.all([getLocalizedServices(locale), getLocalizedBlogPosts(locale)]);
+  const servicePages = services.map(s => ({ href: prefix + '/services/' + getBaseSlug(s.id) + '/', title: s.data.title }));
+  const direct = matchingServices(servicePages, query);
+  if (direct.length) return reply(direct.slice(0, 3), 'catalogue');
   const pages: PageMatch[] = [
-    ...services.map(s => ({ href: prefix + '/services/' + getBaseSlug(s.id) + '/', title: s.data.title })),
+    ...servicePages,
     ...posts.map(p => ({ href: prefix + '/blog/' + getBaseSlug(p.id) + '/', title: p.data.title })),
     ...Object.entries(cards).filter(([key]) => !['site','credits','privacy','terms'].includes(key)).map(([key, card]) => ({ href: prefix + '/' + key + '/', title: card[locale] })),
   ];
@@ -37,9 +40,6 @@ export const POST: APIRoute = async ({ request, url }) => {
     }
   } catch { /* The local page catalogue also covers a temporary search outage. */ }
   const source = ranked.size ? 'ai-search' : 'catalogue';
-  const terms = query.toLowerCase();
-  const exact = pages.filter(page => page.title.toLowerCase() === terms ||
-    page.href.split('/').at(-2)?.replace(/-/g, ' ') === terms);
-  const matches = new Set([...exact, ...ranked, ...rankByWords(pages, query)]);
-  return reply([...matches].slice(0, 3), source);
+  for (const page of rankByWords(pages, query)) ranked.add(page);
+  return reply([...ranked].slice(0, 3), source);
 };

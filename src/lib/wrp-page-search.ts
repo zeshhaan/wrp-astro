@@ -20,6 +20,25 @@ export function missingPageTerms(url: URL) {
 
 export interface PageMatch { href: string; title: string }
 
+function titleTerms(value: string) {
+  return cleanSearchTerms(value).toLowerCase().normalize('NFKD').replace(/\p{M}/gu, '')
+    .split(/\s+/).filter(Boolean).map(word => word.replace(/^ال(?=.{3})/u, ''));
+}
+
+/** A service name takes the visitor straight to its page, in either language. */
+export function matchingServices(services: PageMatch[], query: string) {
+  const terms = titleTerms(query);
+  if (!terms.length) return [];
+  return services.filter(page => {
+    const slug = page.href.split('/').filter(Boolean).at(-1) ?? '';
+    return [page.title, slug].some(label => {
+      const labelTerms = titleTerms(label);
+      return labelTerms.join(' ') === terms.join(' ') ||
+        (terms.length >= 2 && terms.every(term => labelTerms.includes(term)));
+    });
+  });
+}
+
 export function rankByWords(pages: PageMatch[], query: string) {
   const words = cleanSearchTerms(query).toLowerCase().split(' ').filter(w => w.length > 1 && !['the','for','and','near','في','من'].includes(w));
   const ranked = pages.map(page => {
