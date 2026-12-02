@@ -8,17 +8,16 @@ export function startChat(panel: HTMLDialogElement) {
   const ar = panel.lang === 'ar';
   const launch = document.querySelector<HTMLButtonElement>('[data-ask-launch]')!;
   const main = document.getElementById('main');
-  const opening = main?.querySelector('[data-ask-reveal-after]') ??
-    main?.querySelector(':scope > article > header, :scope > section, :scope > header') ?? main;
+  const first = main?.querySelector(':scope > article > header, :scope > section, :scope > header') ?? main;
+  const opening = main?.querySelector('[data-ask-reveal-after]') ?? first;
   if (opening) {
-    function updateLauncher() {
-      const hide = opening!.getBoundingClientRect().bottom > 0;
-      if (launch.hidden !== hide) launch.hidden = hide;
-    }
-    // Scroll jumps can skip the observed section entirely. The observer also
-    // catches layout changes when the visitor has stopped scrolling.
-    window.addEventListener('scroll', updateLauncher, { passive: true });
-    new IntersectionObserver(updateLauncher).observe(opening);
+    const updateLauncher = () => { launch.hidden = opening.getBoundingClientRect().bottom > 0; };
+    const observer = new IntersectionObserver(updateLauncher);
+    observer.observe(opening);
+    // A jump to an anchor can skip the intro entirely while the hero exits.
+    if (first && first !== opening) observer.observe(first);
+    document.addEventListener('scrollend', updateLauncher);
+    window.addEventListener('pageshow', updateLauncher);
     updateLauncher();
   }
   const teamButton = panel.querySelector<HTMLButtonElement>('.ask-team')!;
@@ -73,8 +72,11 @@ export function startChat(panel: HTMLDialogElement) {
     const line = document.createElement('p');
     line.className = 'ask-' + role;
     line.dir = 'auto';
-    line.setAttribute('aria-label', role === 'user' ? (ar ? 'أنت' : 'You') : (ar ? 'اسأل WRP' : 'Ask WRP'));
-    line.textContent = text;
+    const speaker = document.createElement('span');
+    speaker.className = 'ask-sr';
+    speaker.textContent = (role === 'user' ? (ar ? 'أنت' : 'You') : (ar ? 'اسأل WRP' : 'Ask WRP')) + ': ';
+    line.appendChild(speaker);
+    line.appendChild(document.createTextNode(text));
     feed.appendChild(line);
     scroll.scrollTop = scroll.scrollHeight;
   }

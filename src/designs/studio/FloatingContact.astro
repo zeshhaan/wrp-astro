@@ -60,7 +60,7 @@ const w =
   <span class="visually-hidden">{w.sr}</span>
 </button>
 
-<dialog id="contact-dialog" class="cd" aria-labelledby="cd-title" lang={locale} dir={locale === 'ar' ? 'rtl' : 'ltr'} data-contact-dialog data-schedule={JSON.stringify(contact.schedule)} data-open-text={w.open} data-closed-text={w.closedNow}>
+<dialog id="contact-dialog" class="cd" closedby="any" aria-labelledby="cd-title" lang={locale} dir={locale === 'ar' ? 'rtl' : 'ltr'} data-contact-dialog data-schedule={JSON.stringify(contact.schedule)} data-open-text={w.open} data-closed-text={w.closedNow}>
   <div class="cd__box">
     <div class="cd__toolbar">
       <form method="dialog" class="cd__returnform">
@@ -197,6 +197,8 @@ const w =
     overflow: auto;
   }
   .cd::backdrop {
+    overflow: hidden;
+    overscroll-behavior: contain;
     background: rgb(0 0 0 / 0.72);
     backdrop-filter: blur(4px);
   }
@@ -415,9 +417,13 @@ const w =
     font-size: 0.8rem;
     color: var(--st-ink-2);
   }
-  :global(body:has([data-contact-dialog][open])) { overflow: hidden; }
-  .cd { overscroll-behavior: contain; }
+  .cd:modal { overscroll-behavior: contain; }
+  .cd__toolbar button:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
   .cd[data-nested]::backdrop { background: rgb(12 14 15 / .35); backdrop-filter: none; }
+  @media (any-pointer: coarse) {
+    .cd__return, .cd__close, .cd__rating { min-block-size: 48px; }
+    .cd__close { min-inline-size: 48px; }
+  }
 
   @media (max-width: 540px) {
     .cd {
@@ -508,8 +514,11 @@ const w =
   document.addEventListener('wrp:open-contact', e => {
     if (e.target instanceof HTMLElement) openDialog(e.target);
   });
-  // Click on the backdrop (outside the box) closes, like the live site.
-  dialog?.addEventListener('click', (e) => {
-    if (e.target === dialog) dialog.close();
-  });
+  if (dialog && !('closedBy' in HTMLDialogElement.prototype)) {
+    dialog.addEventListener('click', (e) => {
+      if (e.target !== dialog) return;
+      const { top, right, bottom, left } = dialog.getBoundingClientRect();
+      if (e.clientX < left || e.clientX > right || e.clientY < top || e.clientY > bottom) dialog.close();
+    });
+  }
 </script>
