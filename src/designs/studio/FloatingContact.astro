@@ -498,10 +498,17 @@ const w =
   function openDialog(trigger: HTMLElement) {
     if (!dialog || dialog.open) return;
     updateStatus();
-    dialog.toggleAttribute('data-nested', Boolean(trigger.closest('[data-ask-wrp][open]')));
+    const parent = trigger.closest<HTMLDialogElement>('[data-ask-wrp][open]');
+    dialog.toggleAttribute('data-nested', Boolean(parent));
     // Native dialog dismissal restores this control, including on touch browsers.
     trigger.focus({ preventScroll: true });
     dialog.showModal();
+    // Desktop WebKit can still focus a control inside the older modal.
+    if (parent) parent.inert = true;
+    dialog.addEventListener('close', () => {
+      if (parent) parent.inert = false;
+      if (!parent || parent.open) trigger.focus({ preventScroll: true });
+    }, { once: true });
   }
 
   document.addEventListener('click', (e) => {
