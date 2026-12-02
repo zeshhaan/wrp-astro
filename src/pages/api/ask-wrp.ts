@@ -95,15 +95,23 @@ export const POST: APIRoute = async ({ request, url }) => {
         ? (ar ? 'هذه الأسعار من قائمة WRP.' : 'Here are the prices from WRP’s service catalogue.')
         : (ar ? 'يمكن للاستوديو تأكيد السعر عند مراجعة طلبك.' : 'The studio can confirm the price when it reviews your enquiry.');
     }
+    const vehicleQuestion = ar ? 'ما نوع سيارتك وطرازها لنضيفهما إلى الطلب؟' : 'What make and model should I put on your enquiry?';
     if (data.review) {
       answer = vehicle
         ? (ar ? 'طلبك جاهز للمراجعة.' : 'Your enquiry is ready to review.')
-        : (ar ? 'ما نوع سيارتك وطرازها لنضيفهما إلى الطلب؟' : 'What make and model should I put on your enquiry?');
+        : vehicleQuestion;
     }
     const review = data.review && Boolean(vehicle);
     const detail = quoted(data.notes);
-    const notes = review && data.service === 'premium-car-wash'
-      ? washReviewNotes(messages[messages.length - 1].content, detail) : detail;
+    let notes = detail;
+    if (review && data.service === 'premium-car-wash') {
+      const latest = messages[messages.length - 1].content;
+      const previousRequest = messages.at(-3)?.content;
+      const respondingWithVehicle = messages.at(-2)?.content.startsWith(vehicleQuestion);
+      const packageRequest = respondingWithVehicle && previousRequest && !/level|مستوى/i.test(latest)
+        ? previousRequest : latest;
+      notes = washReviewNotes(packageRequest, detail);
+    }
     return json({ answer, prices, vehicle, review, notes, service: data.service } satisfies AskReply);
   } catch (error) {
     console.error('ask_wrp_unavailable', error instanceof Error ? error.name : 'UnknownError');
