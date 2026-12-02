@@ -15,10 +15,11 @@ into the studio without leaving a linked enquiry or booking record.
 | generate_lead | Successful existing homepage contact API response | contact_form | homepage |
 | generate_lead | Successful existing or Studio contact-page API response | contact_form | contact_page |
 | generate_lead | Saved Studio configurator action response | contact_form | configurator |
+| generate_lead | Customer-confirmed WebMCP enquiry saved by the quote action | contact_form | webmcp |
 | generate_lead | WRP Tally form submission from tally.so | tally_popup | tally_popup |
 
 Only event, method and the allowlisted form_id are pushed. Native `wrp:lead`
-events must specify one of `hero`, `homepage`, `contact_page` or `configurator`
+events must specify one of `hero`, `homepage`, `contact_page`, `configurator` or `webmcp`
 in `detail.form`; unknown values are ignored. Tally always uses the literal
 `tally_popup` after verifying the message origin and configured form ID. Do not
 send names, phone numbers, email, messages, Tally answers or prefilled WhatsApp

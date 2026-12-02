@@ -1,0 +1,99 @@
+---
+import type { Locale } from '@/i18n/translations';
+
+interface Props {
+  services: { name: string }[];
+  locale: Locale;
+}
+const { services, locale } = Astro.props;
+const t = (en: string, ar: string) => locale === 'ar' ? ar : en;
+---
+
+<dialog data-enquiry-review aria-labelledby="enquiry-heading" lang={locale} dir={locale === 'ar' ? 'rtl' : 'ltr'}>
+  <h2 id="enquiry-heading">{t('Review your enquiry', 'مراجعة طلبك')}</h2>
+  <p data-review-intro>{t('Check the details your assistant prepared. WRP Detailing Studio will use them to contact you with a price and confirm availability.', 'راجع البيانات التي أعدّها مساعدك. سيستخدمها استوديو WRP للتواصل معك بشأن السعر وتأكيد المواعيد المتاحة.')}</p>
+  <form method="dialog">
+    <fieldset>
+      <label>{t('Service', 'الخدمة')}
+        <select name="service" required>{services.map(({ name }) => <option value={name}>{name}</option>)}</select>
+      </label>
+      <label>{t('Mobile number', 'رقم الجوال')}
+        <input type="tel" name="phone" maxlength="40" autocomplete="tel" dir="auto" required />
+      </label>
+      <label>{t('Name (optional)', 'الاسم (اختياري)')}
+        <input name="name" maxlength="100" autocomplete="name" dir="auto" />
+      </label>
+      <label>{t('Vehicle (optional)', 'السيارة (اختياري)')}
+        <input name="vehicle" maxlength="120" dir="auto" />
+      </label>
+      <label>{t('How should we reply?', 'كيف تفضّل أن نتواصل معك؟')}
+        <select name="reply">
+          <option value="">{t('No preference', 'لا تفضيل')}</option>
+          <option value="call">{t('Phone call', 'مكالمة هاتفية')}</option>
+          <option value="whatsapp">{t('WhatsApp', 'واتساب')}</option>
+        </select>
+      </label>
+      <label>{t('Package, preferred time or other details (optional)', 'الباقة أو الموعد المفضّل أو تفاصيل أخرى (اختياري)')}
+        <textarea name="notes" rows="2" maxlength="1000" dir="auto"></textarea>
+      </label>
+      <div hidden aria-hidden="true"><input name="form_check" tabindex="-1" autocomplete="off" /></div>
+    </fieldset>
+    <div class="enquiry-actions">
+      <button type="button" data-confirm>{t('Confirm and send to WRP', 'تأكيد الطلب وإرساله إلى WRP')}</button>
+      <button type="button" data-cancel>{t('Cancel', 'إلغاء')}</button>
+    </div>
+  </form>
+  <p role="status" tabindex="-1" data-result></p>
+  <button type="button" data-close hidden>{t('Close', 'إغلاق')}</button>
+</dialog>
+
+<script>
+  import { registerEnquiry } from './webmcp-enquiry';
+  const review = document.querySelector<HTMLDialogElement>('[data-enquiry-review]');
+  if (review) registerEnquiry(review);
+</script>
+
+<style>
+  dialog {
+    box-sizing: border-box;
+    position: fixed;
+    inset: 0;
+    margin: auto;
+    width: min(36rem, calc(100% - 2rem));
+    border: 0;
+    border-block-start: 4px solid var(--st-accent-deep, #b51e24);
+    max-height: 90dvh;
+    overflow-y: auto;
+    padding: clamp(1rem, 4vw, 2rem);
+    background: white;
+    color: #161616;
+    color-scheme: light;
+    font: inherit;
+  }
+  dialog::backdrop { background: rgb(0 0 0 / .65); }
+  h2 { font-family: var(--st-head-font, inherit); font-size: 1.75rem; font-weight: 650; line-height: 1.15; }
+  p { margin-block: .6rem 1rem; }
+  p:empty { display: none; }
+  fieldset, label { display: grid; gap: .3rem; }
+  fieldset { gap: .75rem 1rem; margin: 0; padding: 0; border: 0; min-inline-size: 0; }
+  @media (min-width: 38rem) {
+    fieldset { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    label:has([name=service]), label:has(textarea) { grid-column: 1 / -1; }
+  }
+  label { font-weight: 600; }
+  input, select, textarea {
+    border: 1px solid #808080;
+    padding: .5rem;
+    box-sizing: border-box;
+    width: 100%;
+    min-inline-size: 0;
+    color: inherit;
+    font: inherit;
+    font-weight: 400;
+  }
+  .enquiry-actions { display: flex; gap: .5rem; flex-wrap: wrap; margin-block-start: 1rem; }
+  button { min-height: 2.75rem; padding: .55rem 1rem; border: 1px solid currentColor; cursor: pointer; }
+  [data-confirm] { background: #171717; color: white; }
+  button:disabled { opacity: .6; cursor: wait; }
+  :focus-visible { outline: 2px solid #0754a1; outline-offset: 2px; }
+</style>
