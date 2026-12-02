@@ -1,4 +1,4 @@
-import { isAskService, type AskReply, type ChatMessage } from '@/lib/ask-wrp';
+import { isAskService, wantsStudioContact, type AskReply, type ChatMessage } from '@/lib/ask-wrp';
 import { startPricer, type EnquiryDraft } from './pricer';
 
 export function startChat(panel: HTMLDialogElement) {
@@ -7,6 +7,20 @@ export function startChat(panel: HTMLDialogElement) {
   if (!isAskService(service) || !dialog || !label || !otherLabel) return;
   const ar = panel.lang === 'ar';
   const launch = document.querySelector<HTMLButtonElement>('[data-ask-launch]')!;
+  const main = document.getElementById('main');
+  const opening = main?.querySelector('[data-ask-reveal-after]') ??
+    main?.querySelector(':scope > article > header, :scope > section, :scope > header') ?? main;
+  if (opening) {
+    function updateLauncher() {
+      const hide = opening!.getBoundingClientRect().bottom > 0;
+      if (launch.hidden !== hide) launch.hidden = hide;
+    }
+    // Scroll jumps can skip the observed section entirely. The observer also
+    // catches layout changes when the visitor has stopped scrolling.
+    window.addEventListener('scroll', updateLauncher, { passive: true });
+    new IntersectionObserver(updateLauncher).observe(opening);
+    updateLauncher();
+  }
   const teamButton = panel.querySelector<HTMLButtonElement>('.ask-team')!;
   const views = panel.querySelectorAll<HTMLElement>('[data-view]');
   const back = panel.querySelector<HTMLButtonElement>('[data-ask-back]')!;
@@ -48,19 +62,12 @@ export function startChat(panel: HTMLDialogElement) {
   const history: ChatMessage[] = [];
   let draft = { service: team || label, vehicle: '', notes: '' };
 
-  let latestQuestion = '';
   function openReview(details: EnquiryDraft = draft) {
     if (panel.open) panel.close();
     dialog!.dispatchEvent(new CustomEvent('wrp:review-enquiry', { detail: details }));
   }
   startPricer(panel, openReview);
   review.addEventListener('click', () => openReview());
-  function askTeam() {
-    const notes = input.value.trim() || latestQuestion;
-    draft = { service: team || label!, vehicle: draft.vehicle, notes };
-    openReview();
-  }
-  teamButton.addEventListener('click', askTeam);
 
   function append(text: string, role: ChatMessage['role']) {
     const line = document.createElement('p');
@@ -76,25 +83,28 @@ export function startChat(panel: HTMLDialogElement) {
     event.preventDefault();
     const content = input.value.trim();
     if (!content || send.disabled) return;
-    if (/^(?:(?:can|could) I (?:talk|speak) to|(?:please )?(?:connect me|call me|have someone call)|I (?:want|need) to (?:talk|speak) to)|(?:أريد|أود|اريد) (?:التحدث|التواصل) (?:إلى|مع)/i.test(content)) {
-      const prior = latestQuestion && latestQuestion !== content ? latestQuestion + '\n' : '';
-      draft = { service: team || label!, vehicle: draft.vehicle, notes: (prior + content).slice(0, 1000) };
-      openReview();
-      return;
-    }
-    latestQuestion = content;
     const question: ChatMessage = { role: 'user', content };
     append(content, 'user');
     input.value = '';
+    if (wantsStudioContact(content)) {
+      const answer = ar ? 'اختر واتساب أو الهاتف للتواصل مع فريق الورشة.' : 'Choose WhatsApp or phone to reach the studio team.';
+      append(answer, 'assistant');
+      history.push(question, { role: 'assistant', content: answer });
+      status.textContent = '';
+      input.dispatchEvent(new CustomEvent('wrp:open-contact', { bubbles: true }));
+      return;
+    }
     const availability = /(?:available|availability|free slot|open slot).*(?:today|tomorrow|monday|tuesday|wednesday|thursday|friday|saturday|sunday)|(?:today|tomorrow).*(?:available|slot)|(?:موعد|مواعيد).*(?:متاح|اليوم|غد)|(?:متاح|فاضي).*(?:اليوم|غد)/i.test(content);
     const inspection = /(?:my|this|these).*(?:scratch|dent|paint damage)|(?:خدش|خدوش|تلف).*(?:سيارتي|السيارة)|سيارتي.*(?:خدش|خدوش|تلف)/i.test(content);
     if (availability || inspection) {
       const answer = availability
-        ? (ar ? 'يؤكّد فريق الاستوديو المواعيد المتاحة. أضف الوقت المفضّل وطريقة التواصل عند مراجعة طلبك.' : 'The studio team can check the diary. Add your preferred time and contact details when you review your request.')
-        : (ar ? 'يستطيع فريق الاستوديو تقييم الضرر. أضف طراز السيارة ومكان الضرر عند مراجعة طلبك.' : 'The studio team can assess the damage. Add your vehicle and the affected panel when you review your request.');
+        ? (ar ? 'للتأكد من توفر موعد، اختر «تواصل مع فريق الورشة» وأخبر الفريق بالوقت الذي يناسبك.' : 'Choose “Ask the studio team” to check availability. Tell them which day and time work for you.')
+        : (ar ? 'لتقييم الضرر، اختر «تواصل مع فريق الورشة». يمكنك إرسال صورة عبر واتساب.' : 'Choose “Ask the studio team” for an assessment. You can send a photo of the affected area on WhatsApp.');
       append(answer, 'assistant');
       history.push(question, { role: 'assistant', content: answer });
-      teamButton.focus();
+      const contactAction = teamButton.cloneNode(true) as HTMLButtonElement;
+      feed.appendChild(contactAction);
+      contactAction.focus();
       return;
     }
     send.disabled = true;
@@ -137,7 +147,7 @@ export function startChat(panel: HTMLDialogElement) {
       draft = { service: result.service === service ? label : otherLabel, vehicle: result.vehicle, notes: result.notes };
       status.textContent = '';
       review.hidden = !result.review;
-      if (result.review && panel.open && activeView === 'chat') openReview();
+      if (result.review && panel.open && activeView === 'chat' && !document.querySelector('[data-contact-dialog][open]')) openReview();
     } catch {
       input.value ||= content;
       status.textContent = ar ? 'تعذّر الاتصال. حاول مجدداً أو افتح نموذج الطلب.' : 'Connection interrupted. Try again or open the enquiry form.';

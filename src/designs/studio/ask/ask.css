@@ -3,6 +3,7 @@
   display:flex; gap:.55rem; align-items:center; min-height:3.4rem; padding:0 1.1rem; border:1px solid #737577; border-radius:2rem;
   background:#18191b; color:white; font:650 .95rem/1 var(--st-body-font,sans-serif); box-shadow:0 3px 18px #0003; cursor:pointer;
 }
+.ask-launch[hidden] { display:none; }
 .ask {
   --paper:#f6f4f0; --ink:#191a1b; --line:#d4d1ca; --red:#ae1822;
   box-sizing:border-box; position:fixed; inset:auto; inset-inline-start:1rem; bottom:max(1rem,env(safe-area-inset-bottom));
@@ -37,7 +38,8 @@ body:has(.ask[open]) { overflow:hidden; }
 .ask-price-entry span { font:600 2rem/1.12 var(--st-head-font,sans-serif); }
 .ask-price-entry svg { box-sizing:content-box; flex:none; padding:.5rem; border:1px solid #fff9; border-radius:50%; }
 .ask-links { display:grid; grid-template-columns:1fr 1fr; gap:.55rem; margin:.65rem 0 0; }
-.ask-links button { display:flex; align-items:center; justify-content:center; gap:.45rem; padding:.45rem; color:var(--ink); background:white; border:1px solid var(--line); border-radius:.45rem; font-size:.88rem; font-weight:600; }
+.ask-links button,.ask-feed .ask-team { display:flex; align-items:center; justify-content:center; gap:.45rem; padding:.45rem; color:var(--ink); background:white; border:1px solid var(--line); border-radius:.45rem; font-size:.88rem; font-weight:600; }
+.ask-feed .ask-team { justify-self:start; padding-inline:.85rem; }
 .ask-links svg { flex:none; }
 .ask-feed { display:grid; gap:.65rem; overflow-wrap:anywhere; }
 .ask-feed:not(:empty) { margin-top:1.25rem; }
@@ -79,6 +81,13 @@ body:has(.ask[open]) { overflow:hidden; }
 .ask [data-wrp-finder] [data-search-status] { margin-bottom:0; color:#535551; font-size:.88rem; }
 @media(max-width:540px) {
   .ask { inset-inline:0; bottom:0; width:100%; max-height:calc(100dvh - max(1rem,env(safe-area-inset-top))); border-radius:1.15rem 1.15rem 0 0; border-bottom:0; }
+  /* Keep the chat header visible one level behind its contact sheet. */
+  body:has(#contact-dialog[data-nested][open]) .ask {
+    inset-inline: .625rem;
+    width: calc(100% - 1.25rem);
+    height: calc(var(--nested-contact-height) + 3.5rem);
+  }
+  body:has(#contact-dialog[data-nested][open]) .ask [data-ask-close] { visibility:hidden; }
   .ask-top { position:relative; }
   .ask .ask-top { padding:1.15rem 1rem .7rem; }
   .ask-top::before { content:''; position:absolute; top:.37rem; left:calc(50% - 1rem); width:2rem; height:3px; border-radius:2px; background:#767a79; }

@@ -2,8 +2,21 @@ import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { catalogueReply, vehicleQuestions } from './ask-wrp-fallback';
 import { findExcerpt } from './ask-wrp-excerpt';
-import { washReviewNotes } from './ask-wrp';
+import { washReviewNotes, wantsStudioContact } from './ask-wrp';
 import { washPriceClass } from '../designs/studio/quote/models';
+
+test('routes direct requests for the studio to its contact channels in both languages', () => {
+  for (const request of ['Can I speak to a human?', 'Connect me with your studio team',
+    'How do I get in touch?', 'I’m not sure which service I need. Can I speak to the team?',
+    'Please call me', "What's your WhatsApp number?",
+    'أريد التحدث مع الفريق', 'أبغى أكلم أحد من الورشة', 'كيف أتواصل معكم؟', 'ممكن رقم الواتساب؟']) {
+    assert.equal(wantsStudioContact(request), true, request);
+  }
+  for (const request of ["Don't call me", 'Can the studio do a wash?', 'Book a wash and reply on WhatsApp',
+    'Can I book without a contact number?', 'لا أريد التواصل مع الفريق', 'أريد حجز غسيل وأفضّل الرد عبر واتساب']) {
+    assert.equal(wantsStudioContact(request), false, request);
+  }
+});
 
 test('selects the same wash price band for entered and corrected Arabic or English models', () => {
   for (const model of ['Nissan Patrol', 'نيسان باترول', 'Mitsubishi Pajero', 'ميتسوبيشي باجيرو']) {

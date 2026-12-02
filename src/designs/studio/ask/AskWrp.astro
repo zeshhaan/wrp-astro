@@ -15,7 +15,7 @@ const priceTitle = t('Price my car', 'اعرف سعر الخدمة');
 const searchTitle = t('Search WRP', 'ابحث في WRP');
 const next = ar ? 'arrow-left' : 'arrow-right';
 ---
-<button type="button" class="ask-launch" data-ask-launch aria-controls="ask-panel" aria-haspopup="dialog">
+<button type="button" class="ask-launch" data-ask-launch hidden aria-controls="ask-panel" aria-haspopup="dialog">
   <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 4h16v12H9l-5 4V4Z"/><path d="M8 8h8m-8 4h5"/></svg>{title}
 </button>
 <dialog id="ask-panel" class="ask" data-ask-wrp data-service={service} data-label={label}
@@ -32,7 +32,7 @@ const next = ar ? 'arrow-left' : 'arrow-right';
       </button>
       <div class="ask-links">
         <button type="button" class="ask-find" data-open="find"><Icon name="grid" size={17}/>{t('Find a service or guide', 'ابحث عن خدمة أو دليل')}</button>
-        <button type="button" class="ask-team"><Icon name="phone" size={17}/>{t('Ask the studio team', 'تواصل مع فريق الورشة')}</button>
+        <button type="button" class="ask-team" data-contact-modal aria-haspopup="dialog" aria-controls="contact-dialog"><Icon name="phone" size={17}/>{t('Ask the studio team', 'تواصل مع فريق الورشة')}</button>
       </div>
       <div class="ask-feed" role="log" aria-live="polite" aria-label={t('Conversation', 'المحادثة')}></div>
       <button class="ask-review ask-primary" type="button" hidden>{t('Review service enquiry', 'مراجعة طلب الخدمة')}</button>
