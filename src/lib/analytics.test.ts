@@ -37,14 +37,14 @@ function analytics(hostname = 'wrpdetailing.ae') {
 describe('analytics event boundary', () => {
   test('permits only known native form identifiers and drops customer fields', () => {
     const a = analytics();
-    for (const form of ['hero', 'homepage', 'contact_page', 'configurator']) {
+    for (const form of ['hero', 'homepage', 'contact_page', 'configurator', 'webmcp']) {
       a.lead({ form, email: 'customer@example.test', message: 'private message' });
       expect(a.leads().at(-1)).toEqual({ event: 'generate_lead', method: 'contact_form', form_id: form });
     }
     a.lead({ form: 'customer@example.test' });
     a.lead({ form: 'tally_popup' });
     a.lead(undefined);
-    expect(a.leads()).toHaveLength(4);
+    expect(a.leads()).toHaveLength(5);
   });
 
   test('accepts only the configured Tally form from the Tally origin', () => {

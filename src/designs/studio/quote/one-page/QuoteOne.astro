@@ -9,6 +9,7 @@
  */
 import StudioPage from '../../site/StudioPage.astro';
 import QIcon from '../QIcon.astro';
+import EnquiryReview from '../EnquiryReview.astro';
 import { buildCatalog } from '../catalog';
 import { bodyTypes, panels, wrapParts } from '../panels';
 import { interiorItems, interiorMaterials, paintChips, polishConditions, slots, wrapFinishes } from '../state';
@@ -454,6 +455,7 @@ const panelGroups = [
         </section>
       </div>
     </form>
+    <EnquiryReview services={catalog.services} locale={locale} />
 
     <div class="qo-bar" data-qo-bar>
       <div class="qo-bar__sum">

@@ -21,6 +21,7 @@ import { getReviewsForService } from '@/lib/reviews';
 import PostCards from './sections/PostCards.astro';
 import ServiceCards from './sections/ServiceCards.astro';
 import LeadForm from './sections/LeadForm.astro';
+import EnquiryReview from '../quote/EnquiryReview.astro';
 import Faq from './sections/Faq.astro';
 import EndCta from './sections/EndCta.astro';
 import Picture from '../../shared/Picture.astro';
@@ -190,6 +191,7 @@ const quoteHref = heroForm ? '#quote' : studioQuoteHref(locale);
       )
     }
   </PageHero>
+  {heroForm && <EnquiryReview services={[{ name: title }]} locale={locale} />}
 
   <section class="qa st-light" aria-label={quickLabel}>
     <div class="st-wrap">
