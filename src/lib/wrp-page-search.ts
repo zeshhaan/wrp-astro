@@ -22,11 +22,13 @@ export interface PageMatch { href: string; title: string }
 
 export function rankByWords(pages: PageMatch[], query: string) {
   const words = cleanSearchTerms(query).toLowerCase().split(' ').filter(w => w.length > 1 && !['the','for','and','near','في','من'].includes(w));
-  return pages.map(page => {
+  const ranked = pages.map(page => {
     const text = (page.href + ' ' + page.title).toLowerCase().replace(/-/g, ' ');
     const score = words.reduce((sum, word) => sum + (text.includes(word) ? word.length : 0), 0);
     return { page, score };
-  }).filter(match => match.score > 0).sort((a, b) => b.score - a.score).map(match => match.page);
+  }).filter(match => match.score > 0).sort((a, b) => b.score - a.score);
+  const minimum = Math.max(1, Math.ceil((ranked[0]?.score ?? 0) * 0.65));
+  return ranked.filter(match => match.score >= minimum).map(match => match.page);
 }
 
 export function indexedPath(key: string, ar: boolean) {

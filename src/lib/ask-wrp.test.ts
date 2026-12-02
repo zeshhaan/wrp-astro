@@ -35,3 +35,13 @@ test('a booking keeps its language, service and vehicle if search is unavailable
   assert.equal(other?.vehicle, 'Alpine A110');
   assert.equal(other?.notes, 'tomorrow');
 });
+
+
+test('retains the vehicle for an Arabic booking follow-up', () => {
+  const reply = catalogueReply([
+    { role: 'user', content: 'كم سعر الغسيل لسيارتي نيسان باترول؟' },
+    { role: 'assistant', content: '١٩٩ د.إ' },
+    { role: 'user', content: 'أريد حجز غسيل المستوى الثاني للسيارة نفسها.' },
+  ], 'premium-car-wash', 'ar');
+  assert.equal(reply?.vehicle, 'نيسان باترول');
+});

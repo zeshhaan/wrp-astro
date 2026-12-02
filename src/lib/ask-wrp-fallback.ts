@@ -27,7 +27,7 @@ function namedVehicle(text: string) {
   }
   const literal = text.match(/(?:for my\s+|لسيارتي\s+)([^؟?!.,،\n@]{2,75})/i)?.[1]
     ?.split(/\s+(?:on|at|tomorrow|today|this|please|for|يوم|غداً|غدا|الساعة|من فضلك)(?:\s|$)/i)[0].trim();
-  if (literal && literal.split(/\s+/).length <= 6 && !/\d{6}|same car|السيارة نفسها/i.test(literal)) return literal;
+  if (literal && literal.split(/\s+/).length <= 6 && !/\d{6}|same car|سيارة نفسها/i.test(literal)) return literal;
   return text.match(/(?:نيسان\s+)?باترول|(?:تويوتا\s+)?(?:كامري|لاند كروزر)/)?.[0] ?? '';
 }
 
@@ -47,7 +47,7 @@ export function catalogueReply(messages: ChatMessage[], page: AskService, locale
   if ((!hasWash && !hasInterior) || (!isPrice && !isBooking) || (isBooking && hasWash && hasInterior)) return;
   const service: AskService = hasInterior && !hasWash ? 'interior-deep-cleaning' : hasWash ? 'premium-car-wash' : page;
   let vehicle = namedVehicle(latest);
-  if (!vehicle && /same car|same vehicle|نفس السيارة|السيارة نفسها/i.test(latest)) {
+  if (!vehicle && /same car|same vehicle|نفس السيارة|سيارة نفسها/i.test(latest)) {
     vehicle = messages.filter(m => m.role === 'user').slice(0, -1).reverse().map(m => namedVehicle(m.content)).find(Boolean) ?? '';
   }
   // Customers can supply any make/model, including one outside the typeahead.
