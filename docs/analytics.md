@@ -70,7 +70,10 @@ appearing on scroll and moving between chat views do not increment it.
 
 The existing **WRP owner monthly performance** PDF is scheduled monthly for
 two recipients through October 4, 2027. Use these breakdowns when preparing
-the owner's commentary or exploring a change in results:
+the owner's commentary or exploring a change in results. With an authenticated
+read-only `gog` account, run `node scripts/ga4-monthly-report.mjs YYYY-MM` to
+generate the monthly Markdown tables. Set `GOG_ACCOUNT` if several Google
+accounts are configured.
 
 | Question | GA4 dimensions / metrics |
 | --- | --- |
@@ -85,7 +88,9 @@ Longer event-level explorations require a retention decision. Standard
 aggregate reports remain available. The Internal Traffic exclusion is in
 Testing. Search Console and Google Business Profile are linked. Google Ads
 and BigQuery are unlinked. Reporting identity is Blended, the primary channel
-group is Google's Default Channel Group, Google signals collection is off,
+group is Google's Default Channel Group. Attribution is data-driven across paid
+and organic channels, with 30 days for acquisition and 90 days for other key
+events. Google signals collection is off,
 and Analytics showed inactive behavioral and advertising consent signals.
 Only `generate_lead` recorded key events in the November baseline. The
 configured `qualify_lead`, `close_convert_lead` and `purchase` key events
@@ -168,6 +173,8 @@ separate framework upgrade rather than a dependency of attribution preservation.
 
 ## References
 
+- [GA4 data redaction and supported URL fields](https://support.google.com/analytics/answer/13544947)
+- [GA4 retention and aggregate reports](https://support.google.com/analytics/answer/7667196)
 - [Campaign URL parameters](https://support.google.com/analytics/answer/10917952)
 - [Business Profile in GA4](https://support.google.com/analytics/answer/16930347)
 - [Business Profile performance metric definitions](https://support.google.com/business/answer/9918094)
