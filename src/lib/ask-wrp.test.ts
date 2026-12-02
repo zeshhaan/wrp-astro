@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { catalogueReply, vehicleQuestions } from './ask-wrp-fallback';
+import { findExcerpt } from './ask-wrp-excerpt';
 import { washReviewNotes } from './ask-wrp';
 
 test('retains an explicit wash package alongside the customer’s other details', () => {
@@ -44,4 +45,20 @@ test('retains the vehicle for an Arabic booking follow-up', () => {
     { role: 'user', content: 'أريد حجز غسيل المستوى الثاني للسيارة نفسها.' },
   ], 'premium-car-wash', 'ar');
   assert.equal(reply?.vehicle, 'نيسان باترول');
+});
+
+test('retrieval fallback quotes the matching WRP guide in the visitor’s language', () => {
+  const english = 'A soft brush frees dry sand trapped under the seats before vacuuming.';
+  const arabic = 'نستخدم فرشاة ناعمة لتحرير الرمل العالق تحت المقاعد قبل التنظيف بالمكنسة.';
+  const path = '/blog/interior-deep-detailing-process-dubai/';
+  const chunk = (key: string, text: string) => ({ item: { key }, text, score: 0.9 });
+  const chunks = [
+    chunk('https://example.com' + path, english),
+    chunk('https://wrpdetailing.ae' + path, '## Seats\n' + english),
+    chunk('https://wrpdetailing.ae/ar' + path, arabic),
+  ];
+  assert.deepEqual(findExcerpt(chunks, 'How do you remove sand under seats?', 'en'), { answer: english, href: path });
+  assert.deepEqual(findExcerpt(chunks, 'كيف تزيلون الرمل تحت المقاعد؟', 'ar'), { answer: arabic, href: '/ar' + path });
+  assert.equal(findExcerpt(chunks, 'window tint', 'en'), undefined);
+  assert.equal(findExcerpt(chunks.slice(0, 1), 'sand', 'en'), undefined);
 });

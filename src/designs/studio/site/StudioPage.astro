@@ -48,6 +48,7 @@ interface Props {
   ogImage?: string;
   ogImageAlt?: string;
   noindex?: boolean;
+  alternateHref?: string;
   ogType?: 'website' | 'article';
   publishedTime?: string | Date;
   modifiedTime?: string | Date;
@@ -180,7 +181,7 @@ const labNav = isLab
       pages: nav.pages.map((p) => ({ ...p, href: lab(p.href) })),
     }
   : nav;
-const altHref = lab(alternatePath);
+const altHref = Astro.props.alternateHref ?? lab(alternatePath);
 ---
 
 <!doctype html>

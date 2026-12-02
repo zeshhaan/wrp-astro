@@ -1,27 +1,135 @@
 ---
 import PageFinder from '@/designs/studio/ask/PageFinder.astro';
 import StudioPage from '@/designs/studio/site/StudioPage.astro';
+import { cleanSearchTerms } from '@/lib/wrp-page-search';
 export const prerender = false;
 Astro.response.status = 404;
-Astro.response.headers.set('Cache-Control','no-store');
-Astro.response.headers.set('Referrer-Policy','no-referrer');
+Astro.response.headers.set('Cache-Control', 'no-store');
+Astro.response.headers.set('Referrer-Policy', 'no-referrer');
 const ar = Astro.originPathname.startsWith('/ar/') || Astro.url.pathname.startsWith('/ar/');
 const locale = ar ? 'ar' : 'en';
 const prefix = ar ? '/ar' : '';
-const heading = ar ? 'تعذّر العثور على الصفحة' : 'Page not found';
+const t = (en: string, arabic: string) => ar ? arabic : en;
+const requestUrl = new URL(Astro.request.url);
+const requested = requestUrl.searchParams.get('layout');
+const layout = requested === 'job-card' || requested === 'photo-index' ? requested : 'pit-stop';
+const variants = [
+  { id: 'pit-stop', name: t('Pit stop', 'وقفة في الورشة') },
+  { id: 'job-card', name: t('Job card', 'بطاقة العمل') },
+  { id: 'photo-index', name: t('Photo index', 'دليل الصور') },
+];
+const services = [
+  { slug: 'premium-car-wash', title: t('Premium car wash', 'غسيل السيارات'), photo: 'subaru-foam-wash' },
+  { slug: 'interior-deep-cleaning', title: t('Interior deep cleaning', 'تنظيف المقصورة'), photo: 'cullinan-turquoise-cabin' },
+  { slug: 'paint-protection-film', title: t('Paint protection film', 'فيلم حماية الطلاء'), photo: 'cullinan-ppf-workshop' },
+];
+function variantQuery(id: string) {
+  const params = new URLSearchParams({ layout: id });
+  for (const key of ['q','query','search']) {
+    const q = cleanSearchTerms(requestUrl.searchParams.get(key) ?? '');
+    if (q) { params.set('q', q); break; }
+  }
+  return '?' + params.toString();
+}
+const home = t('Back to the studio', 'العودة إلى الاستوديو');
+const title = t('Page not found', 'الصفحة غير موجودة');
+const path = '/' + Astro.originPathname.split('/').filter(Boolean).join('/') + '/';
+const otherPath = ar ? path.replace(/^\/ar\//, '/') : '/ar' + path;
 ---
-<StudioPage title={heading + ' | WRP'} description={heading} locale={locale} livePath={prefix + '/404/'} noindex>
-  <section class="lost"><div class="st-wrap">
-    <p class="code">404</p>
-    <h1>{heading}</h1>
-    <PageFinder locale={locale} recover />
-    <a class="home" href={prefix + '/'}>{ar ? 'العودة إلى الرئيسية' : 'Back to WRP home'}</a>
-  </div></section>
+<StudioPage title={title + ' | WRP'} description={title} locale={locale} livePath={prefix + '/404/'} alternateHref={otherPath + variantQuery(layout)} noindex>
+  <section class={'recovery ' + layout} data-recovery-layout={layout}>
+    <div class="st-wrap">
+      {layout === 'pit-stop' && <div class="pit-grid">
+        <div class="pit-photo">
+          <img src="/service-photos/subaru-foam-wash-800w.webp" srcset="/service-photos/subaru-foam-wash-480w.webp 480w, /service-photos/subaru-foam-wash-800w.webp 800w, /service-photos/subaru-foam-wash-1200w.webp 1200w" sizes="(min-width: 760px) 50vw, 100vw" alt={t('A blue Subaru under foam at WRP’s wash bay', 'سيارة سوبارو زرقاء مغطاة بالرغوة في ورشة WRP')} />
+          <span class="pit-code" aria-hidden="true" dir="ltr">404</span>
+        </div>
+        <div class="pit-copy">
+          <p class="folio">{t('404 / Page missing', '٤٠٤ / الصفحة مفقودة')}</p>
+          <h1>{t('Wrong turn?', 'ضعت في الطريق؟')}</h1>
+          <p class="lede">{t('You found the wash bay. Let’s get you to the page you came for.', 'وصلت إلى ورشة الغسيل. لنساعدك في العثور على الصفحة التي تبحث عنها.')}</p>
+          <PageFinder locale={locale} recover />
+          <a class="home" href={prefix + '/'}>{home}</a>
+        </div>
+      </div>}
+
+      {layout === 'job-card' && <div class="ticket">
+        <div class="stub">
+          <p>{t('WRP / Job card', 'WRP / بطاقة العمل')}</p>
+          <strong dir="ltr">404</strong>
+          <img src="/portfolio/team-washing-black-sports-car-480w.webp" alt={t('WRP technicians hand-washing a sports car', 'فنّيو WRP يغسلون سيارة رياضية يدوياً')} width="480" height="320" />
+        </div>
+        <div class="ticket-copy">
+          <p class="folio">{t('Job status / Page missing', 'حالة الطلب / الصفحة مفقودة')}</p>
+          <h1>{t('Which service are you in for?', 'أيّ خدمة تحتاج لسيارتك؟')}</h1>
+          <div class="ticket-search"><PageFinder locale={locale} recover /></div>
+          <a class="home" href={prefix + '/'}>{home}</a>
+        </div>
+      </div>}
+
+      {layout === 'photo-index' && <div class="directory">
+        <p class="folio">{t('404 / Page missing', '٤٠٤ / الصفحة مفقودة')}</p>
+        <h1>{t('Pick your bay.', 'اختر خدمتك.')}</h1>
+        <div class="bays">{services.map(s => <a href={prefix + '/services/' + s.slug + '/'}>
+          <img src={'/service-photos/' + s.photo + '-480w.webp'} width="480" height="320" alt="" />
+          <span>{s.title}<b aria-hidden="true">{ar ? '↖' : '↗'}</b></span>
+        </a>)}</div>
+        <div class="directory-search"><PageFinder locale={locale} recover /><a class="home" href={prefix + '/'}>{home}</a></div>
+      </div>}
+      {requested && <nav class="variants" aria-label={t('Preview layouts', 'معاينة التصاميم')}>
+        <span>{t('Compare layouts', 'قارن التصاميم')}</span>{variants.map(v => <a aria-current={v.id === layout ? 'page' : undefined} href={variantQuery(v.id)}>{v.name}</a>)}
+      </nav>}
+    </div>
+  </section>
 </StudioPage>
 
 <style>
-  .lost { padding:clamp(5rem,12vw,9rem) 0; background:#f4f1eb; color:#17181a; min-height:65vh; }
-  .code { margin:0 0 .5rem; letter-spacing:.12em; font-weight:bold; }
-  h1 { font:650 clamp(2.7rem,7vw,6rem)/1.05 var(--st-head-font); margin:0 0 2rem; }
-  .home { display:inline-block; margin-top:1.6rem; text-decoration:underline; }
+  .recovery { background:#f2efe8; color:#181918; color-scheme:light; padding:clamp(3.25rem,6vw,6rem) 0 clamp(2.5rem,5vw,5rem); }
+  .folio,.stub p { margin:0; font-size:.75rem; font-weight:750; letter-spacing:.12em; text-transform:uppercase; }
+  h1 { font:650 clamp(3rem,5.8vw,6.25rem)/1.03 var(--st-head-font); letter-spacing:-.035em; margin:.65rem 0 1rem; }
+  :global(html[lang=ar]) h1 { line-height:1.35; letter-spacing:normal; }
+  .lede { margin:0 0 1.5rem; max-width:37ch; font-size:1.08rem; }
+  .home { display:inline-flex; align-items:center; min-height:2.75rem; color:inherit; text-underline-offset:.25em; }
+  .pit-stop { background:#121414; color:#fbf8f0; color-scheme:dark; }
+  .pit-grid { display:grid; grid-template-columns:1fr 1fr; align-items:stretch; border:1px solid #414340; }
+  .pit-photo { position:relative; isolation:isolate; min-height:29rem; overflow:hidden; background:#373936; }
+  .pit-photo img { position:absolute; inset:0; height:100%; width:100%; object-fit:cover; object-position:50% 64%; }
+  .pit-photo::after { position:absolute; content:''; inset:55% 0 0; background:linear-gradient(transparent,#080909b8); z-index:0; }
+  .pit-code { position:absolute; z-index:1; inset-inline-start:1rem; bottom:-.09em; color:#fff; font:700 clamp(6rem,10vw,11rem)/1 var(--st-head-font); letter-spacing:-.06em; }
+  .pit-copy { padding:clamp(1.4rem,4vw,3.6rem); background:#202321; }
+  .pit-copy .folio { color:#d8d6cf; }
+  .ticket { display:grid; grid-template-columns:minmax(10rem,.65fr) 1.65fr; background:#fffdf6; border:1px solid #c6bda9; box-shadow:0 10px 0 -5px #e2ddd0; }
+  .stub { overflow:hidden; display:flex; flex-direction:column; min-width:0; border-inline-end:2px dashed #bcb3a2; }
+  .stub p { padding:1.25rem; border-bottom:1px solid #c6bda9; }
+  .stub strong { padding:1rem; color:#ae1b21; text-align:center; font:700 clamp(5rem,10vw,10rem)/1.15 var(--st-head-font); letter-spacing:-.04em; }
+  .stub img { width:100%; min-height:8rem; height:0; flex:1; object-fit:cover; filter:grayscale(1); }
+  .ticket-copy { padding:clamp(1.4rem,4vw,3.8rem); }
+  .ticket-copy h1 { max-width:16ch; font-size:clamp(2.8rem,5vw,5.5rem); }
+  .ticket-search { padding-top:1.1rem; border-top:2px solid currentColor; }
+  .photo-index { background:#eff0ee; }
+  .directory h1 { margin-bottom:1.35rem; }
+  .bays { display:grid; grid-template-columns:repeat(3,1fr); gap:clamp(.5rem,2vw,1.4rem); }
+  .bays a { color:inherit; text-decoration:none; border-bottom:2px solid currentColor; }
+  .bays img { width:100%; aspect-ratio:1.8; height:auto; object-fit:cover; }
+  .bays span { display:flex; justify-content:space-between; gap:.35rem; align-items:center; padding:.6rem 0; font:600 clamp(1.1rem,2vw,1.7rem)/1.3 var(--st-head-font); }
+  .bays b { font-family:system-ui,sans-serif; }
+  .directory-search { margin-top:1.6rem; display:grid; grid-template-columns:1fr auto; gap:2rem; align-items:start; }
+  .variants { display:flex; align-items:center; flex-wrap:wrap; gap:.25rem 1.1rem; margin-top:1.55rem; border-top:1px solid #8888; padding-top:.6rem; font-size:.8rem; }
+  .variants a { display:inline-flex; align-items:center; min-height:2.7rem; color:inherit; text-underline-offset:.2em; }
+  .variants [aria-current] { font-weight:750; text-decoration:none; }
+  .recovery :global(:focus-visible) { outline:3px solid #257fba; outline-offset:3px; }
+  @media(max-width:759px) {
+    .pit-grid,.directory-search { grid-template-columns:1fr; gap:0; }
+    .pit-photo { min-height:clamp(8rem,34vw,13rem); }
+    .pit-photo img { object-position:50% 64%; }
+    .pit-code { font-size:5.5rem; }
+    .ticket { grid-template-columns:1fr; }
+    .stub { flex-direction:row; align-items:center; border-inline-end:0; border-bottom:2px dashed #bcb3a2; }
+    .stub p { flex:1; border:0; }
+    .stub strong { padding:.25rem .8rem; font-size:3.15rem; }
+    .stub img { display:none; }
+    .bays { gap:.55rem; }
+    .bays img { aspect-ratio:.85; }
+    .bays span { align-items:flex-start; font-size:1.05rem; }
+  }
 </style>

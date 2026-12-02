@@ -4,6 +4,7 @@ export type ChatMessage = { role: 'user' | 'assistant'; content: string };
 
 export interface AskReply {
   answer: string;
+  source?: { href: string };
   prices: string[];
   service: AskService;
   vehicle: string;

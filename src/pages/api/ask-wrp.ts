@@ -5,6 +5,7 @@ import { buildCatalog } from '@/designs/studio/quote/catalog';
 import { bodyForModel } from '@/designs/studio/quote/models';
 import { bodyTypes } from '@/designs/studio/quote/panels';
 import { catalogueReply, vehicleQuestions } from '@/lib/ask-wrp-fallback';
+import { findExcerpt } from '@/lib/ask-wrp-excerpt';
 import { askServices, washReviewNotes, type AskReply } from '@/lib/ask-wrp';
 
 const message = z.object({ role: z.enum(['user', 'assistant']), content: z.string().trim().min(1).max(1600) });
@@ -32,6 +33,9 @@ function json(value: unknown, status = 200) {
   return Response.json(value, { status, headers: { 'Cache-Control': 'no-store' } });
 }
 
+// Isolates remember an upstream throttle briefly; never cache a visitor’s conversation.
+let retryGenerationAfter = 0;
+
 export const POST: APIRoute = async ({ request, url }) => {
   if (request.headers.get('origin') !== url.origin) return json({}, 403);
   if (!request.headers.get('content-type')?.startsWith('application/json')) return json({}, 415);
@@ -58,20 +62,41 @@ export const POST: APIRoute = async ({ request, url }) => {
       'vehicle must be the most recent vehicle the customer supplied, copied verbatim in its original language. Use an empty string if unknown. notes may be one short exact phrase copied from the customer about package or time; otherwise use an empty string. Never request contact details in chat.',
     ].join('\n');
     const local = catalogueReply(messages, service, locale);
+    let source: AskReply['source'];
     async function search() {
       const result = await env.WRP_SEARCH.chatCompletions({
         messages: [{ role: 'system', content: instruction }, ...messages],
-        ai_search_options: { cache: { enabled: false } },
+        ai_search_options: {
+          cache: { enabled: false }, query_rewrite: { enabled: false },
+          retrieval: { max_num_results: 4 }, reranking: { enabled: false },
+        },
       });
       const content = result.choices[0]?.message.content?.trim() ?? '';
       return decision.parse(JSON.parse(content.replace(/^\x60\x60\x60(?:json)?\s*/i, '').replace(/\s*\x60\x60\x60$/, '')));
     }
-    // Direct booking is a form action. AI Search handles questions, with catalogue
-    // prices still available if the upstream service is temporarily unavailable.
-    const data = local?.review ? local : await search().catch(error => {
+    async function answerQuestion() {
+      if (Date.now() >= retryGenerationAfter) {
+        try { return await search(); }
+        catch (error) {
+          const message = error instanceof Error ? error.message : '';
+          if (/rate.?limit|429|daily free allocation/i.test(message)) retryGenerationAfter = Date.now() + 60000;
+          console.warn('ask_wrp_generation_unavailable', error instanceof Error ? error.name : 'UnknownError');
+        }
+      }
       if (local) return local;
-      throw error;
-    });
+      const question = messages[messages.length - 1].content;
+      const previous = messages.at(-3)?.content;
+      const query = previous && question.split(/\s+/).length < 8 ? previous + '\n' + question : question;
+      const results = await env.WRP_SEARCH.search({
+        query, ai_search_options: { query_rewrite: { enabled: false }, reranking: { enabled: false },
+          retrieval: { max_num_results: 8, match_threshold: 0.48 } },
+      });
+      const excerpt = findExcerpt(results.chunks, query, locale);
+      if (excerpt) source = { href: excerpt.href };
+      return { answer: excerpt?.answer ?? (ar ? 'لم أجد إجابة واضحة في صفحات WRP. يمكن لفريق الاستوديو مساعدتك.' : 'I couldn’t find a clear answer in WRP’s published pages. The studio team can help.'),
+        service, prices: [], review: false, vehicle: '', notes: '' };
+    }
+    const data = local?.review ? local : await answerQuestion();
     const userText = messages.filter(m => m.role === 'user').map(m => m.content.toLowerCase());
     const quoted = (s: string) => userText.some(t => t.includes(s.trim().toLowerCase())) ? s.trim() : '';
     const vehicle = quoted(data.vehicle);
@@ -123,7 +148,7 @@ export const POST: APIRoute = async ({ request, url }) => {
         ? previousRequest : latest;
       notes = washReviewNotes(packageRequest, detail);
     }
-    return json({ answer, prices, vehicle, review, notes, service: data.service } satisfies AskReply);
+    return json({ answer, source, prices, vehicle, review, notes, service: data.service } satisfies AskReply);
   } catch (error) {
     console.error('ask_wrp_unavailable', error instanceof Error ? error.name : 'UnknownError');
     return json({}, 503);

@@ -30,13 +30,16 @@ export const POST: APIRoute = async ({ request, url }) => {
   const ranked = new Set<PageMatch>();
   try {
     const result = await env.WRP_SEARCH.search({ messages: [{ role: 'user', content: query }],
-      ai_search_options: { retrieval: { max_num_results: 12, match_threshold: 0.45 } } });
+      ai_search_options: { query_rewrite: { enabled: false }, reranking: { enabled: false }, retrieval: { max_num_results: 12, match_threshold: 0.45 } } });
     for (const chunk of result.chunks) {
       const page = byPath.get(indexedPath(chunk.item.key, locale === 'ar') ?? '');
       if (page) ranked.add(page);
     }
   } catch { /* The local page catalogue also covers a temporary search outage. */ }
   const source = ranked.size ? 'ai-search' : 'catalogue';
-  for (const page of rankByWords(pages, query)) ranked.add(page);
-  return reply([...ranked].slice(0, 3), source);
+  const terms = query.toLowerCase();
+  const exact = pages.filter(page => page.title.toLowerCase() === terms ||
+    page.href.split('/').at(-2)?.replace(/-/g, ' ') === terms);
+  const matches = new Set([...exact, ...ranked, ...rankByWords(pages, query)]);
+  return reply([...matches].slice(0, 3), source);
 };

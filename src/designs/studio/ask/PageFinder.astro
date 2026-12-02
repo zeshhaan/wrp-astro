@@ -41,7 +41,7 @@ const fieldId = recover ? 'missing-query' : 'site-query';
           link.href = page.href; link.textContent = page.title;
           const li = document.createElement('li'); li.appendChild(link); list.appendChild(li);
         }
-        status.textContent = pages.length ? (ar ? 'صفحات ذات صلة' : 'Related pages') : (ar ? 'جرّب اسم خدمة آخر.' : 'Try another service name.');
+        status.textContent = pages.length ? (root.hasAttribute('data-recover') ? (ar ? 'أقرب نتيجة لبحثك' : 'Closest match') : (ar ? 'صفحات ذات صلة' : 'Related pages')) : (ar ? 'جرّب اسم خدمة آخر.' : 'Try another service name.');
       } catch {
         if (!controller.signal.aborted) status.textContent = ar ? 'تعذّر البحث الآن.' : 'Search is temporarily unavailable.';
       }
@@ -60,4 +60,13 @@ const fieldId = recover ? 'missing-query' : 'site-query';
   form div { display:flex; gap:.5rem; } input { flex:1; min-width:0; color:#18191b; padding:.7rem; background:white; border:1px solid #777; border-radius:.25rem; }
   button { background:#18191b; color:white; padding:.65rem 1.25rem; border-radius:.25rem; cursor:pointer; }
   [data-search-status] { margin-top:1rem; } li :global(a) { display:block; padding:.65rem 0; border-bottom:1px solid #ccc; text-decoration:underline; text-underline-offset:.2em; }
+  [data-recover] ul { list-style:none; padding:0; margin:.3rem 0 .75rem; }
+  [data-recover] [data-search-status] { margin-bottom:0; font-size:.8rem; }
+  [data-recover] [data-search-status]:empty, [data-recover] ul:empty { display:none; }
+  [data-recover] :global(li) :global(a) { display:flex; gap:.5rem; align-items:center; justify-content:space-between; color:inherit; text-decoration:none; border-color:currentColor; }
+  [data-recover] :global(li:first-child) :global(a) { font-weight:750; font-size:1.17rem; }
+  [data-recover] :global(li) :global(a)::after { content:'→'; }
+  :global(html[dir=rtl]) [data-recover] :global(li) :global(a)::after { content:'←'; }
+  [data-recover] :global(li) :global(a:hover) { text-decoration:underline; }
+  [data-recover] button { background:#bd1921; color:white; border:1px solid #bd1921; font-weight:650; }
 </style>

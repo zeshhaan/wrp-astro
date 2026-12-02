@@ -84,6 +84,14 @@ export function startChat(panel: HTMLDialogElement) {
       }
       const result: AskReply = await response.json();
       append(result.answer, 'assistant');
+      if (result.source) {
+        const link = document.createElement('a');
+        link.href = result.source.href;
+        link.className = 'ask-source';
+        link.textContent = ar ? 'من دليل WRP — اقرأ الصفحة كاملة' : 'From WRP’s guide — read the source';
+        feed.appendChild(link);
+        feed.scrollTop = feed.scrollHeight;
+      }
       if (result.prices.length) {
         const list = document.createElement('ul');
         for (const price of result.prices) {
