@@ -1,4 +1,5 @@
 ---
+import { contact } from '@/designs/data';
 import { getBusiness, getDisplayCount } from '@/lib/reviews';
 import { getLocale, toLocalNum as _toLocalNum } from '../i18n/utils';
 import { t } from '../i18n/translations';
@@ -16,7 +17,7 @@ const business = getBusiness();
 const {
   rating = business.rating.toFixed(1),
   reviewCount = getDisplayCount(),
-  googleReviewUrl = 'https://dub.sh/wrp-map'
+  googleReviewUrl = contact.mapsUrl
 } = Astro.props;
 const ariaLabel = locale === 'ar'
   ? `${toLocalNum(rating)} نجوم على تقييمات جوجل`

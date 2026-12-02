@@ -38,7 +38,11 @@ export function startChat(panel: HTMLDialogElement) {
     else if (view === 'chat' && from !== view) panel.querySelector<HTMLButtonElement>('[data-open="' + from + '"]')!.focus();
     else title.focus();
   }
-  launch.addEventListener('click', () => showView(activeView));
+  launch.addEventListener('click', () => {
+    if (panel.open) return;
+    showView(activeView);
+    document.dispatchEvent(new Event('wrp:chat-open'));
+  });
   back.addEventListener('click', () => showView('chat'));
   for (const button of panel.querySelectorAll<HTMLButtonElement>('[data-open]')) {
     button.addEventListener('click', () => showView(button.dataset.open!));

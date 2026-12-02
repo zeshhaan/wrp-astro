@@ -1,4 +1,5 @@
 ---
+import { contact } from '@/designs/data';
 /**
  * Studio service page. Renders one entry of the `services` collection with
  * exactly the copy, structure and structured data of the live
@@ -434,7 +435,7 @@ const quoteHref = heroForm ? '#quote' : studioQuoteHref(locale);
                   <Icon name="arrow-right" size={18} class="flip" />
                 </a>
                 {!ar && (
-                  <a class="st-btn st-btn--ghost" href="https://dub.sh/wrp-phone" target="_blank" rel="noopener noreferrer">
+                  <a class="st-btn st-btn--ghost" href={contact.phoneHref}>
                     <Icon name="phone" size={18} />
                     {w.callUs}
                   </a>
