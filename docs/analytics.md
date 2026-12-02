@@ -83,10 +83,23 @@ accounts are configured.
 | Does Ask WRP assist enquiries? | Explore a same-session sequence from ask_wrp_open to generate_lead with WRP form = ask_wrp. Use page paths starting /ar/ for Arabic pages and other site paths for English. Begin the comparison when the site feature goes live. |
 | Which enquiries became bookings? | Use the confirmed outcomes in the studio's lead records. |
 
-Event retention is two months and user data retention is fourteen months.
-Longer event-level explorations require a retention decision. Standard
-aggregate reports remain available. The Internal Traffic exclusion is in
-Testing. Search Console and Google Business Profile are linked. Google Ads
+Event and user data retention are both fourteen months. Event retention was
+increased from two months on December 2, 2026.
+
+The **Internal Traffic** filter is in **Testing** and matches
+`traffic_type=internal`. The web stream has no internal IP rules, and the
+published site GTM container does not set this parameter. From September 1
+through December 1, 2026, all 6,000 reported events on the WRP stream had
+`(not set)` for **Test data filter name**. Staff visits can therefore appear
+in the owner report alongside customer visits.
+
+To verify a staff network, confirm its public egress address with the studio,
+then configure the matching rule under **Define internal traffic**. Make a
+page visit from that network and check **Test data filter name** for
+**Internal Traffic** on the test page and date. A visit from a different
+network serves as a control. Keep the filter in Testing during verification.
+
+Search Console and Google Business Profile are linked. Google Ads
 and BigQuery are unlinked. Reporting identity is Blended, the primary channel
 group is Google's Default Channel Group. Attribution is data-driven across paid
 and organic channels, with 30 days for acquisition and 90 days for other key
