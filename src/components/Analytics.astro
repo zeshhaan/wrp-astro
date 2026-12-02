@@ -10,7 +10,7 @@ import { GTM_ID, ANALYTICS_HOSTNAMES, TALLY_FORM_ID } from '../consts';
     window.__wrpAnalyticsLoaded = true;
     window.dataLayer = window.dataLayer || [];
 
-    const nativeForms = new Set(['hero', 'homepage', 'contact_page', 'configurator', 'webmcp']);
+    const nativeForms = new Set(['hero', 'homepage', 'contact_page', 'configurator', 'webmcp', 'ask_wrp']);
     // Clear form_id on contact clicks: GTM otherwise retains the last lead's value.
     const track = (event, method, formId = null) => window.dataLayer.push({ event, method, form_id: formId });
     window.dataLayer.push({ 'gtm.start': Date.now(), event: 'gtm.js' });

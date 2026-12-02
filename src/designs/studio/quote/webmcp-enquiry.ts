@@ -18,7 +18,6 @@ export function registerEnquiry(dialog: HTMLDialogElement) {
   // Older WebMCP clients used navigator. Register only once when both exist.
   const context = (document as Document & { modelContext?: SiteTools }).modelContext
     ?? (navigator as Navigator & { modelContext?: SiteTools }).modelContext;
-  if (!context?.registerTool) return;
 
   const form = dialog.querySelector('form')!;
   const fieldset = form.querySelector('fieldset')!;
@@ -31,7 +30,8 @@ export function registerEnquiry(dialog: HTMLDialogElement) {
   const close = dialog.querySelector<HTMLButtonElement>('[data-close]')!;
   const intro = dialog.querySelector<HTMLElement>('[data-review-intro]')!;
   const status = dialog.querySelector<HTMLElement>('[data-result]')!;
-  const services = Array.from(service.options, (option) => option.value);
+  const siteOptions = Array.from(service.options).filter(option => !option.hasAttribute('data-chat-service'));
+  const services = siteOptions.map(option => option.value);
   const t = (en: string, ar: string) => dialog.lang === 'ar' ? ar : en;
   const textFields = ['phone', 'name', 'vehicle', 'notes'] as const;
   const field = (name: typeof textFields[number]) =>
@@ -42,13 +42,14 @@ export function registerEnquiry(dialog: HTMLDialogElement) {
   form.addEventListener('submit', (event) => event.preventDefault());
   phone.addEventListener('input', () => phone.setCustomValidity(''));
 
-  async function execute(input: ToolInput, { signal }: { signal?: AbortSignal } = {}): Promise<string> {
+  async function execute(input: ToolInput, { signal }: { signal?: AbortSignal } = {}, source: 'webmcp' | 'ask_wrp' = 'webmcp'): Promise<string> {
     if (signal?.aborted) return 'Cancelled before sending.';
     if (dialog.open) return 'An enquiry review is already open. Finish it before starting another.';
     const allowed = ['service', 'reply', ...textFields];
     if (!input || Object.keys(input).some((key) => !allowed.includes(key))) return 'Use only the listed enquiry fields.';
     const requested = input.service ?? (services.length === 1 ? services[0] : undefined);
-    if (typeof requested !== 'string' || !services.includes(requested)) return 'Choose a service listed on this page.';
+    const validServices = source === 'ask_wrp' ? Array.from(service.options, option => option.value) : services;
+    if (typeof requested !== 'string' || !validServices.includes(requested)) return 'Choose a service listed on this page.';
     if (input.reply !== undefined && (typeof input.reply !== 'string' || !replies.includes(input.reply))) return 'Choose a listed contact preference.';
     for (const key of textFields) {
       const value = input[key];
@@ -66,6 +67,9 @@ export function registerEnquiry(dialog: HTMLDialogElement) {
     close.hidden = true;
     status.textContent = '';
     phone.setCustomValidity('');
+    for (const option of service.options) {
+      if (option.hasAttribute('data-chat-service')) option.disabled = option.hidden = source !== 'ask_wrp';
+    }
     service.value = requested;
     reply.value = String(input.reply ?? '');
     for (const key of textFields) field(key).value = String(input[key] ?? '');
@@ -121,7 +125,7 @@ export function registerEnquiry(dialog: HTMLDialogElement) {
             : data.ignored
               ? t('Enquiry not accepted.', 'لم يُقبل الطلب.')
               : t('Preview only. No customer enquiry was sent to WRP.', 'هذه معاينة فقط. لم يُرسل طلب عميل إلى WRP.');
-          if (data.saved) document.dispatchEvent(new CustomEvent('wrp:lead', { detail: { form: 'webmcp' } }));
+          if (data.saved) document.dispatchEvent(new CustomEvent('wrp:lead', { detail: { form: source } }));
           form.hidden = intro.hidden = true;
           close.hidden = false;
           status.textContent = message;
@@ -137,6 +141,12 @@ export function registerEnquiry(dialog: HTMLDialogElement) {
     });
   }
 
+  dialog.addEventListener('wrp:review-enquiry', (event) => {
+    const { service: label, vehicle, notes } = (event as CustomEvent).detail;
+    void execute({ service: label, vehicle, notes }, {}, 'ask_wrp');
+  });
+
+  if (!context?.registerTool) return;
   const registration = context.registerTool({
     name: 'request_service_quote',
     title: t('Request a WRP service quote', 'طلب عرض سعر من WRP'),

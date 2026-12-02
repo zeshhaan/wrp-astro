@@ -27,6 +27,12 @@
 			"enabled": true
 		}
 	},
+	"ai_search": [
+		{ "binding": "WRP_SEARCH", "instance_name": "search-for-agents-a357c506a8825ebe8392807c23d077db" }
+	],
+	"ratelimits": [
+		{ "name": "ASK_LIMIT", "namespace_id": "792104", "simple": { "limit": 12, "period": 60 } }
+	],
 	"d1_databases": [
 		{
 			"binding": "DB",
@@ -80,6 +86,12 @@
 	 * preview-only namespace, kept apart from production's.
 	 */
 	"previews": {
+		"ai_search": [
+			{ "binding": "WRP_SEARCH", "instance_name": "search-for-agents-a357c506a8825ebe8392807c23d077db" }
+		],
+		"ratelimits": [
+			{ "name": "ASK_LIMIT", "namespace_id": "792105", "simple": { "limit": 12, "period": 60 } }
+		],
 		"vars": {
 			"ENVIRONMENT": "preview"
 		},
