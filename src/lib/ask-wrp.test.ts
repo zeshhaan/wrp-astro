@@ -3,6 +3,15 @@ import { test } from 'node:test';
 import { catalogueReply, vehicleQuestions } from './ask-wrp-fallback';
 import { findExcerpt } from './ask-wrp-excerpt';
 import { washReviewNotes } from './ask-wrp';
+import { washPriceClass } from '../designs/studio/quote/models';
+
+test('selects the same wash price band for entered and corrected Arabic or English models', () => {
+  for (const model of ['Nissan Patrol', 'نيسان باترول', 'Mitsubishi Pajero', 'ميتسوبيشي باجيرو']) {
+    assert.equal(washPriceClass(model), 'suv');
+  }
+  assert.equal(washPriceClass('تويوتا كامري'), 'sedan');
+  assert.equal(washPriceClass('Unlisted vehicle'), undefined);
+});
 
 test('retains an explicit wash package alongside the customer’s other details', () => {
   assert.equal(washReviewNotes('Book a Level 2 wash on Saturday', 'Saturday'), 'Level 2 · Saturday');

@@ -1,0 +1,53 @@
+---
+import { buildCatalog } from '../quote/catalog';
+import type { Locale } from '@/i18n/translations';
+import type { AskService } from '@/lib/ask-wrp';
+import Icon from '../Icon.astro';
+
+interface Props { locale: Locale; service: AskService; washLabel: string; interiorLabel: string }
+const { locale, service, washLabel, interiorLabel } = Astro.props;
+const ar = locale === 'ar';
+const t = (en: string, arabic: string) => ar ? arabic : en;
+const catalog = await buildCatalog(locale);
+const interior = catalog.services.find(s => s.id === 'cleaning');
+---
+<div data-pricer>
+  <form class="ask-price-form">
+    <label for="ask-vehicle">{t('Your make and model', 'ماركة سيارتك وطرازها')}</label>
+    <input id="ask-vehicle" name="vehicle" dir="auto" type="text" maxlength="120" required
+      placeholder={t('e.g. Nissan Patrol', 'مثلاً نيسان باترول')} autocomplete="off" />
+    <label for="ask-package">{t('Service and package', 'الخدمة والباقة')}</label>
+    <select id="ask-package" name="package" required>
+      <option value="">{t('Choose a package', 'اختر باقة')}</option>
+      <optgroup label={washLabel}>
+        {catalog.wash.levels.map(level =>
+          <option value={'wash-' + level.level} data-service={washLabel} data-package={level.name}
+            data-tagline={level.tagline} data-sedan={level.sedan} data-suv={level.suv}>
+            {level.name} · {level.tagline}
+          </option>)}
+      </optgroup>
+      {interior?.from != null && <option value="interior" data-service={interiorLabel} data-from={interior.from}
+        selected={service === 'interior-deep-cleaning'}>{interiorLabel}</option>}
+    </select>
+    <div data-body-choice hidden>
+      <label for="ask-body">{t('Which price band fits your car?', 'أي فئة تناسب سيارتك؟')}</label>
+      <select id="ask-body" name="body">
+        <option value="">{t('Choose a body type', 'اختر نوع الهيكل')}</option>
+        <option value="sedan">{t('Sedan, hatchback or coupé', 'سيدان أو هاتشباك أو كوبيه')}</option>
+        <option value="suv">{t('SUV or pickup', 'دفع رباعي أو بيك أب')}</option>
+      </select>
+    </div>
+    <button type="submit" class="ask-primary">{t('Show price', 'اعرض السعر')}<Icon name={ar ? 'arrow-left' : 'arrow-right'} size={18}/></button>
+  </form>
+  <div class="ask-estimate" hidden>
+    <div class="estimate-photo" aria-hidden="true"></div>
+    <div class="estimate-details">
+      <p data-estimate-service></p>
+      <h3 tabindex="-1" data-estimate-package></h3>
+      <p class="estimate-vehicle" data-estimate-vehicle dir="auto"></p>
+      <strong data-estimate-price></strong>
+    </div>
+    <button type="button" class="ask-primary" data-price-review>{t('Review enquiry', 'مراجعة الطلب')}<Icon name={ar ? 'arrow-left' : 'arrow-right'} size={18}/></button>
+    <button type="button" class="ask-edit" data-price-edit>{t('Edit vehicle or package', 'تعديل السيارة أو الباقة')}</button>
+  </div>
+</div>

@@ -1,4 +1,5 @@
 import { isAskService, type AskReply, type ChatMessage } from '@/lib/ask-wrp';
+import { startPricer, type EnquiryDraft } from './pricer';
 
 export function startChat(panel: HTMLDialogElement) {
   const { service, label, otherLabel, topic, team } = panel.dataset;
@@ -7,23 +8,53 @@ export function startChat(panel: HTMLDialogElement) {
   const ar = panel.lang === 'ar';
   const launch = document.querySelector<HTMLButtonElement>('[data-ask-launch]')!;
   const teamButton = panel.querySelector<HTMLButtonElement>('.ask-team')!;
-  launch.addEventListener('click', () => panel.showModal());
+  const views = panel.querySelectorAll<HTMLElement>('[data-view]');
+  const back = panel.querySelector<HTMLButtonElement>('[data-ask-back]')!;
+  const title = panel.querySelector<HTMLElement>('#ask-title')!;
+  let activeView = 'chat';
+  function showView(view: string) {
+    const from = activeView;
+    activeView = view;
+    for (const section of views) {
+      section.hidden = section.dataset.view !== view;
+      if (!section.hidden) title.textContent = section.dataset.title!;
+    }
+    back.hidden = view === 'chat';
+    if (!panel.open) panel.showModal();
+    if (view === 'find') panel.querySelector<HTMLInputElement>('#site-query')!.focus();
+    else if (view === 'chat' && from !== view) panel.querySelector<HTMLButtonElement>('[data-open="' + from + '"]')!.focus();
+    else title.focus();
+  }
+  launch.addEventListener('click', () => showView(activeView));
+  back.addEventListener('click', () => showView('chat'));
+  for (const button of panel.querySelectorAll<HTMLButtonElement>('[data-open]')) {
+    button.addEventListener('click', () => showView(button.dataset.open!));
+  }
+  document.addEventListener('keydown', event => {
+    if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === 'k' &&
+      !document.querySelector('dialog[open]:not(#ask-panel)')) {
+      event.preventDefault();
+      showView('find');
+    }
+  });
   panel.querySelector('[data-ask-close]')!.addEventListener('click', () => panel.close());
-  const form = panel.querySelector('form')!;
+  const form = panel.querySelector<HTMLFormElement>('.ask-composer')!;
   const input = form.querySelector('input')!;
   const send = form.querySelector('button')!;
   const feed = panel.querySelector<HTMLElement>('.ask-feed')!;
+  const scroll = panel.querySelector<HTMLElement>('.ask-scroll')!;
   const status = panel.querySelector<HTMLElement>('.ask-status')!;
   const review = panel.querySelector<HTMLButtonElement>('.ask-review')!;
   const history: ChatMessage[] = [];
   let draft = { service: team || label, vehicle: '', notes: '' };
 
   let latestQuestion = '';
-  function openReview() {
+  function openReview(details: EnquiryDraft = draft) {
     if (panel.open) panel.close();
-    dialog!.dispatchEvent(new CustomEvent('wrp:review-enquiry', { detail: draft }));
+    dialog!.dispatchEvent(new CustomEvent('wrp:review-enquiry', { detail: details }));
   }
-  review.addEventListener('click', openReview);
+  startPricer(panel, openReview);
+  review.addEventListener('click', () => openReview());
   function askTeam() {
     const notes = input.value.trim() || latestQuestion;
     draft = { service: team || label!, vehicle: draft.vehicle, notes };
@@ -38,7 +69,7 @@ export function startChat(panel: HTMLDialogElement) {
     line.setAttribute('aria-label', role === 'user' ? (ar ? 'أنت' : 'You') : (ar ? 'اسأل WRP' : 'Ask WRP'));
     line.textContent = text;
     feed.appendChild(line);
-    feed.scrollTop = feed.scrollHeight;
+    scroll.scrollTop = scroll.scrollHeight;
   }
 
   form.addEventListener('submit', async event => {
@@ -90,7 +121,7 @@ export function startChat(panel: HTMLDialogElement) {
         link.className = 'ask-source';
         link.textContent = ar ? 'من دليل WRP — اقرأ الصفحة كاملة' : 'From WRP’s guide — read the source';
         feed.appendChild(link);
-        feed.scrollTop = feed.scrollHeight;
+        scroll.scrollTop = scroll.scrollHeight;
       }
       if (result.prices.length) {
         const list = document.createElement('ul');
@@ -100,13 +131,13 @@ export function startChat(panel: HTMLDialogElement) {
           list.appendChild(row);
         }
         feed.appendChild(list);
-        feed.scrollTop = feed.scrollHeight;
+        scroll.scrollTop = scroll.scrollHeight;
       }
       history.push(question, { role: 'assistant', content: [result.answer, ...result.prices].join('\n').slice(0,1600) });
       draft = { service: result.service === service ? label : otherLabel, vehicle: result.vehicle, notes: result.notes };
       status.textContent = '';
       review.hidden = !result.review;
-      if (result.review && panel.open) openReview();
+      if (result.review && panel.open && activeView === 'chat') openReview();
     } catch {
       input.value ||= content;
       status.textContent = ar ? 'تعذّر الاتصال. حاول مجدداً أو افتح نموذج الطلب.' : 'Connection interrupted. Try again or open the enquiry form.';

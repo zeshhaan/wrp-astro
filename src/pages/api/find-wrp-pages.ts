@@ -21,7 +21,12 @@ export const POST: APIRoute = async ({ request, url }) => {
   const locale = input.locale as 'en' | 'ar';
   const prefix = locale === 'ar' ? '/ar' : '';
   const [services, posts] = await Promise.all([getLocalizedServices(locale), getLocalizedBlogPosts(locale)]);
-  const servicePages = services.map(s => ({ href: prefix + '/services/' + getBaseSlug(s.id) + '/', title: s.data.title }));
+  const servicePages = services.map(s => ({
+    href: prefix + '/services/' + getBaseSlug(s.id) + '/',
+    title: s.data.title,
+    thumbnail: s.data.mainImage && s.data.mainImageWidths?.length
+      ? s.data.mainImage + '-' + Math.min(...s.data.mainImageWidths) + 'w.webp' : undefined,
+  }));
   const direct = matchingServices(servicePages, query);
   if (direct.length) return reply(direct.slice(0, 3), 'catalogue');
   const pages: PageMatch[] = [

@@ -2,8 +2,7 @@ import type { APIRoute } from 'astro';
 import { z } from 'astro/zod';
 import { env } from 'cloudflare:workers';
 import { buildCatalog } from '@/designs/studio/quote/catalog';
-import { bodyForModel } from '@/designs/studio/quote/models';
-import { bodyTypes } from '@/designs/studio/quote/panels';
+import { washPriceClass } from '@/designs/studio/quote/models';
 import { catalogueReply, vehicleQuestions } from '@/lib/ask-wrp-fallback';
 import { findExcerpt } from '@/lib/ask-wrp-excerpt';
 import { askServices, washReviewNotes, type AskReply } from '@/lib/ask-wrp';
@@ -105,9 +104,7 @@ export const POST: APIRoute = async ({ request, url }) => {
       const catalog = await buildCatalog(locale);
       const fmt = (v: number) => new Intl.NumberFormat(ar ? 'ar-AE-u-nu-arab' : 'en-AE').format(v);
       // Match the quoted vehicle against the same body classes as the quote builder.
-      const model = vehicle.replace(/باترول/g, 'Patrol').replace(/كامري/g, 'Camry').replace(/لاند كروزر/g, 'Land Cruiser');
-      const body = bodyForModel(model);
-      const priceClass = bodyTypes.find(type => type.id === body)?.priceClass;
+      const priceClass = washPriceClass(vehicle);
       for (const row of data.prices) {
         if (row === 'interior') {
           const from = catalog.services.find(s => s.id === 'cleaning')?.from;

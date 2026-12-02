@@ -18,7 +18,7 @@ export function missingPageTerms(url: URL) {
   try { return cleanSearchTerms(decodeURIComponent(slug).replace(/\.html?$/i, '')); } catch { return ''; }
 }
 
-export interface PageMatch { href: string; title: string }
+export interface PageMatch { href: string; title: string; thumbnail?: string }
 
 function titleTerms(value: string) {
   return cleanSearchTerms(value).toLowerCase().normalize('NFKD').replace(/\p{M}/gu, '')

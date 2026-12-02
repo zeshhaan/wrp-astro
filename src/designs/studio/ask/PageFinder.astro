@@ -38,7 +38,18 @@ const fieldId = recover ? 'missing-query' : 'site-query';
         if (controller.signal.aborted) return;
         for (const page of pages) {
           const link = document.createElement('a');
-          link.href = page.href; link.textContent = page.title;
+          link.href = page.href;
+          if (!root.hasAttribute('data-recover') && page.thumbnail) {
+            const photo = document.createElement('img');
+            photo.src = page.thumbnail;
+            photo.alt = '';
+            photo.width = 64;
+            photo.height = 48;
+            link.append(photo);
+          }
+          const title = document.createElement('span');
+          title.textContent = page.title;
+          link.append(title);
           const li = document.createElement('li'); li.appendChild(link); list.appendChild(li);
         }
         status.textContent = pages.length ? (root.hasAttribute('data-recover') ? (ar ? 'أقرب نتيجة لبحثك' : 'Closest match') : (ar ? 'صفحات ذات صلة' : 'Related pages')) : (ar ? 'جرّب اسم خدمة آخر.' : 'Try another service name.');

@@ -2,78 +2,58 @@
 import type { AskService } from '@/lib/ask-wrp';
 import type { Locale } from '@/i18n/translations';
 import PageFinder from './PageFinder.astro';
+import PriceMyCar from './PriceMyCar.astro';
 import Icon from '../Icon.astro';
+import './ask.css';
 
 interface Props { service: AskService; label: string; otherLabel: string; topic: string; teamLabel: string; locale: Locale }
 const { service, label, otherLabel, topic, teamLabel, locale } = Astro.props;
 const ar = locale === 'ar';
-const title = ar ? 'اسأل WRP' : 'Ask WRP';
+const t = (en: string, arabic: string) => ar ? arabic : en;
+const title = t('Ask WRP', 'اسأل WRP');
+const priceTitle = t('Price my car', 'اعرف سعر الخدمة');
+const searchTitle = t('Search WRP', 'ابحث في WRP');
+const next = ar ? 'arrow-left' : 'arrow-right';
 ---
 <button type="button" class="ask-launch" data-ask-launch aria-controls="ask-panel" aria-haspopup="dialog">
-  <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 4.5h14a1.5 1.5 0 0 1 1.5 1.5v10a1.5 1.5 0 0 1-1.5 1.5H9L4 21v-3.5h-.5V6A1.5 1.5 0 0 1 5 4.5Z"/><path d="M8 9h8m-8 4h5"/></svg>
-  {title}
+  <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 4h16v12H9l-5 4V4Z"/><path d="M8 8h8m-8 4h5"/></svg>{title}
 </button>
 <dialog id="ask-panel" class="ask" data-ask-wrp data-service={service} data-label={label}
   data-other-label={otherLabel} data-topic={topic} data-team={teamLabel} lang={locale} dir={ar ? 'rtl' : 'ltr'} aria-labelledby="ask-title">
-  <header><h2 id="ask-title">{title}</h2><button data-ask-close type="button" aria-label={ar ? 'إغلاق' : 'Close chat'}><Icon name="close" size={22}/></button></header>
-  <div class="ask-body">
-    <div class="ask-feed" role="log" aria-live="polite" aria-label={ar ? 'المحادثة' : 'Conversation'}></div>
-    <form>
-      <label for="ask-question">{ar ? 'كيف نساعدك في العناية بسيارتك؟' : 'What would you like to know about your car?'}</label>
-      <div class="ask-input">
-        <input id="ask-question" dir="auto" maxlength="600" required autocomplete="off"
-          placeholder={ar ? 'اسأل عن خدمة أو سعر…' : 'Ask about a service or price…'} />
-        <button type="submit">{ar ? 'اسأل' : 'Ask'}</button>
+  <header class="ask-top">
+    <button type="button" data-ask-back hidden aria-label={t('Back to Ask WRP', 'العودة إلى اسأل WRP')}><Icon name={ar ? 'arrow-right' : 'arrow-left'} /></button>
+    <h2 id="ask-title" tabindex="-1">{title}</h2>
+    <button type="button" data-ask-close aria-label={t('Close', 'إغلاق')}><Icon name="close" size={21}/></button>
+  </header>
+  <section class="ask-view" data-view="chat" data-title={title}>
+    <div class="ask-scroll">
+      <button type="button" class="ask-price-entry" data-open="price">
+        <span>{priceTitle}</span><Icon name={next} size={24}/>
+      </button>
+      <div class="ask-links">
+        <button type="button" class="ask-find" data-open="find"><Icon name="grid" size={17}/>{t('Find a service or guide', 'ابحث عن خدمة أو دليل')}</button>
+        <button type="button" class="ask-team"><Icon name="phone" size={17}/>{t('Ask the studio team', 'تواصل مع فريق الورشة')}</button>
       </div>
+      <div class="ask-feed" role="log" aria-live="polite" aria-label={t('Conversation', 'المحادثة')}></div>
+      <button class="ask-review ask-primary" type="button" hidden>{t('Review service enquiry', 'مراجعة طلب الخدمة')}</button>
+      <p class="ask-status" role="status"></p>
+    </div>
+    <form class="ask-composer">
+      <label class="ask-sr" for="ask-question">{t('Ask WRP a question', 'اكتب سؤالك لفريق WRP')}</label>
+      <input id="ask-question" dir="auto" maxlength="600" required autocomplete="off"
+        placeholder={t('Ask about your car…', 'اسأل عن سيارتك…')} />
+      <button type="submit" aria-label={t('Send question', 'إرسال السؤال')}><Icon name={next} size={22}/></button>
     </form>
-    <p class="ask-status" role="status"></p>
-    <button class="ask-review" type="button" hidden>{ar ? 'مراجعة طلب الخدمة' : 'Review service enquiry'}</button>
-    <button class="ask-find" type="button">{ar ? 'البحث في الموقع' : 'Find a WRP page'}</button>
-    <button class="ask-team" type="button">{ar ? 'طلب مساعدة من فريق WRP' : 'Ask the studio team'}</button>
-  </div>
-</dialog>
-<dialog class="finder" data-find-dialog lang={locale} dir={ar ? 'rtl' : 'ltr'} aria-labelledby="find-title">
-  <header><h2 id="find-title">{ar ? 'ابحث في WRP' : 'Search WRP'}</h2><button type="button" data-find-close aria-label={ar ? 'إغلاق' : 'Close search'}><Icon name="close" size={22}/></button></header>
-  <div class="ask-body"><PageFinder locale={locale}/></div>
+  </section>
+  <section class="ask-view ask-inner" data-view="price" data-title={priceTitle} hidden>
+    <PriceMyCar {locale} {service} washLabel={service === 'premium-car-wash' ? label : otherLabel} interiorLabel={service === 'interior-deep-cleaning' ? label : otherLabel}/>
+  </section>
+  <section class="ask-view ask-inner" data-view="find" data-title={searchTitle} hidden>
+    <PageFinder {locale}/>
+  </section>
 </dialog>
 <script>
   import { startChat } from './chat';
   const panel = document.querySelector<HTMLDialogElement>('[data-ask-wrp]');
-  if (panel) {
-    startChat(panel);
-    const finder = document.querySelector<HTMLDialogElement>('[data-find-dialog]')!;
-    const open = () => { if (!finder.open) { finder.showModal(); finder.querySelector('input')?.focus(); } };
-    panel.querySelector('.ask-find')!.addEventListener('click', open);
-    finder.querySelector('[data-find-close]')!.addEventListener('click', () => finder.close());
-    document.addEventListener('keydown', event => {
-      if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === 'k' &&
-        !document.querySelector('[data-enquiry-review][open]')) { event.preventDefault(); open(); }
-    });
-  }
+  if (panel) startChat(panel);
 </script>
-<style>
-  .ask-launch { position: fixed; inset-inline-start: max(1rem,env(safe-area-inset-left)); inset-block-end: max(1rem,env(safe-area-inset-bottom)); z-index:40; display:flex; align-items:center; gap:.6rem; height:3.5rem; padding:0 1.1rem; border:1px solid #777; border-radius:2rem; background:#18191b; color:white; font:650 .93rem/1 var(--st-body-font, sans-serif); box-shadow:0 3px 18px #0003; cursor:pointer; }
-  .ask,.finder { color-scheme:light; }
-  .ask { position:fixed; inset:auto; inset-inline-start:max(1rem,env(safe-area-inset-left)); inset-block-end:max(1rem,env(safe-area-inset-bottom)); padding:0; margin:0; max-width:calc(100vw - 2rem); width:25rem; max-height:calc(100dvh - 2rem); overflow:auto; border:1px solid #bdbdbd; border-radius:.8rem; box-shadow:0 10px 50px #0004; background:#fff; color:#17181a; }
-  .finder { position:fixed; inset:0; margin:auto; padding:0; width:min(36rem,calc(100vw - 2rem)); max-height:80dvh; border:1px solid #888; border-radius:.65rem; color:#17181a; background:white; }
-  .finder::backdrop, .ask::backdrop { background:#1011144d; }
-  header { display:flex; align-items:center; justify-content:space-between; padding:.9rem 1.1rem; color:#fff; background:#18191b; }
-  h2 { margin:0; font:600 1.65rem/1.2 var(--st-head-font,sans-serif); }
-  header button { display:grid; place-items:center; width:2.75rem; background:transparent; border:0; color:inherit; }
-  .ask-body { padding:1rem 1.15rem; }
-  .ask-feed { max-height:min(40dvh,22rem); overflow:auto; overscroll-behavior:contain; }
-  .ask-feed :global(p) { white-space:pre-line; overflow-wrap:anywhere; line-height:1.55; margin:.5rem 0; }
-  .ask-feed :global(.ask-user) { background:#f3f2ee; border-radius:.5rem; padding:.55rem .85rem; width:fit-content; margin-inline-start:auto; }
-  .ask-feed :global(.ask-source) { color:#272727; text-decoration:underline; text-underline-offset:.2em; font-size:.88rem; }
-  .ask-feed :global(ul) { padding-inline-start:1.2rem; list-style:disc; margin-block:.55rem; }
-  label { display:block; margin-block:.35rem .65rem; font-weight:600; }
-  .ask-input { display:flex; gap:.5rem; }
-  input { color:#17181a; background:white; min-width:0; flex:1; padding:.65rem; border:1px solid #858585; border-radius:.3rem; font:inherit; }
-  button { min-height:2.75rem; cursor:pointer; font:inherit; }
-  button[type=submit] { background:#171717; color:white; border-radius:.3rem; padding:.5rem .95rem; }
-  button:disabled { opacity:.6; }
-  .ask-status { font-size:.9rem; margin-top:.5rem; }
-  .ask-status:empty { display:none; }
-  .ask-review,.ask-team,.ask-find { padding:.25rem 0; margin-top:.35rem; margin-inline-end:1rem; color:#232426; background:transparent; border:0; text-decoration:underline; text-underline-offset:.2em; }
-  :focus-visible { outline:2px solid #326599; outline-offset:3px; }
-</style>
