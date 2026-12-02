@@ -4,7 +4,7 @@ import { env } from 'cloudflare:workers';
 import { buildCatalog } from '@/designs/studio/quote/catalog';
 import { bodyForModel } from '@/designs/studio/quote/models';
 import { bodyTypes } from '@/designs/studio/quote/panels';
-import { askServices, type AskReply } from '@/lib/ask-wrp';
+import { askServices, washReviewNotes, type AskReply } from '@/lib/ask-wrp';
 
 const message = z.object({ role: z.enum(['user', 'assistant']), content: z.string().trim().min(1).max(1600) });
 const input = z.object({
@@ -100,7 +100,11 @@ export const POST: APIRoute = async ({ request, url }) => {
         ? (ar ? 'طلبك جاهز للمراجعة.' : 'Your enquiry is ready to review.')
         : (ar ? 'ما نوع سيارتك وطرازها لنضيفهما إلى الطلب؟' : 'What make and model should I put on your enquiry?');
     }
-    return json({ answer, prices, vehicle, review: data.review && Boolean(vehicle), notes: quoted(data.notes), service: data.service } satisfies AskReply);
+    const review = data.review && Boolean(vehicle);
+    const detail = quoted(data.notes);
+    const notes = review && data.service === 'premium-car-wash'
+      ? washReviewNotes(messages[messages.length - 1].content, detail) : detail;
+    return json({ answer, prices, vehicle, review, notes, service: data.service } satisfies AskReply);
   } catch (error) {
     console.error('ask_wrp_unavailable', error instanceof Error ? error.name : 'UnknownError');
     return json({}, 503);
