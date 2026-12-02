@@ -87,17 +87,21 @@ Event and user data retention are both fourteen months. Event retention was
 increased from two months on December 2, 2026.
 
 The **Internal Traffic** filter is in **Testing** and matches
-`traffic_type=internal`. The web stream has no internal IP rules, and the
-published site GTM container does not set this parameter. From September 1
-through December 1, 2026, all 6,000 reported events on the WRP stream had
-`(not set)` for **Test data filter name**. Staff visits can therefore appear
-in the owner report alongside customer visits.
+`traffic_type=internal`. On December 2, 2026, an exact IPv4 rule was added
+for the website operator's connection. The studio Wi-Fi address is still
+unconfirmed. The filter continues to include matching events in reports
+while tagging them for comparison. From September 1 through December 1,
+all 6,000 events on the WRP stream had `(not set)` for **Test data filter name**.
 
-To verify a staff network, confirm its public egress address with the studio,
-then configure the matching rule under **Define internal traffic**. Make a
-page visit from that network and check **Test data filter name** for
-**Internal Traffic** on the test page and date. A visit from a different
-network serves as a control. Keep the filter in Testing during verification.
+A production page view from the matching connection on December 2 used
+`/privacy/?wrp_ga_check=20261202-1704`. The GA4 endpoint accepted it.
+To verify classification after processing, look up its **Page path + query string** and **Test data filter name**. The expected label is **Internal Traffic**. A visit from a different network serves as a control. Keep the
+filter in Testing during verification.
+
+The WRP Clarity project has an IPv4 exclusion for the operator's connection.
+Direct visits and reloads do not create Google Search Console or Bing search
+clicks. A click from a search result can count. Neither webmaster tool
+documents a visitor-IP filter for its search performance report.
 
 Search Console and Google Business Profile are linked. Google Ads
 and BigQuery are unlinked. Reporting identity is Blended, the primary channel
