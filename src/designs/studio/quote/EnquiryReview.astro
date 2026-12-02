@@ -4,8 +4,9 @@ import type { Locale } from '@/i18n/translations';
 interface Props {
   services: { name: string }[];
   locale: Locale;
+  chatService?: string;
 }
-const { services, locale } = Astro.props;
+const { services, locale, chatService } = Astro.props;
 const t = (en: string, ar: string) => locale === 'ar' ? ar : en;
 ---
 
@@ -15,7 +16,7 @@ const t = (en: string, ar: string) => locale === 'ar' ? ar : en;
   <form method="dialog">
     <fieldset>
       <label>{t('Service', 'الخدمة')}
-        <select name="service" required>{services.map(({ name }) => <option value={name}>{name}</option>)}</select>
+        <select name="service" required>{services.map(({ name }) => <option value={name}>{name}</option>)}{chatService && <option value={chatService} data-chat-service hidden disabled>{chatService}</option>}</select>
       </label>
       <label>{t('Mobile number', 'رقم الجوال')}
         <input type="tel" name="phone" maxlength="40" autocomplete="tel" dir="auto" required />

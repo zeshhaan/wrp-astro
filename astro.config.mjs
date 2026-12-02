@@ -108,6 +108,8 @@ export default defineConfig({
     }),
   ],
   adapter: cloudflare({
+    // Prerendering only needs local assets and content. Chat runs on the deployed Worker.
+    remoteBindings: process.argv.includes('build') ? false : undefined,
     imageService: 'cloudflare-binding',
   }),
   fonts: [
