@@ -1,4 +1,5 @@
 ---
+import { contact } from '@/designs/data';
 /**
  * Studio version of the contact page (/contact-us/), English or Arabic: the
  * live page's two halves (how to reach us, and the estimate form) with its
@@ -79,19 +80,19 @@ const Heading = copy.headingTag;
         <dl class="ct__list">
           <div>
             <dt><span class="sr-only">{copy.srAddress}</span><Icon name="pin" size={22} /></dt>
-            <dd><a href="https://dub.sh/wrp-map" target="_blank" rel="noopener noreferrer">{s(copy.address[0])}<br />{s(copy.address[1])}</a></dd>
+            <dd><a href={contact.mapsUrl} target="_blank" rel="noopener noreferrer">{s(copy.address[0])}<br />{s(copy.address[1])}</a></dd>
           </div>
           <div>
             <dt><span class="sr-only">{copy.srPhone}</span><Icon name="phone" size={22} /></dt>
-            <dd><a href="https://dub.sh/wrp-phone" dir="ltr">{s(copy.phone)}</a></dd>
+            <dd><a href={contact.phoneHref} dir="ltr">{s(copy.phone)}</a></dd>
           </div>
           <div>
             <dt><span class="sr-only">{copy.srEmail}</span><Icon name="mail" size={22} /></dt>
-            <dd><a href="https://dub.sh/wrp-email">info@wrpdetailing.ae</a></dd>
+            <dd><a href={contact.emailHref}>info@wrpdetailing.ae</a></dd>
           </div>
           <div>
             <dt><span class="sr-only">{copy.srInstagram}</span><Icon name="instagram" size={22} /></dt>
-            <dd><a href="https://dub.sh/wrp_ig" target="_blank" rel="noopener">@wrp_ae</a></dd>
+            <dd><a href={contact.instagram} target="_blank" rel="noopener">@wrp_ae</a></dd>
           </div>
         </dl>
       </div>

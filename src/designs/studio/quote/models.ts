@@ -4,7 +4,7 @@
  * customer hasn't chosen one. Mix from WRP's reviews and portfolio plus the
  * UAE's best sellers.
  */
-import type { BodyType } from './panels';
+import { bodyTypes, type BodyType } from './panels';
 
 const list: [string, BodyType][] = [
   ['Toyota Land Cruiser', 'suv'], ['Toyota Land Cruiser Prado', 'suv'], ['Toyota Camry', 'sedan'], ['Toyota Corolla', 'sedan'],
@@ -45,6 +45,13 @@ const list: [string, BodyType][] = [
 ];
 
 export const carModels = list.map(([name, body]) => ({ name, body }));
+
+export function washPriceClass(vehicle: string) {
+  const model = vehicle.replace(/باترول/g, 'Patrol').replace(/باجيرو|باجرو/g, 'Pajero')
+    .replace(/كامري/g, 'Camry').replace(/لاند\s*كروزر/g, 'Land Cruiser');
+  const body = bodyForModel(model);
+  return bodyTypes.find(type => type.id === body)?.priceClass;
+}
 
 export function bodyForModel(text: string): BodyType | null {
   const t = text.trim().toLowerCase();

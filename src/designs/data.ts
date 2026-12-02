@@ -8,18 +8,16 @@
  */
 import { getBusiness, getDisplayCount } from '@/lib/reviews';
 
-// Contact links go through WRP's dub.sh short links, as on the live site, so
-// clicks are counted in Dub and analytics (src/components/Analytics.astro).
 export const contact = {
   phoneDisplay: '+971 54 717 3000',
-  phoneHref: 'https://dub.sh/wrp-phone',
-  whatsapp: 'https://dub.sh/wrp-wa',
+  phoneHref: 'tel:+971547173000',
+  whatsapp: 'https://wa.me/971547173000',
   email: 'info@wrpdetailing.ae',
-  emailHref: 'https://dub.sh/wrp-email',
-  instagram: 'https://dub.sh/wrp_ig',
+  emailHref: 'mailto:info@wrpdetailing.ae',
+  instagram: 'https://www.instagram.com/wrp_ae/',
   instagramHandle: '@wrp_ae',
   address: ['Al Qusais Industrial Area 1', 'Dubai, United Arab Emirates'],
-  mapsUrl: 'https://dub.sh/wrp-map',
+  mapsUrl: 'https://www.google.com/maps?cid=5668734168443804571',
   /** Opening hours in one line, worded the same everywhere (Shereef, 30 Oct 2026). */
   hours: 'Open every day except Friday, 9 AM to 9:30 PM',
   hoursAr: 'مفتوح يومياً ما عدا الجمعة، من ٩ صباحاً حتى ٩:٣٠ مساءً',

@@ -1,4 +1,5 @@
 ---
+import { contact } from '@/designs/data';
 /**
  * Body of the live ar/privacy.astro (everything after its <h1>), word for word,
  * for the Studio legal page. Copied 2026-10-26; only the Tailwind classes are
@@ -120,9 +121,9 @@ const { link = (href: string) => href } = Astro.props;
     إذا كانت لديك أسئلة حول هذه السياسة أو حول بياناتك، يمكنك التواصل معنا عبر:
   </p>
   <ul>
-    <li><strong>البريد الإلكتروني:</strong> <a href="https://dub.sh/wrp-email">info@wrpdetailing.ae</a></li>
-    <li><strong>الهاتف:</strong> <a href="https://dub.sh/wrp-phone">+971 54 717 3000</a></li>
-    <li><strong>العنوان:</strong> القصيص الصناعية 1، دبي، الإمارات العربية المتحدة · <a href="https://dub.sh/wrp-map" target="_blank" rel="noopener">عرض على الخريطة</a></li>
+    <li><strong>البريد الإلكتروني:</strong> <a href={contact.emailHref}>info@wrpdetailing.ae</a></li>
+    <li><strong>الهاتف:</strong> <a href={contact.phoneHref}>+971 54 717 3000</a></li>
+    <li><strong>العنوان:</strong> القصيص الصناعية 1، دبي، الإمارات العربية المتحدة · <a href={contact.mapsUrl} target="_blank" rel="noopener">عرض على الخريطة</a></li>
   </ul>
 
   <h2>التغييرات على هذه السياسة</h2>

@@ -60,13 +60,18 @@ const w =
   <span class="visually-hidden">{w.sr}</span>
 </button>
 
-<dialog id="contact-dialog" class="cd" aria-labelledby="cd-title" data-contact-dialog data-schedule={JSON.stringify(contact.schedule)} data-open-text={w.open} data-closed-text={w.closedNow}>
+<dialog id="contact-dialog" class="cd" closedby="any" aria-labelledby="cd-title" lang={locale} dir={locale === 'ar' ? 'rtl' : 'ltr'} data-contact-dialog data-schedule={JSON.stringify(contact.schedule)} data-open-text={w.open} data-closed-text={w.closedNow}>
   <div class="cd__box">
-    <form method="dialog" class="cd__closeform">
-      <button class="cd__close" aria-label={w.close}>
-        <Icon name="close" size={20} />
-      </button>
-    </form>
+    <div class="cd__toolbar">
+      <form method="dialog" class="cd__returnform">
+        <button class="cd__return"><Icon name={locale === 'ar' ? 'arrow-right' : 'arrow-left'} size={17} />
+          {locale === 'ar' ? 'العودة إلى المحادثة' : 'Back to chat'}
+        </button>
+      </form>
+      <form method="dialog" class="cd__closeform">
+        <button class="cd__close" aria-label={w.close}><Icon name="close" size={20} /></button>
+      </form>
+    </div>
 
     <header class="cd__head">
       <span class="cd__icon" aria-hidden="true">
@@ -76,7 +81,7 @@ const w =
           <path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z" />
         </svg>
       </span>
-      <h2 id="cd-title" class="cd__title">{w.title}</h2>
+      <h2 id="cd-title" class="cd__title" tabindex="-1" autofocus>{w.title}</h2>
       <p class="cd__lede">{w.lede}</p>
     </header>
 
@@ -84,11 +89,6 @@ const w =
       <span class="cd__dot" aria-hidden="true"></span>
       <span data-contact-status-text>{w.status}</span>
     </p>
-
-    <a class="cd__rating" href={locale === 'ar' ? '/ar/reviews/' : proof.reviewsUrl} target="_blank" rel="noopener">
-      <span class="cd__stars" aria-hidden="true">{Array.from({ length: 5 }, () => <Icon name="star" size={15} />)}</span>
-      <span><strong>{num(proof.rating)}</strong> {w.from} <strong>{num(proof.reviewCountDisplay)}</strong> {w.reviews}</span>
-    </a>
 
     <div class="cd__actions">
       <a class="cd__opt cd__opt--wa" href={whatsappQuote} target="_blank" rel="noopener">
@@ -109,6 +109,10 @@ const w =
       </a>
     </div>
 
+    <a class="cd__rating" href={locale === 'ar' ? '/ar/reviews/' : proof.reviewsUrl} target="_blank" rel="noopener">
+      <span class="cd__stars" aria-hidden="true">{Array.from({ length: 5 }, () => <Icon name="star" size={15} />)}</span>
+      <span><strong>{num(proof.rating)}</strong> {w.from} <strong>{num(proof.reviewCountDisplay)}</strong> {w.reviews}</span>
+    </a>
     <p class="cd__foot">{w.foot[0]}<br />{w.foot[1]}</p>
   </div>
 </dialog>
@@ -193,6 +197,8 @@ const w =
     overflow: auto;
   }
   .cd::backdrop {
+    overflow: hidden;
+    overscroll-behavior: contain;
     background: rgb(0 0 0 / 0.72);
     backdrop-filter: blur(4px);
   }
@@ -211,16 +217,25 @@ const w =
   .cd__box {
     position: relative;
   }
-  .cd__closeform {
+  .cd__toolbar {
     position: absolute;
+    z-index: 1;
     inset-block-start: 0.75rem;
-    inset-inline-end: 0.75rem;
+    inset-inline: 0.75rem;
+    display: flex;
+    align-items: center;
+    pointer-events: none;
   }
+  .cd__toolbar form { pointer-events: auto; }
+  .cd__closeform { margin-inline-start: auto; }
+  .cd__returnform { display: none; }
+  .cd[data-nested] .cd__returnform { display: block; }
+  .cd__return { display: flex; align-items: center; gap: .4rem; min-height: 44px; padding-inline: .5rem; color: inherit; background: transparent; border: 0; cursor: pointer; }
   .cd__close {
     display: grid;
     place-items: center;
-    inline-size: 2.5rem;
-    block-size: 2.5rem;
+    inline-size: 44px;
+    block-size: 44px;
     border: 0;
     border-radius: 0;
     background: transparent;
@@ -402,6 +417,48 @@ const w =
     font-size: 0.8rem;
     color: var(--st-ink-2);
   }
+  .cd:modal { overscroll-behavior: contain; }
+  .cd__toolbar button:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+  .cd[data-nested]::backdrop { background: rgb(12 14 15 / .35); backdrop-filter: none; }
+  @media (any-pointer: coarse) {
+    .cd__return, .cd__close, .cd__rating { min-block-size: 48px; }
+    .cd__close { min-inline-size: 48px; }
+  }
+
+  @media (max-width: 540px) {
+    .cd {
+      position: fixed; inset: auto 0 0; margin: 0; box-sizing: border-box;
+      inline-size: 100%; max-inline-size: none; max-block-size: calc(100dvh - max(1rem, env(safe-area-inset-top)));
+      border: 1px solid #686a68; border-block-end: 0; border-radius: 1.15rem 1.15rem 0 0; background: #f6f4f0;
+    }
+    .cd[open] { animation-name: cd-sheet-in; }
+    :global(body:has(#contact-dialog[data-nested][open])) {
+      --nested-contact-height: min(32rem, calc(100dvh - max(4.5rem, env(safe-area-inset-top) + 3.5rem)));
+    }
+    .cd[data-nested] { block-size: var(--nested-contact-height); }
+    .cd[data-nested] .cd__box { min-block-size: 100%; display: flex; flex-direction: column; }
+    .cd[data-nested] .cd__foot { margin-block-start: auto; }
+    @keyframes cd-sheet-in { from { transform: translateY(1.75rem); opacity: .5; } }
+    .cd__toolbar {
+      position: sticky; inset: 0 0 auto; padding: .9rem 1rem .15rem; pointer-events: auto;
+      background: #191b1c; color: white;
+    }
+    .cd__toolbar::before { content: ''; position: absolute; top: .38rem; left: calc(50% - 1rem); width: 2rem; height: 3px; border-radius: 2px; background: #767a79; }
+    .cd__close { color: white; border: 1px solid #666a68; border-radius: 50%; }
+    .cd__close:hover { background: #333638; color: white; }
+    .cd__return { font-size: .9rem; font-weight: 600; }
+    .cd__head { justify-items: start; padding: 0 1.15rem 1rem; text-align: start; background: #191b1c; }
+    .cd__icon { display: none; }
+    .cd__title { line-height: 1.25; color: white; text-transform: none; }
+    .cd__lede { color: #dbddda; line-height: 1.45; }
+    .cd__status { justify-content: start; padding: .65rem 1.15rem; }
+    .cd__dot { flex: none; }
+    .cd__actions { padding: .85rem 1rem .5rem; gap: .55rem; }
+    .cd__opt { padding: .55rem .85rem; border-radius: .55rem; }
+    .cd__optname { text-transform: none; }
+    .cd__rating { border: 0; }
+    .cd__foot { padding: .25rem 1rem max(1rem, env(safe-area-inset-bottom)); }
+  }
 
   @media (prefers-reduced-motion: reduce) {
     .fab::before,
@@ -438,21 +495,37 @@ const w =
     statusText.textContent = (open ? dialog.dataset.openText : dialog.dataset.closedText) ?? '';
   }
 
-  function openDialog() {
+  function openDialog(trigger: HTMLElement) {
     if (!dialog || dialog.open) return;
     updateStatus();
+    const parent = trigger.closest<HTMLDialogElement>('[data-ask-wrp][open]');
+    dialog.toggleAttribute('data-nested', Boolean(parent));
+    // Native dialog dismissal restores this control, including on touch browsers.
+    trigger.focus({ preventScroll: true });
     dialog.showModal();
+    // Desktop WebKit can still focus a control inside the older modal.
+    if (parent) parent.inert = true;
+    dialog.addEventListener('close', () => {
+      if (parent) parent.inert = false;
+      if (!parent || parent.open) trigger.focus({ preventScroll: true });
+    }, { once: true });
   }
 
   document.addEventListener('click', (e) => {
-    const t = e.target as Element;
-    if (t.closest('[data-contact-open], [data-contact-modal]')) {
+    const trigger = e.target instanceof Element && e.target.closest<HTMLElement>('[data-contact-open], [data-contact-modal]');
+    if (trigger) {
       e.preventDefault();
-      openDialog();
+      openDialog(trigger);
     }
   });
-  // Click on the backdrop (outside the box) closes, like the live site.
-  dialog?.addEventListener('click', (e) => {
-    if (e.target === dialog) dialog.close();
+  document.addEventListener('wrp:open-contact', e => {
+    if (e.target instanceof HTMLElement) openDialog(e.target);
   });
+  if (dialog && !('closedBy' in HTMLDialogElement.prototype)) {
+    dialog.addEventListener('click', (e) => {
+      if (e.target !== dialog) return;
+      const { top, right, bottom, left } = dialog.getBoundingClientRect();
+      if (e.clientX < left || e.clientX > right || e.clientY < top || e.clientY > bottom) dialog.close();
+    });
+  }
 </script>

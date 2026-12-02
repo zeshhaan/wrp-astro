@@ -1,0 +1,83 @@
+---
+import type { Locale } from '@/i18n/translations';
+interface Props { locale: Locale; recover?: boolean }
+const { locale, recover = false } = Astro.props;
+const ar = locale === 'ar';
+const fieldId = recover ? 'missing-query' : 'site-query';
+---
+<div data-wrp-finder data-recover={recover || undefined}>
+  <form data-page-finder lang={locale}>
+    <label for={fieldId}>{ar ? 'ابحث عن خدمة أو دليل من WRP' : 'Find a WRP service or guide'}</label>
+    <div><input id={fieldId} type="search" maxlength="120" dir="auto" required/><button>{ar ? 'بحث' : 'Search'}</button></div>
+  </form>
+  <p data-search-status role="status"></p>
+  <ul data-page-matches></ul>
+</div>
+<script>
+  import { cleanSearchTerms, missingPageTerms, type PageMatch } from '@/lib/wrp-page-search';
+  function wire(root: HTMLElement) {
+    const form = root.querySelector<HTMLFormElement>('form')!;
+    const box = form.querySelector('input')!;
+    const status = root.querySelector<HTMLElement>('[data-search-status]')!;
+    const list = root.querySelector<HTMLUListElement>('[data-page-matches]')!;
+    const ar = form.lang === 'ar';
+    let active: AbortController | undefined;
+    async function search() {
+      active?.abort();
+      const controller = new AbortController();
+      active = controller;
+      list.replaceChildren();
+      const query = cleanSearchTerms(box.value);
+      if (query.length < 2) { status.textContent = ''; return; }
+      status.textContent = ar ? 'جارٍ البحث…' : 'Finding related pages…';
+      try {
+        const r = await fetch('/api/find-wrp-pages/', { method: 'POST', referrerPolicy:'no-referrer', signal: controller.signal,
+          headers: { 'Content-Type':'application/json' }, body: JSON.stringify({ query, locale: form.lang }) });
+        if (!r.ok) throw Error();
+        const {pages}: {pages: PageMatch[]} = await r.json();
+        if (controller.signal.aborted) return;
+        for (const page of pages) {
+          const link = document.createElement('a');
+          link.href = page.href;
+          if (!root.hasAttribute('data-recover') && page.thumbnail) {
+            const photo = document.createElement('img');
+            photo.src = page.thumbnail;
+            photo.alt = '';
+            photo.width = 64;
+            photo.height = 48;
+            link.append(photo);
+          }
+          const title = document.createElement('span');
+          title.textContent = page.title;
+          link.append(title);
+          const li = document.createElement('li'); li.appendChild(link); list.appendChild(li);
+        }
+        status.textContent = pages.length ? (root.hasAttribute('data-recover') ? (ar ? 'أقرب نتيجة لبحثك' : 'Closest match') : (ar ? 'صفحات ذات صلة' : 'Related pages')) : (ar ? 'جرّب اسم خدمة آخر.' : 'Try another service name.');
+      } catch {
+        if (!controller.signal.aborted) status.textContent = ar ? 'تعذّر البحث الآن.' : 'Search is temporarily unavailable.';
+      }
+    }
+    form.addEventListener('submit', event => { event.preventDefault(); void search(); });
+    if (root.hasAttribute('data-recover')) {
+      box.value = missingPageTerms(new URL(location.href));
+      if (box.value) void search();
+    }
+  }
+  for (const root of document.querySelectorAll<HTMLElement>('[data-wrp-finder]')) wire(root);
+</script>
+
+<style>
+  form, ul { max-width:38rem; } label { display:block; margin-bottom:.5rem; font-weight:650; }
+  form div { display:flex; gap:.5rem; } input { flex:1; min-width:0; color:#18191b; padding:.7rem; background:white; border:1px solid #777; border-radius:.25rem; }
+  button { background:#18191b; color:white; padding:.65rem 1.25rem; border-radius:.25rem; cursor:pointer; }
+  [data-search-status] { margin-top:1rem; } ul :global(a) { display:block; min-height:2.75rem; padding:.65rem 0; border-bottom:1px solid #ccc; text-decoration:underline; text-underline-offset:.2em; }
+  [data-recover] ul { list-style:none; padding:0; margin:.3rem 0 .75rem; }
+  [data-recover] [data-search-status] { margin-bottom:0; font-size:.8rem; }
+  [data-recover] [data-search-status]:empty, [data-recover] ul:empty { display:none; }
+  [data-recover] :global(li) :global(a) { display:flex; gap:.5rem; align-items:center; justify-content:space-between; color:inherit; text-decoration:none; border-color:currentColor; }
+  [data-recover] :global(li:first-child) :global(a) { font-weight:750; font-size:1.17rem; }
+  [data-recover] :global(li) :global(a)::after { content:'→'; }
+  :global(html[dir=rtl]) [data-recover] :global(li) :global(a)::after { content:'←'; }
+  [data-recover] :global(li) :global(a:hover) { text-decoration:underline; }
+  [data-recover] button { background:#bd1921; color:white; border:1px solid #bd1921; font-weight:650; }
+</style>

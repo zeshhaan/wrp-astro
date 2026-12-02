@@ -1,4 +1,5 @@
 ---
+import { contact } from '@/designs/data';
 import { getDisplayCount } from '@/lib/reviews';
 import { getLocale, toLocalNum as _toLocalNum } from '../i18n/utils';
 import { t } from '../i18n/translations';
@@ -11,7 +12,7 @@ interface Props {
 
 const locale = getLocale(Astro.props.locale ?? Astro.currentLocale);
 const {
-  whatsappLink = 'https://dub.sh/wrp-wa',
+  whatsappLink = contact.whatsapp,
   phoneNumber = '+971547173000'
 } = Astro.props;
 const displayCount = getDisplayCount();
@@ -149,7 +150,7 @@ const toLocalNum = (n: string | number) => _toLocalNum(n, locale);
 
       <!-- Call Option -->
       <a
-        href="https://dub.sh/wrp-phone"
+        href={`tel:${phoneNumber}`}
         class="group flex items-center gap-4 w-full p-4 bg-muted hover:bg-muted/80 border border-border text-foreground rounded-lg transition-all duration-300 hover:scale-[1.02] hover:shadow-lg"
       >
         <div class="flex-shrink-0 w-12 h-12 bg-primary/10 border border-primary/20 rounded-full flex items-center justify-center">
