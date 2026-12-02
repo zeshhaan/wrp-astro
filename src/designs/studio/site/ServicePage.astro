@@ -10,7 +10,7 @@
  * from the English page in places (no work gallery, its own quick answer,
  * headings from translations, prices in د.إ): `ar` marks each difference.
  */
-import { getEntry, type CollectionEntry } from 'astro:content';
+import type { CollectionEntry } from 'astro:content';
 import StudioPage from './StudioPage.astro';
 import Breadcrumbs from './Breadcrumbs.astro';
 import PageHero from './sections/PageHero.astro';
@@ -21,9 +21,6 @@ import { getReviewsForService } from '@/lib/reviews';
 import PostCards from './sections/PostCards.astro';
 import ServiceCards from './sections/ServiceCards.astro';
 import LeadForm from './sections/LeadForm.astro';
-import EnquiryReview from '../quote/EnquiryReview.astro';
-import AskWrp from '../ask/AskWrp.astro';
-import { isAskService } from '@/lib/ask-wrp';
 import Faq from './sections/Faq.astro';
 import EndCta from './sections/EndCta.astro';
 import Picture from '../../shared/Picture.astro';
@@ -114,9 +111,6 @@ const words = {
   },
 } as const;
 const w = words.en;
-const askService = heroForm && !isLab && isAskService(slug) ? slug : null;
-const otherService = askService === 'premium-car-wash' ? 'interior-deep-cleaning' : 'premium-car-wash';
-const otherLabel = askService ? (await getEntry('services', (locale === 'ar' ? 'ar/' : '') + otherService))?.data.title : undefined;
 const ar = locale === 'ar';
 const num = (n: string | number) => toLocalNum(n, locale);
 /** A price as each live page writes it: "AED 1,500" or "١٬٥٠٠ د.إ". */
@@ -157,6 +151,7 @@ const quoteHref = heroForm ? '#quote' : studioQuoteHref(locale);
   ogImageAlt={slug === 'vehicle-wrapping' ? mainImageAlt : heroImageAlt}
   locale={locale}
   heroForm={heroForm}
+  reviewService={heroForm ? title : undefined}
   livePath={`${localizeUrl(`/services/${slug}/`, locale)}`}
   preloads={[
     {
@@ -196,7 +191,6 @@ const quoteHref = heroForm ? '#quote' : studioQuoteHref(locale);
       )
     }
   </PageHero>
-  {heroForm && <EnquiryReview services={[{ name: title }]} locale={locale} chatService={otherLabel} />}
 
   <section class="qa st-light" aria-label={quickLabel}>
     <div class="st-wrap">
@@ -204,7 +198,6 @@ const quoteHref = heroForm ? '#quote' : studioQuoteHref(locale);
         <p class="st-eyebrow st-eyebrow--dark">{quickLabel}</p>
         <p class="qa__text">{quickAnswer}</p>
       </div>
-      {askService && otherLabel && <AskWrp service={askService} label={title} otherLabel={otherLabel} locale={locale} />}
     </div>
   </section>
 

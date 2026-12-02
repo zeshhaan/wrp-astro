@@ -1,58 +1,77 @@
 ---
 import type { AskService } from '@/lib/ask-wrp';
 import type { Locale } from '@/i18n/translations';
+import PageFinder from './PageFinder.astro';
+import Icon from '../Icon.astro';
 
-interface Props { service: AskService; label: string; otherLabel: string; locale: Locale }
-const { service, label, otherLabel, locale } = Astro.props;
+interface Props { service: AskService; label: string; otherLabel: string; topic: string; teamLabel: string; locale: Locale }
+const { service, label, otherLabel, topic, teamLabel, locale } = Astro.props;
 const ar = locale === 'ar';
+const title = ar ? 'اسأل WRP' : 'Ask WRP';
 ---
-<details class="ask" data-ask-wrp data-service={service} data-label={label} data-other-label={otherLabel} lang={locale}>
-  <summary>
-    <span class="ask-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 4.5h14a1.5 1.5 0 0 1 1.5 1.5v10a1.5 1.5 0 0 1-1.5 1.5H9L4 21v-3.5h-.5V6A1.5 1.5 0 0 1 5 4.5Z"/><path d="M8 9h8m-8 4h5"/></svg></span>
-    <span>{ar ? 'اسأل WRP' : 'Ask WRP'}</span>
-    <span class="ask-plus" aria-hidden="true"></span>
-  </summary>
+<button type="button" class="ask-launch" data-ask-launch aria-controls="ask-panel" aria-haspopup="dialog">
+  <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 4.5h14a1.5 1.5 0 0 1 1.5 1.5v10a1.5 1.5 0 0 1-1.5 1.5H9L4 21v-3.5h-.5V6A1.5 1.5 0 0 1 5 4.5Z"/><path d="M8 9h8m-8 4h5"/></svg>
+  {title}
+</button>
+<dialog id="ask-panel" class="ask" data-ask-wrp data-service={service} data-label={label}
+  data-other-label={otherLabel} data-topic={topic} data-team={teamLabel} lang={locale} dir={ar ? 'rtl' : 'ltr'} aria-labelledby="ask-title">
+  <header><h2 id="ask-title">{title}</h2><button data-ask-close type="button" aria-label={ar ? 'إغلاق' : 'Close chat'}><Icon name="close" size={22}/></button></header>
   <div class="ask-body">
-    <div class="ask-feed" role="log" aria-live="polite" aria-relevant="additions text" aria-label={ar ? 'المحادثة' : 'Conversation'}></div>
+    <div class="ask-feed" role="log" aria-live="polite" aria-label={ar ? 'المحادثة' : 'Conversation'}></div>
     <form>
-      <label for="ask-question">{ar ? 'سؤالك عن الخدمة' : 'Your service question'}</label>
+      <label for="ask-question">{ar ? 'كيف نساعدك في العناية بسيارتك؟' : 'What would you like to know about your car?'}</label>
       <div class="ask-input">
         <input id="ask-question" dir="auto" maxlength="600" required autocomplete="off"
-          placeholder={ar ? 'اسأل عن الأسعار أو اطلب موعداً…' : 'Ask about pricing or request an appointment…'} />
+          placeholder={ar ? 'اسأل عن خدمة أو سعر…' : 'Ask about a service or price…'} />
         <button type="submit">{ar ? 'اسأل' : 'Ask'}</button>
       </div>
     </form>
     <p class="ask-status" role="status"></p>
     <button class="ask-review" type="button" hidden>{ar ? 'مراجعة طلب الخدمة' : 'Review service enquiry'}</button>
+    <button class="ask-find" type="button">{ar ? 'البحث في الموقع' : 'Find a WRP page'}</button>
+    <button class="ask-team" type="button">{ar ? 'طلب مساعدة من فريق WRP' : 'Ask the studio team'}</button>
   </div>
-</details>
+</dialog>
+<dialog class="finder" data-find-dialog lang={locale} dir={ar ? 'rtl' : 'ltr'} aria-labelledby="find-title">
+  <header><h2 id="find-title">{ar ? 'ابحث في WRP' : 'Search WRP'}</h2><button type="button" data-find-close aria-label={ar ? 'إغلاق' : 'Close search'}><Icon name="close" size={22}/></button></header>
+  <div class="ask-body"><PageFinder locale={locale}/></div>
+</dialog>
 <script>
   import { startChat } from './chat';
-  for (const panel of document.querySelectorAll<HTMLDetailsElement>('[data-ask-wrp]')) startChat(panel);
+  const panel = document.querySelector<HTMLDialogElement>('[data-ask-wrp]');
+  if (panel) {
+    startChat(panel);
+    const finder = document.querySelector<HTMLDialogElement>('[data-find-dialog]')!;
+    const open = () => { if (!finder.open) { finder.showModal(); finder.querySelector('input')?.focus(); } };
+    panel.querySelector('.ask-find')!.addEventListener('click', open);
+    finder.querySelector('[data-find-close]')!.addEventListener('click', () => finder.close());
+    document.addEventListener('keydown', event => {
+      if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === 'k' &&
+        !document.querySelector('[data-enquiry-review][open]')) { event.preventDefault(); open(); }
+    });
+  }
 </script>
 <style>
-  .ask { margin-block-start: 1rem; background: white; color: #181818; border: 1px solid #d9d6d1; border-radius: .45rem; }
-  summary { display: flex; align-items: center; gap: .8rem; min-height: 3.75rem; padding: .7rem clamp(1rem, 3vw, 2rem); cursor: pointer; list-style: none; font: 650 1.15rem/1.3 var(--st-head-font, inherit); }
-  summary::-webkit-details-marker { display: none; }
-  .ask-icon { color: var(--st-accent-deep, #a21c24); display: grid; }
-  .ask-plus { width: 1rem; height: 1rem; position: relative; margin-inline-start: auto; }
-  .ask-plus::before,.ask-plus::after { content: ''; position: absolute; background: currentColor; width: 100%; height: 1.5px; top: 50%; }
-  .ask-plus::after { transform: rotate(90deg); }
-  [open] .ask-plus::after { display: none; }
-  .ask-body { padding: 0 clamp(1rem, 3vw, 2rem) 1.25rem; }
-  .ask-feed { max-height: 22rem; overflow: auto; overscroll-behavior: contain; }
-  .ask-feed :global(p) { white-space: pre-line; overflow-wrap: anywhere; line-height: 1.55; margin: .5rem 0; max-width: 76ch; }
-  .ask-feed :global(.ask-user) { background: #f3f2ee; border-radius: .5rem; padding: .55rem .85rem; width: fit-content; margin-inline-start: auto; }
-  .ask-feed :global(ul) { padding-inline-start: 1.3rem; list-style: disc; margin-block: .5rem; }
-  form { margin-top: .65rem; }
-  label { display: block; margin-block-end: .4rem; font-weight: 600; font-size: .9rem; }
-  .ask-input { display: flex; gap: .5rem; }
-  input { min-width: 0; flex: 1; padding: .65rem .8rem; border: 1px solid #86837c; border-radius: .25rem; font: inherit; }
-  button { min-height: 2.75rem; cursor: pointer; font: inherit; }
-  button[type=submit] { background: #171717; color: white; border-radius: .25rem; padding: .5rem 1.15rem; font-weight: 650; }
-  button:disabled { opacity: .6; cursor: wait; }
-  .ask-status { font-size: .9rem; margin-top: .5rem; }
-  .ask-status:empty { display: none; }
-  .ask-review { text-decoration: underline; text-underline-offset: .2em; }
-  :focus-visible { outline: 2px solid #1169a2; outline-offset: 3px; }
+  .ask-launch { position: fixed; inset-inline-start: max(1rem,env(safe-area-inset-left)); inset-block-end: max(1rem,env(safe-area-inset-bottom)); z-index:40; display:flex; align-items:center; gap:.6rem; height:3.5rem; padding:0 1.1rem; border:1px solid #777; border-radius:2rem; background:#18191b; color:white; font:650 .93rem/1 var(--st-body-font, sans-serif); box-shadow:0 3px 18px #0003; cursor:pointer; }
+  .ask { position:fixed; inset:auto; inset-inline-start:max(1rem,env(safe-area-inset-left)); inset-block-end:max(1rem,env(safe-area-inset-bottom)); padding:0; margin:0; max-width:calc(100vw - 2rem); width:25rem; max-height:calc(100dvh - 2rem); overflow:auto; border:1px solid #bdbdbd; border-radius:.8rem; box-shadow:0 10px 50px #0004; background:#fff; color:#17181a; }
+  .finder { position:fixed; inset:0; margin:auto; padding:0; width:min(36rem,calc(100vw - 2rem)); max-height:80dvh; border:1px solid #888; border-radius:.65rem; color:#17181a; background:white; }
+  .finder::backdrop, .ask::backdrop { background:#1011144d; }
+  header { display:flex; align-items:center; justify-content:space-between; padding:.9rem 1.1rem; color:#fff; background:#18191b; }
+  h2 { margin:0; font:600 1.65rem/1.2 var(--st-head-font,sans-serif); }
+  header button { display:grid; place-items:center; width:2.75rem; color:inherit; }
+  .ask-body { padding:1rem 1.15rem; }
+  .ask-feed { max-height:min(40dvh,22rem); overflow:auto; overscroll-behavior:contain; }
+  .ask-feed :global(p) { white-space:pre-line; overflow-wrap:anywhere; line-height:1.55; margin:.5rem 0; }
+  .ask-feed :global(.ask-user) { background:#f3f2ee; border-radius:.5rem; padding:.55rem .85rem; width:fit-content; margin-inline-start:auto; }
+  .ask-feed :global(ul) { padding-inline-start:1.2rem; list-style:disc; margin-block:.55rem; }
+  label { display:block; margin-block:.35rem .65rem; font-weight:600; }
+  .ask-input { display:flex; gap:.5rem; }
+  input { min-width:0; flex:1; padding:.65rem; border:1px solid #858585; border-radius:.3rem; font:inherit; }
+  button { min-height:2.75rem; cursor:pointer; font:inherit; }
+  button[type=submit] { background:#171717; color:white; border-radius:.3rem; padding:.5rem .95rem; }
+  button:disabled { opacity:.6; }
+  .ask-status { font-size:.9rem; margin-top:.5rem; }
+  .ask-status:empty { display:none; }
+  .ask-review,.ask-team,.ask-find { margin-inline-end:1rem; text-decoration:underline; text-underline-offset:.2em; }
+  :focus-visible { outline:2px solid #326599; outline-offset:3px; }
 </style>

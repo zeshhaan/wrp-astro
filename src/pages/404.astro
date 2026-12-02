@@ -1,0 +1,27 @@
+---
+import PageFinder from '@/designs/studio/ask/PageFinder.astro';
+import StudioPage from '@/designs/studio/site/StudioPage.astro';
+export const prerender = false;
+Astro.response.status = 404;
+Astro.response.headers.set('Cache-Control','no-store');
+Astro.response.headers.set('Referrer-Policy','no-referrer');
+const ar = Astro.originPathname.startsWith('/ar/') || Astro.url.pathname.startsWith('/ar/');
+const locale = ar ? 'ar' : 'en';
+const prefix = ar ? '/ar' : '';
+const heading = ar ? 'تعذّر العثور على الصفحة' : 'Page not found';
+---
+<StudioPage title={heading + ' | WRP'} description={heading} locale={locale} livePath={prefix + '/404/'} noindex>
+  <section class="lost"><div class="st-wrap">
+    <p class="code">404</p>
+    <h1>{heading}</h1>
+    <PageFinder locale={locale} recover />
+    <a class="home" href={prefix + '/'}>{ar ? 'العودة إلى الرئيسية' : 'Back to WRP home'}</a>
+  </div></section>
+</StudioPage>
+
+<style>
+  .lost { padding:clamp(5rem,12vw,9rem) 0; background:#f4f1eb; color:#17181a; min-height:65vh; }
+  .code { margin:0 0 .5rem; letter-spacing:.12em; font-weight:bold; }
+  h1 { font:650 clamp(2.7rem,7vw,6rem)/1.05 var(--st-head-font); margin:0 0 2rem; }
+  .home { display:inline-block; margin-top:1.6rem; text-decoration:underline; }
+</style>

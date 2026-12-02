@@ -4,12 +4,14 @@ import { env } from 'cloudflare:workers';
 import { buildCatalog } from '@/designs/studio/quote/catalog';
 import { bodyForModel } from '@/designs/studio/quote/models';
 import { bodyTypes } from '@/designs/studio/quote/panels';
+import { catalogueReply, vehicleQuestions } from '@/lib/ask-wrp-fallback';
 import { askServices, washReviewNotes, type AskReply } from '@/lib/ask-wrp';
 
 const message = z.object({ role: z.enum(['user', 'assistant']), content: z.string().trim().min(1).max(1600) });
 const input = z.object({
   locale: z.enum(['en', 'ar']),
   service: z.enum(askServices),
+  topic: z.string().regex(/^[a-z-]{0,80}$/).optional(),
   messages: z.array(message).min(1).max(9),
 });
 const priceKeys = ['level1', 'level2', 'level3', 'interior'] as const;
@@ -39,7 +41,7 @@ export const POST: APIRoute = async ({ request, url }) => {
   let parsed;
   try { parsed = input.safeParse(JSON.parse(raw)); } catch { return json({}, 400); }
   if (!parsed.success) return json({}, 400);
-  const { service, locale, messages } = parsed.data;
+  const { service, locale, topic, messages } = parsed.data;
   if (messages.at(-1)?.role !== 'user' || messages.some((m, i) => m.role !== (i % 2 ? 'assistant' : 'user'))) return json({}, 400);
 
   try {
@@ -48,19 +50,28 @@ export const POST: APIRoute = async ({ request, url }) => {
     const ar = locale === 'ar';
     const instruction = [
       'You are Ask WRP on a WRP Detailing Studio service page. Use WRP sources. Reply briefly in ' + (ar ? 'Arabic.' : 'English.'),
-      'Current page: ' + service + '. Scope: premium car wash and interior deep cleaning. For unrelated requests direct the customer to WRP.',
+      'Answer about WRP services and projects from its indexed pages. Current page: ' + (topic || 'studio website') + '. Automated booking drafts support wash and interior cleaning only. For other services, inspections, damage assessment or live availability, offer the Ask the studio team button. Set review false for those requests. Never promise an appointment.',
       'Return ONLY a JSON object like {"answer":"short plain-text reply","prices":[],"review":false,"service":"' + service + '","vehicle":"","notes":""}. No markdown, URLs or text outside JSON.',
       'prices contains only string IDs. Example for a Level 2 and interior price comparison: ["level2","interior"]. No objects or amounts. Allowed IDs: level1, level2, level3, interior. For a general wash price question include all three levels. The app prints official prices; do not write amounts in answer. Patrol is an SUV.',
       'Set review true when the customer asks to book, wants a quote, accepts a previous offer to prepare an enquiry, or provides a vehicle after being asked for it for an enquiry. A pricing question, hypothetical, or refusal is not booking intent. Never say anything was sent or booked. Only WRP confirms availability.',
       'Set service to premium-car-wash or interior-deep-cleaning based on the customer’s choice. When unspecified use the current page. If choosing between both is necessary, ask which and set review false.',
       'vehicle must be the most recent vehicle the customer supplied, copied verbatim in its original language. Use an empty string if unknown. notes may be one short exact phrase copied from the customer about package or time; otherwise use an empty string. Never request contact details in chat.',
     ].join('\n');
-    const result = await env.WRP_SEARCH.chatCompletions({
-      messages: [{ role: 'system', content: instruction }, ...messages],
-      ai_search_options: { cache: { enabled: false } },
+    const local = catalogueReply(messages, service, locale);
+    async function search() {
+      const result = await env.WRP_SEARCH.chatCompletions({
+        messages: [{ role: 'system', content: instruction }, ...messages],
+        ai_search_options: { cache: { enabled: false } },
+      });
+      const content = result.choices[0]?.message.content?.trim() ?? '';
+      return decision.parse(JSON.parse(content.replace(/^\x60\x60\x60(?:json)?\s*/i, '').replace(/\s*\x60\x60\x60$/, '')));
+    }
+    // Direct booking is a form action. AI Search handles questions, with catalogue
+    // prices still available if the upstream service is temporarily unavailable.
+    const data = local?.review ? local : await search().catch(error => {
+      if (local) return local;
+      throw error;
     });
-    const content = result.choices[0]?.message.content?.trim() ?? '';
-    const data = decision.parse(JSON.parse(content.replace(/^\x60\x60\x60(?:json)?\s*/i, '').replace(/\s*\x60\x60\x60$/, '')));
     const userText = messages.filter(m => m.role === 'user').map(m => m.content.toLowerCase());
     const quoted = (s: string) => userText.some(t => t.includes(s.trim().toLowerCase())) ? s.trim() : '';
     const vehicle = quoted(data.vehicle);
@@ -95,7 +106,7 @@ export const POST: APIRoute = async ({ request, url }) => {
         ? (ar ? 'هذه الأسعار من قائمة WRP.' : 'Here are the prices from WRP’s service catalogue.')
         : (ar ? 'يمكن للاستوديو تأكيد السعر عند مراجعة طلبك.' : 'The studio can confirm the price when it reviews your enquiry.');
     }
-    const vehicleQuestion = ar ? 'ما نوع سيارتك وطرازها لنضيفهما إلى الطلب؟' : 'What make and model should I put on your enquiry?';
+    const vehicleQuestion = vehicleQuestions[locale];
     if (data.review) {
       answer = vehicle
         ? (ar ? 'طلبك جاهز للمراجعة.' : 'Your enquiry is ready to review.')
