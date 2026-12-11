@@ -1,4 +1,5 @@
 ---
+import { contact } from '@/designs/data';
 import { getBusiness, getSchemaReviews, type Review } from '@/lib/reviews';
 import { getBaseSlug, getLocalizedServices } from '@/i18n/content';
 import { getLocale, localizeUrl } from '../i18n/utils';
@@ -103,8 +104,8 @@ const localBusinessSchema = {
   },
   availableLanguage: ['English', 'Arabic'],
   sameAs: [
-    'https://dub.sh/wrp_ig',
-    'https://dub.sh/wrp-map',
+    contact.instagram,
+    contact.mapsUrl,
     'https://ggl.link/wrp-review',
   ],
   aggregateRating: {

@@ -28,6 +28,10 @@ import TallyPopup from '@/components/TallyPopup.astro';
 import HeaderStorefront from '../headers/HeaderStorefront.astro';
 import { getHeaderNav } from '../headers/nav';
 import Footer from '../Footer.astro';
+import AskWrp from '../ask/AskWrp.astro';
+import EnquiryReview from '../quote/EnquiryReview.astro';
+import { getLocalizedServices, getBaseSlug } from '@/i18n/content';
+import { askServices } from '@/lib/ask-wrp';
 import FloatingContact from '../FloatingContact.astro';
 import { getDir, getOgLocale, getAlternateUrl } from '@/i18n/utils';
 import type { Locale } from '@/i18n/translations';
@@ -44,6 +48,7 @@ interface Props {
   ogImage?: string;
   ogImageAlt?: string;
   noindex?: boolean;
+  alternateHref?: string;
   ogType?: 'website' | 'article';
   publishedTime?: string | Date;
   modifiedTime?: string | Date;
@@ -57,6 +62,7 @@ interface Props {
    * for the form the visitor is already looking at.
    */
   heroForm?: boolean;
+  reviewService?: string;
   /** The live URL this page stands for, when its lab path is not simply the live path under the prefix. */
   livePath?: string;
   /** Render as a Design Lab preview (noindex, no analytics, links kept in the lab) whatever the URL, e.g. the homepage on a Worker Preview. */
@@ -86,6 +92,7 @@ const {
   publisher = 'WRP Detailing Solutions',
   preloads = [],
   heroForm = false,
+  reviewService,
   livePath: livePathProp,
   lab: labProp = false,
   app = false,
@@ -96,6 +103,13 @@ const isLab = labProp || isLabPath(Astro.url.pathname);
 const livePath = livePathProp ?? (isLab ? Astro.url.pathname.slice(labPrefix.length) : Astro.url.pathname);
 const lab = (href: string) => (isLab ? toLab(href) : href);
 
+const showAssistant = !app && !isLab;
+const entries = showAssistant ? await getLocalizedServices(locale) : [];
+const serviceNames = new Map(entries.map(entry => [getBaseSlug(entry.id), entry.data.title]));
+const general = locale === 'ar' ? 'استشارة من الاستوديو' : 'Studio advice';
+const slug = livePath.match(/\/services\/([^/]+)/)?.[1];
+const service = slug === askServices[1] ? askServices[1] : askServices[0];
+const otherService = service === askServices[0] ? askServices[1] : askServices[0];
 const dir = getDir(locale);
 const isArabic = locale === 'ar';
 const ogLocale = getOgLocale(locale);
@@ -167,7 +181,7 @@ const labNav = isLab
       pages: nav.pages.map((p) => ({ ...p, href: lab(p.href) })),
     }
   : nav;
-const altHref = lab(alternatePath);
+const altHref = Astro.props.alternateHref ?? lab(alternatePath);
 ---
 
 <!doctype html>
@@ -243,6 +257,12 @@ const altHref = lab(alternatePath);
     }
     <Footer home={lab('/')} serviceHref={lab} locale={locale} altHref={altHref} />
     {!app && <FloatingContact locale={locale} />}
+    {showAssistant && <>
+      <AskWrp locale={locale} service={service} label={serviceNames.get(service)!}
+        otherLabel={serviceNames.get(otherService)!} topic={slug ?? ''} teamLabel={reviewService ?? general} />
+      <EnquiryReview services={[{ name: reviewService ?? general }]} locale={locale} localOnly={!reviewService}
+        chatServices={[general, ...serviceNames.values()].filter(name => name !== (reviewService ?? general))} />
+    </>}
     <TallyPopup enabled={!isLab && !app && !livePath.includes('/contact-us')} />
     {
       heroForm && (

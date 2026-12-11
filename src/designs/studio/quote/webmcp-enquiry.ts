@@ -146,7 +146,7 @@ export function registerEnquiry(dialog: HTMLDialogElement) {
     void execute({ service: label, vehicle, notes }, {}, 'ask_wrp');
   });
 
-  if (!context?.registerTool) return;
+  if (dialog.hasAttribute('data-local-only') || !context?.registerTool) return;
   const registration = context.registerTool({
     name: 'request_service_quote',
     title: t('Request a WRP service quote', 'طلب عرض سعر من WRP'),

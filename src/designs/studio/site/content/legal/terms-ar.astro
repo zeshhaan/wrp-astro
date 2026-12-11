@@ -1,4 +1,5 @@
 ---
+import { contact } from '@/designs/data';
 /**
  * Body of the live ar/terms.astro (everything after its <h1>), word for word,
  * for the Studio legal page. Copied 2026-10-26; only the Tailwind classes are
@@ -135,9 +136,9 @@ const { link = (href: string) => href } = Astro.props;
   <div>
     <h3>معلومات التواصل:</h3>
     <ul>
-      <li><strong>الهاتف:</strong> <a href="https://dub.sh/wrp-phone">+971 54 717 3000</a></li>
-      <li><strong>البريد الإلكتروني:</strong> <a href="https://dub.sh/wrp-email">info@wrpdetailing.ae</a></li>
-      <li><strong>العنوان:</strong> القصيص الصناعية 1، دبي، الإمارات العربية المتحدة - <a href="https://dub.sh/wrp-map" target="_blank" rel="noopener">عرض على الخرائط</a></li>
+      <li><strong>الهاتف:</strong> <a href={contact.phoneHref}>+971 54 717 3000</a></li>
+      <li><strong>البريد الإلكتروني:</strong> <a href={contact.emailHref}>info@wrpdetailing.ae</a></li>
+      <li><strong>العنوان:</strong> القصيص الصناعية 1، دبي، الإمارات العربية المتحدة - <a href={contact.mapsUrl} target="_blank" rel="noopener">عرض على الخرائط</a></li>
       <li><strong>ساعات العمل:</strong> السبت - الخميس: ٩:٠٠ ص - ٩:٣٠ م | الجمعة: مغلق</li>
     </ul>
   </div>

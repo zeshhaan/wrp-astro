@@ -1,8 +1,10 @@
 ---
 import { GTM_ID, ANALYTICS_HOSTNAMES, TALLY_FORM_ID } from '../consts';
+import { contact } from '@/designs/data';
+const WRP_MAP = contact.mapsUrl;
 ---
 
-<script is:inline define:vars={{ GTM_ID, ANALYTICS_HOSTNAMES, TALLY_FORM_ID }}>
+<script is:inline define:vars={{ GTM_ID, ANALYTICS_HOSTNAMES, TALLY_FORM_ID, WRP_MAP }}>
   (() => {
     if (!/^GTM-[A-Z0-9]+$/.test(GTM_ID) ||
         !ANALYTICS_HOSTNAMES.includes(window.location.hostname) ||
@@ -19,18 +21,26 @@ import { GTM_ID, ANALYTICS_HOSTNAMES, TALLY_FORM_ID } from '../consts';
     script.src = 'https://www.googletagmanager.com/gtm.js?id=' + GTM_ID;
     document.head.appendChild(script);
 
-    // A contact click is intent, not a completed enquiry or booking.
+    // Run after form validation so blocked WhatsApp handoffs are skipped.
     document.addEventListener('click', (event) => {
+      if (event.defaultPrevented) return;
       const link = event.target?.closest?.('a[href]');
       if (!link) return;
       const url = new URL(link.href);
-      const shortLink = url.hostname === 'dub.sh' ? url.pathname : '';
-      if (url.protocol === 'tel:' || shortLink === '/wrp-phone') {
+      if (url.protocol === 'tel:') {
         track('phone_click', 'phone');
-      } else if (url.hostname === 'wa.me' || shortLink === '/wrp-wa') {
+      } else if (url.hostname === 'wa.me') {
         track('whatsapp_click', 'whatsapp');
+      } else if (url.protocol === 'mailto:' && url.pathname === 'info@wrpdetailing.ae') {
+        track('email_click', 'email');
+      } else if (url.hostname === 'www.instagram.com' && url.pathname.replace(/\/$/, '') === '/wrp_ae') {
+        track('instagram_click', 'instagram');
+      } else if (url.href === WRP_MAP) {
+        track('maps_click', 'maps');
       }
-    }, true);
+    });
+
+    document.addEventListener('wrp:chat-open', () => track('ask_wrp_open', 'chat_button'));
 
     // Emitted only after the contact API confirms success. No form values sent.
     document.addEventListener('wrp:lead', (event) => {

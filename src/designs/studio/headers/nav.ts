@@ -124,8 +124,8 @@ export async function getHeaderNav(locale: Locale) {
     home: localizeUrl('/', locale),
     langLabel: isArabic ? t(locale, 'lang.switchToEnglish') : t(locale, 'lang.switchToArabic'),
     // Same tracked short links as the live trust bar.
-    phone: { display: num('+971 54 717 3000'), href: 'https://dub.sh/wrp-phone' },
-    maps: { label: t(locale, 'home.contact.address1'), href: 'https://dub.sh/wrp-map' },
+    phone: { display: num('+971 54 717 3000'), href: contact.phoneHref },
+    maps: { label: t(locale, 'home.contact.address1'), href: contact.mapsUrl },
     hours: isArabic ? contact.hoursAr : contact.hours,
     schedule: contact.schedule,
     rating: { value: num(proof.rating), count: num(proof.reviewCountDisplay), href: localizeUrl(proof.reviewsUrl, locale) },

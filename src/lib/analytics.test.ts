@@ -3,7 +3,7 @@ import { readFileSync } from 'node:fs';
 import { runInNewContext } from 'node:vm';
 
 const analyticsSource = readFileSync(new URL('../components/Analytics.astro', import.meta.url), 'utf8')
-  .split('<script is:inline define:vars={{ GTM_ID, ANALYTICS_HOSTNAMES, TALLY_FORM_ID }}>')[1]
+  .split('<script is:inline define:vars={{ GTM_ID, ANALYTICS_HOSTNAMES, TALLY_FORM_ID, WRP_MAP }}>')[1]
   .split('</script>')[0];
 
 type Listener = (event: unknown) => void;
@@ -16,6 +16,7 @@ function analytics(hostname = 'wrpdetailing.ae') {
     GTM_ID: 'GTM-TEST',
     ANALYTICS_HOSTNAMES: ['wrpdetailing.ae', 'www.wrpdetailing.ae'],
     TALLY_FORM_ID: 'test-form',
+    WRP_MAP: 'https://www.google.com/maps?cid=123',
     URL,
     window: { location: { hostname }, dataLayer, addEventListener: (type: string, listener: Listener) => messages.set(type, listener) },
     document: {
@@ -29,7 +30,11 @@ function analytics(hostname = 'wrpdetailing.ae') {
     context, scripts, dataLayer,
     lead: (detail: unknown) => events.get('wrp:lead')?.({ detail }),
     message: (origin: string, data: unknown) => messages.get('message')?.({ origin, data }),
-    click: (href: string) => events.get('click')?.({ target: { closest: () => ({ href }) } }),
+    click: (href: string, defaultPrevented = false) => events.get('click')?.({
+      defaultPrevented,
+      target: { closest: () => ({ href }) },
+    }),
+    openChat: () => events.get('wrp:chat-open')?.({}),
     leads: () => dataLayer.filter((event) => event.event === 'generate_lead'),
   };
 }
@@ -69,10 +74,28 @@ describe('analytics event boundary', () => {
     ]);
   });
 
+  test('reports direct destinations and the chat launcher as separate intents', () => {
+    const a = analytics();
+    a.click('mailto:info@wrpdetailing.ae?subject=private');
+    a.click('https://www.instagram.com/wrp_ae/');
+    a.click('https://www.google.com/maps?cid=123');
+    a.click('https://wa.me/971547173000?text=private', true);
+    a.click('https://www.instagram.com/another-account/');
+    a.click('mailto:someone@example.test');
+    a.openChat();
+    expect(a.dataLayer.slice(1)).toEqual([
+      { event: 'email_click', method: 'email', form_id: null },
+      { event: 'instagram_click', method: 'instagram', form_id: null },
+      { event: 'maps_click', method: 'maps', form_id: null },
+      { event: 'ask_wrp_open', method: 'chat_button', form_id: null },
+    ]);
+  });
+
   test('does not load GTM or install event listeners on previews or localhost', () => {
     for (const hostname of ['studio-preview.workers.dev', 'localhost', 'wrpdetailing.ae.outside.example']) {
       const a = analytics(hostname);
       a.lead({ form: 'hero' });
+      a.openChat();
       expect(a.scripts).toHaveLength(0);
       expect(a.dataLayer).toHaveLength(0);
     }

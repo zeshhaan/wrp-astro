@@ -9,8 +9,13 @@ into the studio without leaving a linked enquiry or booking record.
 
 | Event | Trigger | method | form_id |
 | --- | --- | --- | --- |
-| phone_click | Telephone or WRP phone short-link click | phone | unset |
-| whatsapp_click | WhatsApp or WRP WhatsApp short-link click | whatsapp | unset |
+| phone_click | Dial link activated | phone | unset |
+| whatsapp_click | WhatsApp link activated after any form validation | whatsapp | unset |
+| email_click | WRP email link activated | email | unset |
+| maps_click | WRP Google Maps listing link activated | maps | unset |
+| instagram_click | WRP Instagram profile link activated | instagram | unset |
+| ask_wrp_open | Ask WRP launcher opens the chat panel | chat_button | unset |
+| generate_lead | Saved enquiry from the Ask WRP review form | contact_form | ask_wrp |
 | generate_lead | Saved Studio hero action response | contact_form | hero |
 | generate_lead | Successful existing homepage contact API response | contact_form | homepage |
 | generate_lead | Successful existing or Studio contact-page API response | contact_form | contact_page |
@@ -19,7 +24,7 @@ into the studio without leaving a linked enquiry or booking record.
 | generate_lead | WRP Tally form submission from tally.so | tally_popup | tally_popup |
 
 Only event, method and the allowlisted form_id are pushed. Native `wrp:lead`
-events must specify one of `hero`, `homepage`, `contact_page`, `configurator` or `webmcp`
+events must specify one of `hero`, `homepage`, `contact_page`, `configurator` `webmcp` or `ask_wrp`
 in `detail.form`; unknown values are ignored. Tally always uses the literal
 `tally_popup` after verifying the message origin and configured form ID. Do not
 send names, phone numbers, email, messages, Tally answers or prefilled WhatsApp
@@ -44,46 +49,74 @@ map GA4's automatic `form_submit` to `generate_lead`, as that can double-count a
 include rejected forms. Browser events are not an exactly-once lead ledger;
 repeated Tally messages or subsequent accepted submissions may count separately.
 
-## Required form breakdown setup
+## Reporting configuration verified December 2, 2026
 
-The source emits form_id, but a dataLayer push alone does not forward it to GA4.
-Before relying on the form breakdown:
+WRP has one web stream, ID `15730942506`, measurement ID `G-DJ561RSC78`.
+It uses UAE time and AED. GTM container `GTM-WCQ2VMWM` version 4 runs the
+Google tag on initialization. One GA4 event tag forwards the seven event names
+in the table with event name, method and form ID. The event-scoped dimensions
+**Enquiry method** and **WRP form** are registered. The site's hostname allowlist
+keeps local and Workers preview tests out of the property.
 
-1. Create a GTM Data Layer Variable named `DLV - form_id` using data-layer key
-   `form_id` (version 2, no default value).
-2. Add event parameter `form_id` = `{{DLV - form_id}}` to the existing WRP GA4
-   event tag. Keep `method` and its existing event trigger unchanged; do not
-   create a second conversion tag.
-3. Register an event-scoped GA4 custom dimension such as **WRP form** with event
-   parameter `form_id`, then use it to break down `generate_lead` reports.
-4. Verify the five allowed values, no value on phone/WhatsApp events, and no
-   events for rejected or demo submissions in GTM Preview and GA4 DebugView.
+Automatic measurement includes page views, scrolling, outbound clicks, site
+search, video engagement, downloads and form interactions. Use the named
+contact events for counts. Adding the automatic outbound `click` would count
+some interactions twice. The web stream redacts email and the `text` URL
+parameter, including on `link_url`, so WhatsApp prefill values are redacted.
+Chat open contains no customer-entered fields. A keyboard search, a launcher
+appearing on scroll and moving between chat views do not increment it.
 
-Treat the dashboard setup as separate from a source deployment. Existing
-historical events cannot acquire this new parameter retroactively. Operational
-first/latest-source attribution remains in the lead record and is not copied
-into the GA4 payload.
+### Monthly owner report
 
-## Live configuration
+The existing **WRP owner monthly performance** PDF is scheduled monthly for
+two recipients through October 4, 2027. Use these breakdowns when preparing
+the owner's commentary or exploring a change in results. With an authenticated
+read-only `gog` account, run `node scripts/ga4-monthly-report.mjs YYYY-MM` to
+generate the monthly Markdown tables. Set `GOG_ACCOUNT` if several Google
+accounts are configured.
 
-1. Google Analytics property `wrpdetailing.ae` uses web stream ID `15730942506`
-   and measurement ID `G-DJ561RSC78`.
-2. GTM container `GTM-WCQ2VMWM` loads the Google tag on Initialization - All
-   Pages. Its GA4 event tag uses the Event variable, the `DLV - method` data
-   layer variable, and custom-event trigger
-   `^(phone_click|whatsapp_click|generate_lead)$`.
-3. GA4 enhanced measurement owns initial and browser-history page views for
-   Astro's ClientRouter. Do not add a separate GTM History Change page-view tag;
-   overlapping strategies produce duplicate page views.
-4. Clarity already loads in BaseLayout. Do not also install it in GTM. Moving it
-   is optional and needs a coordinated removal of the current loader.
-5. Check the site's privacy/consent configuration against the tags you enable.
-   No consent-management implementation is included in this change.
-6. After a production deployment, verify initial and browser-history page views,
-   phone/WhatsApp clicks, accepted and rejected contact forms, and Tally
-   submission in GTM Preview and GA4 DebugView. A dataLayer push alone does not
-   prove GA4 received anything. Localhost and Workers preview URLs deliberately
-   do not send analytics. Never broaden the committed hostname list.
+| Question | GA4 dimensions / metrics |
+| --- | --- |
+| Which sources brought leads? | Traffic acquisition, Session default channel group or Session source / medium, Sessions, Key events filtered to generate_lead |
+| Which service pages led to enquiries? | Event name = generate_lead, Page path for the action, Landing page for the session entry, WRP form, Event count |
+| Which contact channels did visitors choose? | Filter Events to phone_click, whatsapp_click, email_click, maps_click and instagram_click. Report each event count and total users separately. |
+| Does Ask WRP assist enquiries? | Explore a same-session sequence from ask_wrp_open to generate_lead with WRP form = ask_wrp. Use page paths starting /ar/ for Arabic pages and other site paths for English. Begin the comparison when the site feature goes live. |
+| Which enquiries became bookings? | Use the confirmed outcomes in the studio's lead records. |
+
+Event and user data retention are both fourteen months. Event retention was
+increased from two months on December 2, 2026.
+
+The **Internal Traffic** filter is in **Testing** and matches
+`traffic_type=internal`. On December 2, 2026, an exact IPv4 rule was added
+for the website operator's connection. The studio Wi-Fi address is still
+unconfirmed. The filter continues to include matching events in reports
+while tagging them for comparison. From September 1 through December 1,
+all 6,000 events on the WRP stream had `(not set)` for **Test data filter name**.
+
+A production page view from the matching connection on December 2 used
+`/privacy/?wrp_ga_check=20261202-1704`. The GA4 endpoint accepted it.
+To verify classification after processing, look up its **Page path + query string** and **Test data filter name**. The expected label is **Internal Traffic**. A visit from a different network serves as a control. Keep the
+filter in Testing during verification.
+
+The WRP Clarity project has an IPv4 exclusion for the operator's connection.
+Direct visits and reloads do not create Google Search Console or Bing search
+clicks. A click from a search result can count. Neither webmaster tool
+documents a visitor-IP filter for its search performance report.
+
+Search Console and Google Business Profile are linked. Google Ads
+and BigQuery are unlinked. Reporting identity is Blended, the primary channel
+group is Google's Default Channel Group. Attribution is data-driven across paid
+and organic channels, with 30 days for acquisition and 90 days for other key
+events. Google signals collection is off,
+and Analytics showed inactive behavioral and advertising consent signals.
+Only `generate_lead` recorded key events in the November baseline. The
+configured `qualify_lead`, `close_convert_lead` and `purchase` key events
+showed no stream data in the preceding 28 days.
+
+Use one page-view implementation across navigation. Keep the existing Clarity
+loader in the site. After a production rollout, verify that real launcher
+opens appear in Events and that confirmed Ask WRP leads have the expected
+form breakdown. Event parameters apply from collection onward.
 
 ## Google Business Profile and bookings
 
@@ -98,8 +131,7 @@ cookie or source guessing is needed for GA4 source-to-enquiry reports. Do not
 push the preserved operational fields back into GA4 as campaign parameters;
 that can replace Analytics' own source classification.
 
-Link WRP's Business Profile under GA4 Admin > Product links > Google Business
-Profile links to see aggregate profile metrics. A call count is a call-button
+WRP's linked Google Business Profile supplies aggregate profile metrics. A call count is a call-button
 click, and a directions request is not proof of a visit. Bookings in GBP require
 a supported booking provider; adding GA4 does not create a booking integration.
 
@@ -158,6 +190,8 @@ separate framework upgrade rather than a dependency of attribution preservation.
 
 ## References
 
+- [GA4 data redaction and supported URL fields](https://support.google.com/analytics/answer/13544947)
+- [GA4 retention and aggregate reports](https://support.google.com/analytics/answer/7667196)
 - [Campaign URL parameters](https://support.google.com/analytics/answer/10917952)
 - [Business Profile in GA4](https://support.google.com/analytics/answer/16930347)
 - [Business Profile performance metric definitions](https://support.google.com/business/answer/9918094)
