@@ -1,5 +1,6 @@
 import type { APIRoute } from 'astro';
 import { env } from 'cloudflare:workers';
+import { readBoundedBody } from '@/lib/request-body';
 import {
   leadOutcomeSigningSecretIsValid,
   recordLeadOutcome,
@@ -42,7 +43,9 @@ export const POST: APIRoute = async ({ request }) => {
 
   let token: string | null = null;
   try {
-    token = (await request.formData()).get('token')?.toString() ?? null;
+    const body = await readBoundedBody(request, 4096);
+    if (!body) return page('Request rejected', 'The submitted action was too large.', 413);
+    token = (await body.formData()).get('token')?.toString() ?? null;
   } catch {
     return page('Request rejected', 'The submitted action was not valid.', 400);
   }

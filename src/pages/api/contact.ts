@@ -1,6 +1,7 @@
 import type { APIRoute } from 'astro';
 import { env } from 'cloudflare:workers';
 import { parseLeadAttribution, serializeLeadAttribution } from '@/lib/attribution';
+import { readBoundedBody } from '@/lib/request-body';
 import { saveContactWithNotifications } from '@/lib/contact-notification-recovery';
 import { processContactNotifications } from '@/lib/contact-notification-email';
 import { contactToCrmLead, crmBinding, handOffLeads } from '@/lib/crm-handoff';
@@ -9,7 +10,9 @@ export const POST: APIRoute = async ({ request, locals }) => {
   let locale = 'en';
 
   try {
-    const formData = await request.formData();
+    const body = await readBoundedBody(request, 128 * 1024);
+    if (!body) return Response.json({ success: false, error: 'Form submission is too large' }, { status: 413 });
+    const formData = await body.formData();
     const name = formData.get('name')?.toString();
     const email = formData.get('email')?.toString();
     const phone = formData.get('phone')?.toString();
