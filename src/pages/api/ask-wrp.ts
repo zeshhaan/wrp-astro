@@ -5,6 +5,7 @@ import { buildCatalog } from '@/designs/studio/quote/catalog';
 import { bodyForModel } from '@/designs/studio/quote/models';
 import { bodyTypes } from '@/designs/studio/quote/panels';
 import { askServices, washReviewNotes, type AskReply } from '@/lib/ask-wrp';
+import { readBoundedBody } from '@/lib/request-body';
 
 const message = z.object({ role: z.enum(['user', 'assistant']), content: z.string().trim().min(1).max(1600) });
 const input = z.object({
@@ -33,9 +34,9 @@ function json(value: unknown, status = 200) {
 export const POST: APIRoute = async ({ request, url }) => {
   if (request.headers.get('origin') !== url.origin) return json({}, 403);
   if (!request.headers.get('content-type')?.startsWith('application/json')) return json({}, 415);
-  if (Number(request.headers.get('content-length')) > 24000) return json({}, 413);
-  const raw = await request.text();
-  if (raw.length > 24000) return json({}, 413);
+  const body = await readBoundedBody(request, 24_000);
+  if (!body) return json({}, 413);
+  const raw = await body.text();
   let parsed;
   try { parsed = input.safeParse(JSON.parse(raw)); } catch { return json({}, 400); }
   if (!parsed.success) return json({}, 400);

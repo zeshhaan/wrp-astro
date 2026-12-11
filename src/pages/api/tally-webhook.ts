@@ -4,6 +4,7 @@ import { EmailMessage } from 'cloudflare:email';
 import { createMimeMessage } from 'mimetext/browser';
 import { deliverClientLeadWithAgencyCopy } from '@/lib/lead-email-delivery';
 import { formatAttributionTouch, parseLeadAttribution, serializeLeadAttribution } from '@/lib/attribution';
+import { readBoundedBody } from '@/lib/request-body';
 import {
   createLeadOutcomeLinks,
   leadOutcomeSigningSecretIsValid,
@@ -156,9 +157,13 @@ export const POST: APIRoute = async ({ request }) => {
     return json({ success: false, error: 'Webhook not configured' }, 500);
   }
 
-  const rawBody = await request.text();
+  const signature = request.headers.get('tally-signature');
+  if (!signature) return json({ success: false, error: 'Invalid signature' }, 401);
+  const body = await readBoundedBody(request, 256 * 1024);
+  if (!body) return json({ success: false, error: 'Webhook body is too large' }, 413);
+  const rawBody = await body.text();
 
-  if (!(await signatureIsValid(rawBody, request.headers.get('tally-signature'), secret))) {
+  if (!(await signatureIsValid(rawBody, signature, secret))) {
     console.warn('Rejected Tally webhook with bad signature');
     return json({ success: false, error: 'Invalid signature' }, 401);
   }
