@@ -54,6 +54,10 @@ const services = defineCollection({
 		heroTitle: z.string().optional(),
 		heroDescription: z.string().optional(), // hero sub-line; falls back to `description`
 		quickAnswer: z.string().optional(), // custom "Quick answer" body; falls back to auto-generated
+		relatedService: z.object({
+			slug: z.string(),
+			label: z.string(),
+		}).optional(),
 		// Main description section
 		mainHeading: z.string().optional(),
 		mainDescription1: z.string().optional(),
@@ -92,6 +96,7 @@ const services = defineCollection({
 		comparison: z.object({
 			heading: z.string().optional(),
 			subheading: z.string().optional(),
+			featureLabel: z.string().optional(),
 			columns: z.array(z.string()),
 			rows: z.array(z.object({
 				label: z.string(),
