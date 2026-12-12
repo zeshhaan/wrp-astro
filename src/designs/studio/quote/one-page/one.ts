@@ -394,7 +394,7 @@ function renderSummary() {
         e.inspect ? extra : ''
       }${copy('An estimate, not a quote: we confirm the price once we’ve seen your car.', 'هذا تقدير أولي. نؤكّد السعر النهائي بعد معاينة سيارتك.')}</p>`
     : `<p class="qo-help">${copy('Choose your car and at least one service to see an estimate.', 'اختر نوع سيارتك وخدمة واحدة على الأقل لعرض التكلفة التقديرية.')}</p>`;
-  q('[data-qo-summary]')!.innerHTML = `${S.body ? `<p class="qo-sum__car">${esc(car)}</p>` : ''}${rows ? `<ul class="qo-sum" role="list">${rows}</ul>` : ''}${total}`;
+  q('[data-qo-summary]')!.innerHTML = `${S.body ? `<p class="qo-sum__car" data-clarity-mask="true">${esc(car)}</p>` : ''}${rows ? `<ul class="qo-sum" role="list">${rows}</ul>` : ''}${total}`;
   q<HTMLAnchorElement>('[data-qo-wa]')!.href = `${C.contact.whatsapp}?text=${encodeURIComponent(requestText(S, C, { whatsapp: true }))}`;
 }
 

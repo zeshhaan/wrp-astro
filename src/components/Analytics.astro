@@ -4,20 +4,25 @@ import { GTM_ID, ANALYTICS_HOSTNAMES, TALLY_FORM_ID } from '../consts';
 
 <script is:inline define:vars={{ GTM_ID, ANALYTICS_HOSTNAMES, TALLY_FORM_ID }}>
   (() => {
-    if (!/^GTM-[A-Z0-9]+$/.test(GTM_ID) ||
-        !ANALYTICS_HOSTNAMES.includes(window.location.hostname) ||
+    if (!ANALYTICS_HOSTNAMES.includes(window.location.hostname) ||
         window.__wrpAnalyticsLoaded) return;
     window.__wrpAnalyticsLoaded = true;
-    window.dataLayer = window.dataLayer || [];
 
     const nativeForms = new Set(['hero', 'homepage', 'contact_page', 'configurator', 'webmcp', 'ask_wrp']);
+    const clarityEvent = (name) => window.clarity?.('event', name);
+    const gtmEnabled = /^GTM-[A-Z0-9]+$/.test(GTM_ID);
     // Clear form_id on contact clicks: GTM otherwise retains the last lead's value.
-    const track = (event, method, formId = null) => window.dataLayer.push({ event, method, form_id: formId });
-    window.dataLayer.push({ 'gtm.start': Date.now(), event: 'gtm.js' });
-    const script = document.createElement('script');
-    script.async = true;
-    script.src = 'https://www.googletagmanager.com/gtm.js?id=' + GTM_ID;
-    document.head.appendChild(script);
+    const track = (event, method, formId = null) => {
+      if (gtmEnabled) window.dataLayer.push({ event, method, form_id: formId });
+    };
+    if (gtmEnabled) {
+      window.dataLayer = window.dataLayer || [];
+      window.dataLayer.push({ 'gtm.start': Date.now(), event: 'gtm.js' });
+      const script = document.createElement('script');
+      script.async = true;
+      script.src = 'https://www.googletagmanager.com/gtm.js?id=' + GTM_ID;
+      document.head.appendChild(script);
+    }
 
     // A contact click is intent, not a completed enquiry or booking.
     document.addEventListener('click', (event) => {
@@ -27,9 +32,20 @@ import { GTM_ID, ANALYTICS_HOSTNAMES, TALLY_FORM_ID } from '../consts';
       const shortLink = url.hostname === 'dub.sh' ? url.pathname : '';
       if (url.protocol === 'tel:' || shortLink === '/wrp-phone') {
         track('phone_click', 'phone');
+        clarityEvent('wrp_phone_clicked');
       } else if (url.hostname === 'wa.me' || shortLink === '/wrp-wa') {
         track('whatsapp_click', 'whatsapp');
+        clarityEvent('wrp_whatsapp_clicked');
       }
+    }, true);
+
+    // Inline forms are already visible on arrival. Count the first edit per form.
+    const startedForms = new WeakSet();
+    document.addEventListener('input', (event) => {
+      const form = event.target?.closest?.('form[data-clarity-lead-form]');
+      if (!form || startedForms.has(form)) return;
+      startedForms.add(form);
+      clarityEvent('wrp_form_started');
     }, true);
 
     // Emitted only after the contact API confirms success. No form values sent.
@@ -37,15 +53,20 @@ import { GTM_ID, ANALYTICS_HOSTNAMES, TALLY_FORM_ID } from '../consts';
       const formId = event.detail?.form;
       if (!nativeForms.has(formId)) return;
       track('generate_lead', 'contact_form', formId);
+      clarityEvent('wrp_form_submitted');
     });
 
     window.addEventListener('message', (event) => {
       if (event.origin !== 'https://tally.so' || typeof event.data !== 'string') return;
       let message;
       try { message = JSON.parse(event.data); } catch { return; }
-      if (message?.event !== 'Tally.FormSubmitted' ||
-          message.payload?.formId !== TALLY_FORM_ID) return;
-      track('generate_lead', 'tally_popup', 'tally_popup');
+      if (message?.payload?.formId !== TALLY_FORM_ID) return;
+      if (message.event === 'Tally.FormLoaded') {
+        clarityEvent('wrp_tally_quote_shown');
+      } else if (message.event === 'Tally.FormSubmitted') {
+        track('generate_lead', 'tally_popup', 'tally_popup');
+        clarityEvent('wrp_tally_quote_submitted');
+      }
     });
   })();
 </script>
