@@ -30,6 +30,7 @@ export const translations = {
     'nav.service.windowFilm': 'WINDOW FILM',
     'nav.service.polish': 'CAR POLISH',
     'nav.service.upholstery': 'UPHOLSTERY',
+    'nav.service.carMats': 'FLOOR MATS',
 
     // Footer
     'footer.rights': 'All rights reserved.',
@@ -308,6 +309,7 @@ export const translations = {
     'nav.service.windowFilm': 'تظليل زجاج',
     'nav.service.polish': 'تلميع وتصحيح',
     'nav.service.upholstery': 'الجلود والتنجيد',
+    'nav.service.carMats': 'دعّاسات السيارات',
 
     // Footer
     'footer.rights': 'جميع الحقوق محفوظة.',

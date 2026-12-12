@@ -45,6 +45,7 @@ interface Props {
 
 const { service, locale = 'en', heroForm = true } = Astro.props;
 const slug = service.id.replace(/^ar\//, '');
+const fitCheck = slug === 'car-mats';
 const reviews = getReviewsForService(slug).slice(0, 6);
 const isLab = isLabPath(Astro.url.pathname);
 const link = (href: string) => (isLab ? toLab(href) : href);
@@ -57,6 +58,7 @@ const {
   metaTitle,
   heroTitle,
   heroDescription,
+  relatedService,
   realTimeWork,
   mainHeading,
   mainDescription1,
@@ -136,12 +138,14 @@ const quickAnswer = service.data.quickAnswer ?? (ar
   ? `${description.replace(/[.، ]+$/, '')}. ${startingPrice ? `تبدأ الأسعار من ${num(startingPrice.toLocaleString())} د.إ.` : 'نحدّد السعر بعد معاينة السيارة.'}`
   : `${title} at WRP Detailing Studio in Dubai is for owners who want ${quickAnswerDescription}.${startingPrice ? ` Pricing starts from AED ${startingPrice.toLocaleString()}.` : ''}`);
 const quickLabel = ar ? 'إجابة سريعة' : w.quickAnswer;
-const getQuote = ar ? t(locale, 'services.getQuote') : w.getQuote;
+const getQuote = fitCheck
+  ? (ar ? 'اسأل عن المقاس' : 'Ask about fit')
+  : (ar ? t(locale, 'services.getQuote') : w.getQuote);
 const siteUrl = Astro.site?.toString().replace(/\/$/, '') || 'https://wrpdetailing.ae';
 const breadcrumbs = [
   { name: t(locale, 'common.home'), url: `${siteUrl}${localizeUrl('/', locale)}` },
   { name: t(locale, 'nav.services'), url: `${siteUrl}${localizeUrl('/#services', locale)}` },
-  { name: title, url: `${siteUrl}${localizeUrl(`/services/${slug}/`, locale)}` },
+  { name: fitCheck ? (ar ? t(locale, 'nav.service.carMats') : 'Floor mats') : title, url: `${siteUrl}${localizeUrl(`/services/${slug}/`, locale)}` },
 ];
 const heroBase = imgBase(heroImage);
 // With a form in the hero, every quote button on the page leads to it instead
@@ -187,7 +191,7 @@ const quoteHref = heroForm ? '#quote' : studioQuoteHref(locale);
     <Breadcrumbs slot="crumbs" crumbs={breadcrumbs} link={link} />
     {
       heroForm ? (
-        <LeadForm slot="aside" service={title} locale={locale} />
+        <LeadForm slot="aside" service={title} locale={locale} fitCheck={fitCheck} />
       ) : (
         <a class="st-btn st-btn--primary" href={quoteHref} data-quote>
           {getQuote}
@@ -203,6 +207,11 @@ const quoteHref = heroForm ? '#quote' : studioQuoteHref(locale);
       <div class="qa__card">
         <p class="st-eyebrow st-eyebrow--dark">{quickLabel}</p>
         <p class="qa__text">{quickAnswer}</p>
+        {relatedService && (
+          <a class="qa__link" href={link(localizeUrl(`/services/${relatedService.slug}/`, locale))}>
+            {relatedService.label}
+          </a>
+        )}
       </div>
       {askService && otherLabel && <AskWrp service={askService} label={title} otherLabel={otherLabel} locale={locale} />}
     </div>
@@ -246,8 +255,8 @@ const quoteHref = heroForm ? '#quote' : studioQuoteHref(locale);
     )
   }
 
-  {/* Arabic puts the packages, comparison and price before these, as live does. */}
-  <Swap swap={ar}>
+  {/* Put the comparison before the photos on floor mats, in both languages. */}
+  <Swap swap={ar || fitCheck}>
     <Fragment slot="a">
       {
         additionalSection && (
@@ -376,7 +385,7 @@ const quoteHref = heroForm ? '#quote' : studioQuoteHref(locale);
 
       {
         comparison && comparison.rows.length > 0 && (
-          <section class="cmp st-section st-white">
+          <section class:list={['cmp st-section st-white', fitCheck && 'cmp--fit']}>
             <div class="st-wrap">
               <header class="st-head st-head--center">
                 <h2 class="st-h2">{comparison.heading || (ar ? '' : w.compare)}</h2>
@@ -386,7 +395,7 @@ const quoteHref = heroForm ? '#quote' : studioQuoteHref(locale);
                 <table class="cmp__table">
                   <thead>
                     <tr>
-                      <th scope="col">{ar ? t(locale, 'services.included') : w.included}</th>
+                      <th scope="col">{comparison.featureLabel ?? (ar ? t(locale, 'services.included') : w.included)}</th>
                       {comparison.columns.map((col) => (
                         <th scope="col">{col}</th>
                       ))}
@@ -533,6 +542,13 @@ const quoteHref = heroForm ? '#quote' : studioQuoteHref(locale);
     font-size: clamp(1.0625rem, 1rem + 0.3vw, 1.1875rem);
     line-height: 1.6;
     color: var(--st-ink);
+  }
+  .qa__link {
+    justify-self: start;
+    color: var(--st-ink);
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
   }
   @media (min-width: 48rem) {
     .qa__card {
@@ -867,6 +883,23 @@ const quoteHref = heroForm ? '#quote' : studioQuoteHref(locale);
   .cmp__val {
     font-size: 0.8125rem;
     font-weight: 600;
+  }
+  .cmp--fit .cmp__table thead th:first-child {
+    inline-size: 22%;
+  }
+  @media (max-width: 40rem) {
+    .cmp--fit .cmp__table {
+      min-inline-size: 0;
+      table-layout: fixed;
+    }
+    .cmp--fit .cmp__table :is(th, td) {
+      padding: 0.7rem 0.4rem;
+      font-size: 0.8125rem;
+      overflow-wrap: anywhere;
+    }
+    .cmp--fit .cmp__table thead th {
+      white-space: normal;
+    }
   }
 
   /* Starting price band. */

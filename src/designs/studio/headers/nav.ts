@@ -34,6 +34,7 @@ const shortKey: Record<string, TranslationKey> = {
   polish: 'nav.service.polish',
   'premium-car-wash': 'nav.service.carWash',
   'leather-upholstery': 'nav.service.upholstery',
+  'car-mats': 'nav.service.carMats',
 };
 
 const words = {
@@ -95,7 +96,9 @@ export async function getHeaderNav(locale: Locale) {
         name: entry.data.title,
         short: shortKey[slug] ? t(locale, shortKey[slug]) : isArabic ? entry.data.title : data.short,
         href: localizeUrl(`/services/${slug}/`, locale),
-        price: entry.data.startingPrice ? `${w.from} ${aed(entry.data.startingPrice)}` : w.inspection,
+        price: entry.data.startingPrice ? `${w.from} ${aed(entry.data.startingPrice)}` : slug === 'car-mats'
+          ? (isArabic ? 'اسأل عن المقاس والسعر' : 'Ask about fit and pricing')
+          : w.inspection,
         time: isArabic ? '' : data.time,
         line: isArabic ? entry.data.description : data.line,
         image: data.image,
