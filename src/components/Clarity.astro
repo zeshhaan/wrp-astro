@@ -1,6 +1,10 @@
-<script is:inline>
+---
+import { ANALYTICS_HOSTNAMES } from '../consts';
+---
+
+<script is:inline define:vars={{ ANALYTICS_HOSTNAMES }}>
   (() => {
-    if (window.clarity) return;
+    if (!ANALYTICS_HOSTNAMES.includes(window.location.hostname) || window.clarity) return;
     window.clarity = function () {
       (window.clarity.q ||= []).push(arguments);
     };

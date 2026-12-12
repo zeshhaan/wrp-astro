@@ -7,17 +7,22 @@ const analyticsSource = readFileSync(new URL('../components/Analytics.astro', im
   .split('</script>')[0];
 
 type Listener = (event: unknown) => void;
-function analytics(hostname = 'wrpdetailing.ae') {
+function analytics(hostname = 'wrpdetailing.ae', gtmId = 'GTM-TEST') {
   const events = new Map<string, Listener>();
   const messages = new Map<string, Listener>();
   const dataLayer: Record<string, unknown>[] = [];
+  const clarityCalls: string[][] = [];
   const scripts: unknown[] = [];
   const context = {
-    GTM_ID: 'GTM-TEST',
+    GTM_ID: gtmId,
     ANALYTICS_HOSTNAMES: ['wrpdetailing.ae', 'www.wrpdetailing.ae'],
     TALLY_FORM_ID: 'test-form',
     URL,
-    window: { location: { hostname }, dataLayer, addEventListener: (type: string, listener: Listener) => messages.set(type, listener) },
+    window: {
+      location: { hostname }, dataLayer,
+      clarity: (...args: string[]) => clarityCalls.push(args),
+      addEventListener: (type: string, listener: Listener) => messages.set(type, listener),
+    },
     document: {
       addEventListener: (type: string, listener: Listener) => events.set(type, listener),
       createElement: () => ({}),
@@ -26,10 +31,11 @@ function analytics(hostname = 'wrpdetailing.ae') {
   };
   runInNewContext(analyticsSource, context);
   return {
-    context, scripts, dataLayer,
+    context, scripts, dataLayer, clarityCalls,
     lead: (detail: unknown) => events.get('wrp:lead')?.({ detail }),
     message: (origin: string, data: unknown) => messages.get('message')?.({ origin, data }),
     click: (href: string) => events.get('click')?.({ target: { closest: () => ({ href }) } }),
+    input: (form: object | null) => events.get('input')?.({ target: { closest: () => form } }),
     leads: () => dataLayer.filter((event) => event.event === 'generate_lead'),
   };
 }
@@ -45,6 +51,7 @@ describe('analytics event boundary', () => {
     a.lead({ form: 'tally_popup' });
     a.lead(undefined);
     expect(a.leads()).toHaveLength(6);
+    expect(a.clarityCalls).toEqual(Array.from({ length: 6 }, () => ['event', 'wrp_form_submitted']));
   });
 
   test('accepts only the configured Tally form from the Tally origin', () => {
@@ -54,8 +61,12 @@ describe('analytics event boundary', () => {
     a.message('https://tally.so', data.replace('test-form', 'other-form'));
     a.message('https://tally.so', '{');
     expect(a.leads()).toHaveLength(0);
+    expect(a.clarityCalls).toHaveLength(0);
+    a.message('https://tally.so', data.replace('Tally.FormSubmitted', 'Tally.FormLoaded'));
+    expect(a.leads()).toHaveLength(0);
     a.message('https://tally.so', data);
     expect(a.leads()).toEqual([{ event: 'generate_lead', method: 'tally_popup', form_id: 'tally_popup' }]);
+    expect(a.clarityCalls).toEqual([['event', 'wrp_tally_quote_shown'], ['event', 'wrp_tally_quote_submitted']]);
   });
 
   test('clears preceding form identity on intent clicks and never sends the link URL', () => {
@@ -67,14 +78,34 @@ describe('analytics event boundary', () => {
       { event: 'whatsapp_click', method: 'whatsapp', form_id: null },
       { event: 'phone_click', method: 'phone', form_id: null },
     ]);
+    expect(a.clarityCalls.slice(-2)).toEqual([['event', 'wrp_whatsapp_clicked'], ['event', 'wrp_phone_clicked']]);
   });
 
-  test('does not load GTM or install event listeners on previews or localhost', () => {
+  test('reports a form start once per form without reporting a submission', () => {
+    const a = analytics();
+    const form = {};
+    a.input(null);
+    a.input(form);
+    a.input(form);
+    a.input({});
+    expect(a.leads()).toHaveLength(0);
+    expect(a.clarityCalls).toEqual([['event', 'wrp_form_started'], ['event', 'wrp_form_started']]);
+  });
+
+  test('reports to Clarity independently of the GTM container setting', () => {
+    const a = analytics('www.wrpdetailing.ae', 'invalid-container');
+    a.lead({ form: 'hero' });
+    expect(a.dataLayer).toHaveLength(0);
+    expect(a.clarityCalls).toEqual([['event', 'wrp_form_submitted']]);
+  });
+
+  test('does not load GTM or emit Clarity events on previews or localhost', () => {
     for (const hostname of ['studio-preview.workers.dev', 'localhost', 'wrpdetailing.ae.outside.example']) {
       const a = analytics(hostname);
       a.lead({ form: 'hero' });
       expect(a.scripts).toHaveLength(0);
       expect(a.dataLayer).toHaveLength(0);
+      expect(a.clarityCalls).toHaveLength(0);
     }
   });
 

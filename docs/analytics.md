@@ -75,8 +75,8 @@ into the GA4 payload.
 3. GA4 enhanced measurement owns initial and browser-history page views for
    Astro's ClientRouter. Do not add a separate GTM History Change page-view tag;
    overlapping strategies produce duplicate page views.
-4. Clarity already loads in BaseLayout. Do not also install it in GTM. Moving it
-   is optional and needs a coordinated removal of the current loader.
+4. Clarity loads through `Clarity.astro` on the production hostnames. Keep one
+   loader so GA4 and Clarity can reuse the same interaction listeners.
 5. Check the site's privacy/consent configuration against the tags you enable.
    No consent-management implementation is included in this change.
 6. After a production deployment, verify initial and browser-history page views,
@@ -84,6 +84,29 @@ into the GA4 payload.
    submission in GTM Preview and GA4 DebugView. A dataLayer push alone does not
    prove GA4 received anything. Localhost and Workers preview URLs deliberately
    do not send analytics. Never broaden the committed hostname list.
+
+## Microsoft Clarity
+
+| Event | Trigger |
+| --- | --- |
+| `wrp_form_started` | First edit in a native lead form, once per form instance |
+| `wrp_form_submitted` | The site reports a successfully saved native enquiry |
+| `wrp_tally_quote_shown` | The configured Tally form reports that it rendered |
+| `wrp_tally_quote_submitted` | The configured Tally form reports a submission |
+| `wrp_phone_clicked` / `wrp_whatsapp_clicked` | Click on the corresponding contact link |
+
+These events send only their names. A contact click is an intent signal.
+Tally's submission event measures the browser confirmation. Use the lead
+records for accepted enquiries and booked jobs.
+
+Use Balanced Masking in the project and mask the `text` URL parameter used for
+prefilled WhatsApp messages. The quote configurator also masks its WhatsApp link
+and any summary text that echoes the vehicle entered by the visitor.
+
+The **PPF page to quote click** funnel uses Clarity's automatic Request quote
+event for click intent. Once the API events appear in Smart Events, use
+`wrp_form_started` followed by `wrp_form_submitted` to measure native form
+drop-off, with the PPF page as an entry step for the service-specific view.
 
 ## Google Business Profile and bookings
 
