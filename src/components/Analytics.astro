@@ -11,11 +11,25 @@ import { GTM_ID, ANALYTICS_HOSTNAMES, TALLY_FORM_ID } from '../consts';
     const nativeForms = new Set(['hero', 'homepage', 'contact_page', 'configurator', 'webmcp', 'ask_wrp']);
     const clarityEvent = (name) => window.clarity?.('event', name);
     const gtmEnabled = /^GTM-[A-Z0-9]+$/.test(GTM_ID);
+
+    // Keep tagged QA visits out of GA4 even after the tag leaves the URL.
+    const qaMarker = 'wrp_clarity_qa';
+    let qaSession = false;
+    try { qaSession = window.sessionStorage.getItem(qaMarker) === '1'; } catch {}
+    const isQaSession = (location = window.location) => {
+      if (!qaSession && new URLSearchParams(location.search).has(qaMarker)) {
+        qaSession = true;
+        try { window.sessionStorage.setItem(qaMarker, '1'); } catch {}
+      }
+      return qaSession;
+    };
+    document.addEventListener('astro:before-swap', (event) => isQaSession(event.to));
+
     // Clear form_id on contact clicks: GTM otherwise retains the last lead's value.
     const track = (event, method, formId = null) => {
-      if (gtmEnabled) window.dataLayer.push({ event, method, form_id: formId });
+      if (gtmEnabled && !isQaSession()) window.dataLayer.push({ event, method, form_id: formId });
     };
-    if (gtmEnabled) {
+    if (gtmEnabled && !isQaSession()) {
       window.dataLayer = window.dataLayer || [];
       window.dataLayer.push({ 'gtm.start': Date.now(), event: 'gtm.js' });
       const script = document.createElement('script');

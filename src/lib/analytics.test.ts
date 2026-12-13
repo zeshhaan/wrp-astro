@@ -7,7 +7,7 @@ const analyticsSource = readFileSync(new URL('../components/Analytics.astro', im
   .split('</script>')[0];
 
 type Listener = (event: unknown) => void;
-function analytics(hostname = 'wrpdetailing.ae', gtmId = 'GTM-TEST') {
+function analytics(hostname = 'wrpdetailing.ae', gtmId = 'GTM-TEST', path = '/', storage = new Map<string, string>()) {
   const events = new Map<string, Listener>();
   const messages = new Map<string, Listener>();
   const dataLayer: Record<string, unknown>[] = [];
@@ -18,8 +18,10 @@ function analytics(hostname = 'wrpdetailing.ae', gtmId = 'GTM-TEST') {
     ANALYTICS_HOSTNAMES: ['wrpdetailing.ae', 'www.wrpdetailing.ae'],
     TALLY_FORM_ID: 'test-form',
     URL,
+    URLSearchParams,
     window: {
-      location: { hostname }, dataLayer,
+      location: new URL(path, `https://${hostname}`), dataLayer,
+      sessionStorage: { getItem: (key: string) => storage.get(key), setItem: (key: string, value: string) => storage.set(key, value) },
       clarity: (...args: string[]) => clarityCalls.push(args),
       addEventListener: (type: string, listener: Listener) => messages.set(type, listener),
     },
@@ -36,6 +38,11 @@ function analytics(hostname = 'wrpdetailing.ae', gtmId = 'GTM-TEST') {
     message: (origin: string, data: unknown) => messages.get('message')?.({ origin, data }),
     click: (href: string) => events.get('click')?.({ target: { closest: () => ({ href }) } }),
     input: (form: object | null) => events.get('input')?.({ target: { closest: () => form } }),
+    navigate: (path: string) => {
+      const to = new URL(path, context.window.location);
+      events.get('astro:before-swap')?.({ to });
+      context.window.location = to;
+    },
     leads: () => dataLayer.filter((event) => event.event === 'generate_lead'),
   };
 }
@@ -115,6 +122,32 @@ describe('analytics event boundary', () => {
     a.lead({ form: 'hero' });
     expect(a.scripts).toHaveLength(1);
     expect(a.leads()).toHaveLength(1);
+  });
+
+  test('keeps tagged QA out of GA4 through navigation and reloads', () => {
+    const storage = new Map<string, string>();
+    const a = analytics('wrpdetailing.ae', 'GTM-TEST', '/services/paint-protection-film/?wrp_clarity_qa=pr86', storage);
+    a.navigate('/quote/');
+    a.lead({ form: 'configurator' });
+    a.message('https://tally.so', JSON.stringify({ event: 'Tally.FormSubmitted', payload: { formId: 'test-form' } }));
+    expect(a.scripts).toHaveLength(0);
+    expect(a.dataLayer).toHaveLength(0);
+    expect(a.clarityCalls).toEqual([['event', 'wrp_form_submitted'], ['event', 'wrp_tally_quote_submitted']]);
+
+    const reloaded = analytics('wrpdetailing.ae', 'GTM-TEST', '/quote/', storage);
+    reloaded.lead({ form: 'hero' });
+    expect(reloaded.scripts).toHaveLength(0);
+    expect(reloaded.leads()).toHaveLength(0);
+  });
+
+  test('stops sending site events after entering QA through the client router', () => {
+    const a = analytics();
+    a.lead({ form: 'hero' });
+    a.navigate('/contact-us/?wrp_clarity_qa=contact-check');
+    a.navigate('/quote/');
+    a.lead({ form: 'configurator' });
+    expect(a.scripts).toHaveLength(1);
+    expect(a.leads().map((event) => event.form_id)).toEqual(['hero']);
   });
 });
 
