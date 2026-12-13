@@ -44,6 +44,19 @@ map GA4's automatic `form_submit` to `generate_lead`, as that can double-count a
 include rejected forms. Browser events are not an exactly-once lead ledger;
 repeated Tally messages or subsequent accepted submissions may count separately.
 
+## QA sessions
+
+Start production browser QA on a URL with `?wrp_clarity_qa=<run-name>` (use `&`
+if the URL already has a query string). The marker lasts for the browser tab's
+session on that origin. A tagged visit skips GTM when opened directly and
+suppresses site-owned GA4 events, including native and Tally enquiries, if the
+tag is encountered after GTM has loaded. Clarity events remain available for
+QA. Use the preview environment or intercept the actual submission request for
+tests that should avoid creating an operational lead.
+
+The GA4 **Service page to submitted enquiry** exploration excludes page URLs
+with this marker to account for tagged events collected before the site guard.
+
 ## Required form breakdown setup
 
 The source emits form_id, but a dataLayer push alone does not forward it to GA4.
