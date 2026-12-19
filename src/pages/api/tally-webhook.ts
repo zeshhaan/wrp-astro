@@ -1,7 +1,7 @@
 import type { APIRoute } from 'astro';
 import { env } from 'cloudflare:workers';
-import { EmailMessage } from 'cloudflare:email';
-import { createMimeMessage } from 'mimetext/browser';
+import { sendLeadEmail } from '@/lib/lead-notification-email';
+import { CONTACT_STUDIO_EMAIL } from '@/lib/contact-notification-recovery';
 import { deliverClientLeadWithAgencyCopy } from '@/lib/lead-email-delivery';
 import { formatAttributionTouch, parseLeadAttribution, serializeLeadAttribution } from '@/lib/attribution';
 import { readBoundedBody } from '@/lib/request-body';
@@ -306,13 +306,9 @@ async function notify(
     `<tr><td style="${cell} width: 40%; background: #fafafa;"><strong>${escapeHtml(label)}</strong></td>` +
     `<td style="${cell}">${value}</td></tr>`;
 
-  const msg = createMimeMessage();
-  msg.setSender({ name: 'WRP Quote Popup', addr: 'noreply@wrpdetailing.ae' });
-  msg.setRecipient('wrp.detailing@gmail.com');
-  msg.setSubject(subject);
-  msg.addMessage({
-    contentType: 'text/html',
-    data: `
+  const notification = {
+    sender: 'WRP Quote Popup', subject, note: answers.message || null, name: answers.name || null,
+    html: `
       <!DOCTYPE html>
       <html>
         <body style="font-family: Arial, sans-serif; color: #333;">
@@ -372,18 +368,12 @@ async function notify(
         </body>
       </html>
     `,
-  });
+  };
 
-  const emailMessage = new EmailMessage(
-    'noreply@wrpdetailing.ae',
-    'wrp.detailing@gmail.com',
-    msg.asRaw(),
-  );
   await deliverClientLeadWithAgencyCopy({
     agencyRecipient: env.AGENCY_COPY_EMAIL,
-    sendClient: () => env.EMAIL.send(emailMessage),
-    sendAgency: (recipient) =>
-      env.EMAIL.send(new EmailMessage('noreply@wrpdetailing.ae', recipient, msg.asRaw())),
+    sendClient: () => sendLeadEmail(env, CONTACT_STUDIO_EMAIL, notification),
+    sendAgency: (recipient) => sendLeadEmail(env, recipient, notification),
     onAgencyError: (error) =>
       console.error('Agency copy failed (client Tally lead email was still sent):', error),
   });
