@@ -33,7 +33,7 @@ import { t, type Locale, type TranslationKey } from '@/i18n/translations';
 import imageSizes from '../../../../../data/image-sizes.json';
 
 /** The services, in navigation order (car wash last); the blend starts with PPF. */
-const ORDER = ['paint-protection-film', 'ceramic-coating', 'window-film', 'polish', 'leather-upholstery', 'premium-car-wash'] as const;
+const ORDER = ['paint-protection-film', 'ceramic-coating', 'window-film', 'polish', 'leather-upholstery', 'car-mats', 'premium-car-wash'] as const;
 type ServiceSlug = (typeof ORDER)[number];
 const isService = (s: string | undefined): s is ServiceSlug => !!s && (ORDER as readonly string[]).includes(s);
 
@@ -45,6 +45,7 @@ const shortKey: Record<ServiceSlug, TranslationKey> = {
   polish: 'nav.service.polish',
   'premium-car-wash': 'nav.service.carWash',
   'leather-upholstery': 'nav.service.upholstery',
+  'car-mats': 'nav.service.carMats',
 };
 
 export type WorkPhoto = {

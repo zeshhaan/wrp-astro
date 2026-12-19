@@ -31,11 +31,16 @@ interface Props {
   service: string;
   id?: string;
   locale?: Locale;
+  fitCheck?: boolean;
 }
 
-const { service, id = 'quote', locale = 'en' } = Astro.props;
+const { service, id = 'quote', locale = 'en', fitCheck = false } = Astro.props;
 const num = (n: string | number) => toLocalNum(n, locale);
-const wa = whatsappLink(locale === 'ar' ? `مرحباً WRP، أود الحصول على عرض سعر لخدمة ${service}.` : `Hi WRP, I would like a quote for ${service}.`);
+const quoteMessage = locale === 'ar' ? `مرحباً WRP، أود الحصول على عرض سعر لخدمة ${service}.` : `Hi WRP, I would like a quote for ${service}.`;
+const fitMessage = locale === 'ar'
+  ? 'مرحباً WRP، ما الدعّاسات التي تناسب سيارتي؟ الماركة والموديل وسنة الصنع والفئة:'
+  : 'Hi WRP, which floor mats fit my car? Make, model, year and trim:';
+const wa = whatsappLink(fitCheck ? fitMessage : quoteMessage);
 const f = (name: string) => `${id}-${name}`;
 // Browsers compile `pattern` with the `v` flag, where ( ) and - need escaping in a class.
 const phonePattern = String.raw`[+0-9 \(\)\-]{7,40}`;
@@ -90,16 +95,33 @@ const ar: typeof en = {
   required: t('ar', 'form.required'),
   phoneInvalid: 'يرجى إدخال رقم جوال.',
 };
-const words = locale === 'ar' ? ar : en;
+const baseWords = locale === 'ar' ? ar : en;
+const fitWords = locale === 'ar' ? {
+  title: 'اسأل عن مقاس سيارتك',
+  lede: 'أرسل تفاصيل سيارتك لنؤكّد لك الدعّاسات المناسبة.',
+  car: 'الماركة، الموديل، سنة الصنع والفئة (إن كنت تعرفها)',
+  carHint: 'مثال: تويوتا لاند كروزر 2024 GXR',
+  send: 'اسأل عن المقاس',
+  thanksLine: 'سنرد عليك بخيارات الدعّاسات المناسبة لسيارتك.',
+} : {
+  title: 'Check fit for your car',
+  lede: 'Share your car details and we’ll confirm which mats fit.',
+  car: 'Make, model, year and trim (if known)',
+  carHint: 'e.g. 2024 Nissan Patrol SE',
+  send: 'Ask about fit',
+  thanksLine: 'We’ll get back to you with the options for your car.',
+};
+const words = fitCheck ? { ...baseWords, ...fitWords } : baseWords;
 ---
 
 <form
   id={id}
-  class="lf"
+  class:list={['lf', fitCheck && 'lf--fit']}
   action="/contact-us/"
   aria-labelledby={f('title')}
   data-lead
   data-clarity-lead-form
+  data-fit-check={fitCheck || undefined}
   data-msg-required={words.required}
   data-msg-phone={words.phoneInvalid}
   data-msg-error={words.error}
@@ -109,8 +131,14 @@ const words = locale === 'ar' ? ar : en;
 
   <div class="lf__body" data-lead-body>
     <header class="lf__head">
-      <h2 id={f('title')} class="lf__title"><span class="lf__wide">{words.title}</span><span class="lf__narrow">{words.callTitle}</span></h2>
-      <p class="lf__lede"><span class="lf__wide">{words.lede}</span><span class="lf__narrow">{words.callLede}</span></p>
+      <h2 id={f('title')} class="lf__title">
+        <span class:list={[!fitCheck && 'lf__wide']}>{words.title}</span>
+        {!fitCheck && <span class="lf__narrow">{words.callTitle}</span>}
+      </h2>
+      <p class="lf__lede">
+        <span class:list={[!fitCheck && 'lf__wide']}>{words.lede}</span>
+        {!fitCheck && <span class="lf__narrow">{words.callLede}</span>}
+      </p>
     </header>
     <div class="lf__field lf__wide">
       <label for={f('name')}>{words.name}</label>
@@ -120,9 +148,9 @@ const words = locale === 'ar' ? ar : en;
       <label for={f('phone')}>{words.phone}</label>
       <input id={f('phone')} name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder={words.phoneHint} pattern={phonePattern} required enterkeyhint="next" />
     </div>
-    <div class="lf__field lf__wide">
+    <div class:list={['lf__field', !fitCheck && 'lf__wide']}>
       <label for={f('car')}>{words.car}</label>
-      <input id={f('car')} name="vehicle" type="text" autocomplete="off" maxlength="120" placeholder={words.carHint} enterkeyhint="send" />
+      <input id={f('car')} name="vehicle" type="text" autocomplete="off" maxlength="120" placeholder={words.carHint} required={fitCheck} enterkeyhint="send" />
     </div>
     <label class="lf__switch lf__narrow">
       <input type="checkbox" role="switch" data-lead-wa />
@@ -154,6 +182,13 @@ const words = locale === 'ar' ? ar : en;
     <a class="st-btn st-btn--ghost lf__wa" href={wa} target="_blank" rel="noopener"><Icon name="whatsapp" />{words.waUs}</a>
   </div>
 </form>
+{fitCheck && (
+  <noscript>
+    <style is:inline>
+      .lf--fit :is(.lf__field, .lf__switch, .lf__send) { display: none !important; }
+    </style>
+  </noscript>
+)}
 
 <script>
   import { actions } from 'astro:actions';
@@ -213,16 +248,20 @@ const words = locale === 'ar' ? ar : en;
       e.preventDefault();
       if (button.disabled) return;
       error.hidden = true;
+      if (form.hasAttribute('data-fit-check')) {
+        const vehicle = form.elements.namedItem('vehicle') as HTMLInputElement;
+        vehicle.value = vehicle.value.trim();
+      }
       if (!valid()) return;
       button.disabled = true;
       form.toggleAttribute('data-sending', true);
       try {
         const data = new FormData(form);
-        // The phone layout asks only for the number, and how to reply.
+        // The callback layout omits the name and keeps the car for fit checks.
         const callback = waSwitch.offsetParent !== null;
         if (callback) {
           data.delete('name');
-          data.delete('vehicle');
+          if (!form.hasAttribute('data-fit-check')) data.delete('vehicle');
           data.set('reply', waSwitch.checked ? 'whatsapp' : 'call');
         }
         data.set('requestId', requestId);
@@ -425,10 +464,10 @@ const words = locale === 'ar' ? ar : en;
     display: none;
   }
   @media (max-width: 47.99rem) {
-    .lf__cta--quote {
+    .lf:not(.lf--fit) .lf__cta--quote {
       display: none;
     }
-    .lf__cta--call {
+    .lf:not(.lf--fit) .lf__cta--call {
       display: inline-flex;
     }
     .lf:has([data-lead-wa]:checked) .lf__cta--call {

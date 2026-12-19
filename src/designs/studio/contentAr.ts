@@ -69,6 +69,12 @@ const cardCopy: Record<string, Pick<Card, 'name' | 'line' | 'linkLabel' | 'alt'>
     linkLabel: 'اعرف المزيد عن الجلد والتنجيد',
     alt: 'مقاعد جلدية حمراء بخياطة بارزة وكسوة أبواب باللون نفسه',
   },
+  'car-mats': {
+    name: 'دعّاسات سيارات حسب المقاس',
+    line: 'قارن بين دعّاسات 2D و5D و7D واسأل عمّا يتوفّر لماركة سيارتك وموديلها وسنة صنعها.',
+    linkLabel: 'اعرف المزيد عن دعّاسات السيارات',
+    alt: 'دعّاسة 7D سوداء بحواف مرتفعة مركّبة في أرضية المقاعد الخلفية',
+  },
   'window-film': {
     name: 'تظليل النوافذ',
     line: 'عزل للأشعة تحت الحمراء يصل إلى ٩٨٪ وحجب لما لا يقل عن ٩٩٪ من الأشعة فوق البنفسجية، بضمان يصل إلى ست سنوات.',
@@ -99,7 +105,9 @@ const cardCopy: Record<string, Pick<Card, 'name' | 'line' | 'linkLabel' | 'alt'>
 export const serviceCardsAr: Card[] = serviceCards.map((c) => {
   const copy = cardCopy[c.key];
   if (!copy) throw new Error(`studio: missing Arabic copy for the ${c.key} card`);
-  return { ...c, ...copy, price: c.from ? `من ${amount(c.from)} د.إ` : 'السعر بعد معاينة السيارة' };
+  const price = c.from ? `من ${amount(c.from)} د.إ`
+    : c.key === 'car-mats' ? 'اسأل عن المقاس والسعر' : 'السعر بعد معاينة السيارة';
+  return { ...c, ...copy, price };
 });
 
 export const serviceOptionsAr = [
