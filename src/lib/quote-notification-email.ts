@@ -1,5 +1,7 @@
 import { EmailMessage } from 'cloudflare:email';
 import { createMimeMessage } from 'mimetext/browser';
+import { sendLeadEmail, OPERATOR } from './lead-notification-email';
+import { CONTACT_STUDIO_EMAIL } from './contact-notification-recovery';
 import { deliverClientLeadWithAgencyCopy } from './lead-email-delivery';
 import { createLeadOutcomeLinks, leadOutcomeSigningSecretIsValid, renderLeadOutcomeActions } from './lead-outcome';
 import { quoteLeadEmailHtml, quoteLeadSubject, type QuoteLead } from './quote-form-lead';
@@ -7,8 +9,6 @@ import { recoverQuoteNotifications, type NotificationAlert } from './quote-notif
 import { logQuoteEvent } from './quote-notification-dispatch';
 
 const SENDER = 'noreply@wrpdetailing.ae';
-const CLIENT = 'wrp.detailing@gmail.com';
-const OPERATOR = 'work.zeeshan@gmail.com';
 const SITE = 'https://www.wrpdetailing.ae';
 
 async function notify(env: Cloudflare.Env, lead: QuoteLead, leadId: number, submittedAt: Date): Promise<void> {
@@ -21,15 +21,17 @@ async function notify(env: Cloudflare.Env, lead: QuoteLead, leadId: number, subm
   } else {
     logQuoteEvent('warn', 'quote_outcome_links_unavailable', { leadId });
   }
-  const msg = createMimeMessage();
-  msg.setSender({ name: 'WRP Quote Form', addr: SENDER });
-  msg.setRecipient(CLIENT);
-  msg.setSubject(`[Lead #${leadId}] ${quoteLeadSubject(lead)}`);
-  msg.addMessage({ contentType: 'text/html', data: quoteLeadEmailHtml(lead, outcomeActions, submittedAt) });
+  const notification = {
+    sender: 'WRP Quote Form',
+    subject: `[Lead #${leadId}] ${quoteLeadSubject(lead)}`,
+    html: quoteLeadEmailHtml(lead, outcomeActions, submittedAt),
+    note: lead.notes,
+    name: lead.name,
+  };
   await deliverClientLeadWithAgencyCopy({
     agencyRecipient: env.AGENCY_COPY_EMAIL,
-    sendClient: () => env.EMAIL.send(new EmailMessage(SENDER, CLIENT, msg.asRaw())),
-    sendAgency: (recipient) => env.EMAIL.send(new EmailMessage(SENDER, recipient, msg.asRaw())),
+    sendClient: () => sendLeadEmail(env, CONTACT_STUDIO_EMAIL, notification),
+    sendAgency: (recipient) => sendLeadEmail(env, recipient, notification),
     onAgencyError: () => logQuoteEvent('error', 'quote_agency_copy_failed', { leadId }),
   });
 }

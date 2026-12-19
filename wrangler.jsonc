@@ -27,6 +27,7 @@
 			"enabled": true
 		}
 	},
+	"ai": { "binding": "AI" },
 	"ai_search": [
 		{ "binding": "WRP_SEARCH", "instance_name": "search-for-agents-a357c506a8825ebe8392807c23d077db" }
 	],

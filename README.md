@@ -176,3 +176,9 @@ This project was migrated from Next.js to Astro:
 ## 🛠️ Development
 
 For detailed development instructions and architecture notes, see [CLAUDE.md](./CLAUDE.md).
+
+## Enquiry monitoring
+
+For native contact and quote forms and Tally, the existing operator copy can show a `[Possible spam] [WRP]` subject and a pitch score. The studio email, notification retries, CRM and outcome links keep their existing behaviour. The operator guard never adds a recipient.
+
+Cloudflare Workers AI runs Clef 2 on up to 1,600 characters of written enquiry after best-effort removal of names, numbers and links. The model does not receive the email, structured contact fields or attachments. A pitch score of at least 90% and a customer score of at most 10% flag the copy. Blank or ambiguous notes, unavailable AI, invalid scores and timeouts (2.5 seconds) leave it unchanged. Search the private inbox for the subject prefix to review flags. There is no review database, blocking or quarantine.

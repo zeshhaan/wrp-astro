@@ -1,8 +1,7 @@
-import { EmailMessage } from 'cloudflare:email';
-import { createMimeMessage } from 'mimetext/browser';
+import { sendLeadEmail } from './lead-notification-email';
 import { formatAttributionTouch, parseLeadAttribution } from './attribution';
 import { createLeadOutcomeLinks, leadOutcomeSigningSecretIsValid, renderLeadOutcomeActions } from './lead-outcome';
-import { CONTACT_STUDIO_EMAIL, recoverContactNotifications, type StoredContact } from './contact-notification-recovery';
+import { recoverContactNotifications, type StoredContact } from './contact-notification-recovery';
 
 async function sendContactNotification(env: Cloudflare.Env, lead: StoredContact, recipient: string): Promise<void> {
   const { name, email, phone, vehicle, service_interest: service, message } = lead;
@@ -20,13 +19,9 @@ async function sendContactNotification(env: Cloudflare.Env, lead: StoredContact,
   let subjectLine = `Estimate Request from ${name}`;
   if (service) subjectLine = `Estimate Request: ${service}${vehicle ? ' for ' + vehicle : ''} from ${name}`;
   else if (vehicle) subjectLine = `Estimate Request: ${vehicle} - ${name}`;
-  const msg = createMimeMessage();
-  msg.setSender({ name: 'WRP Contact Form', addr: 'noreply@wrpdetailing.ae' });
-  msg.setRecipient(CONTACT_STUDIO_EMAIL);
-  msg.setSubject(subjectLine);
-  msg.addMessage({
-    contentType: 'text/html',
-    data: `
+  await sendLeadEmail(env, recipient, {
+    sender: 'WRP Contact Form', subject: subjectLine, note: message, name,
+    html: `
       <!DOCTYPE html>
       <html>
       <head>
@@ -98,8 +93,6 @@ async function sendContactNotification(env: Cloudflare.Env, lead: StoredContact,
       </html>
     `,
   });
-  // Both envelopes use the studio To header so its agency copy stays private.
-  await env.EMAIL.send(new EmailMessage('noreply@wrpdetailing.ae', recipient, msg.asRaw()));
 }
 
 function escapeHtml(value: string): string {
