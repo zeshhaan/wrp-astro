@@ -85,6 +85,7 @@ export const serviceCards: Card[] = [
   fromService('leather-upholstery', {
     line: 'Leather replacement, seat restoration and custom stitching for seats, headliners, door panels and dashboards.',
   }),
+  fromService('car-mats', { price: 'Ask about fit and pricing' }),
   // "Window Tinting" on the card for the homepage keyword; the service itself stays "Window Film".
   fromService('window-film', {
     name: 'Window Tinting',
