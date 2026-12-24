@@ -4,6 +4,7 @@
  * Google reviews (REVIEWS.md, read 27 Sep 2026). No invented counts or years.
  */
 import { contact, freshQuotes, proof, services, whatsappLink, type Service } from '../data';
+import { ppfBrandList } from '../ppf-brands';
 
 export const whatsappQuote = whatsappLink('Hi WRP, I would like a quote for my car.');
 
@@ -182,7 +183,7 @@ export const reviews: Review[] = [
   },
   fresh('Kevin S', 'PPF, tint & floor mats'),
   {
-    text: 'I choose avery dennison ppf for my car The team explained everything clearly and delivered on time. My car looks brand new and so easy to maintain now.',
+    text: 'My car looks brand new and so easy to maintain now. Highly recommended !',
     author: 'Salim Sali',
     service: 'PPF & window tint',
   },
@@ -206,7 +207,7 @@ export const whyPoints = [
   {
     title: 'Proper films, real warranties',
     body: 'PPF warranties start at five years and vary by film.',
-    quote: 'I choose avery dennison ppf for my car.',
+    quote: 'I got ppf and  window tint and the results were flawless.',
     author: 'Salim Sali',
   },
   {
@@ -249,9 +250,9 @@ export const stats = [
   { value: '6 days', label: 'Open Sat–Thu' },
 ];
 
-// Word for word from the content brief (Linear WRP-139), in sentence case.
+// From the content brief (Linear WRP-139), with the current PPF brands.
 export const aboutChecklist = [
-  'Official STEK paint protection film (self-healing technology)',
+  `Self-healing paint protection film from ${ppfBrandList('en')}`,
   'PPF warranty from five years, depending on the film',
   'Borophene coating for paint, glass and wheels',
   'Safe-touch hand washes using filtered deionized water',

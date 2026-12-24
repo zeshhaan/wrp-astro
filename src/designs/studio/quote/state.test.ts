@@ -4,7 +4,7 @@ import { freshState, quoteLeadFields, type Catalog } from './state';
 
 const catalog = {
   services: [],
-  ppf: { presets: [], facts: [], films: [] },
+  ppf: { presets: [] },
   polish: { packages: [] },
   wash: { levels: [] },
   tint: { options: [] },
@@ -12,6 +12,20 @@ const catalog = {
 } as Catalog;
 
 describe('quoteLeadFields', () => {
+  test('keeps the selected PPF brand in English and Arabic enquiry notes', () => {
+    const ppfCatalog: Catalog = {
+      ...catalog,
+      services: [{ id: 'ppf', name: 'PPF', short: 'PPF', from: 5999, time: '', minutes: 0, href: '', line: '' }],
+    };
+    const s = freshState();
+    s.services = ['ppf'];
+    for (const [id, name] of [['sirius', 'Sirius'], ['stek', 'STEK'], ['tinybot', 'Tinybot']] as const) {
+      s.ppf.film = id;
+      expect(quoteLeadFields(s, ppfCatalog).notes).toContain(`${name} film`);
+      expect(quoteLeadFields(s, { ...ppfCatalog, locale: 'ar' }).notes).toContain(`فيلم ${name}`);
+    }
+  });
+
   test('sends no email when the visitor leaves it out', () => {
     const s = freshState();
     s.you.name = 'Sara';

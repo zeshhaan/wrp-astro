@@ -10,7 +10,7 @@
 import { quoteLabel } from './labels';
 import type { Locale } from '@/i18n/translations';
 import { getCollection, type CollectionEntry } from 'astro:content';
-import { contact, proof, services } from '../../data';
+import { contact, services } from '../../data';
 import { ppfPresets, tintOptions } from './panels';
 import type { Catalog, ServiceId } from './state';
 
@@ -89,8 +89,6 @@ export async function buildCatalog(locale: Locale = 'en'): Promise<Catalog> {
     ],
     ppf: {
       presets: ppfPresets.map((p) => ({ ...p, name: label(p.name), note: label(p.note), features: feat(ppf, p.name) })),
-      facts: bySlug('paint-protection-film').facts,
-      films: proof.films,
     },
     polish: {
       packages: (polish.packages ?? []).map((p) => ({ name: p.name, features: p.features })),

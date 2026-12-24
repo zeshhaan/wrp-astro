@@ -6,6 +6,7 @@
  */
 import { toLocalNum } from '@/i18n/utils';
 import { contact, lounge, proof, whatsappLink, work } from '../data';
+import { ppfBrandList } from '../ppf-brands';
 import { reviews, serviceCards, whyPhotos, type Card, type Review } from './content';
 
 export const num = (n: string | number) => toLocalNum(n, 'ar');
@@ -159,8 +160,8 @@ export const whyPointsAr = [
   },
   {
     title: 'أفلام أصلية وضمان حقيقي',
-    body: 'أفلام حماية الطلاء من Avery Dennison وSTEK بضمان يبدأ من خمس سنوات بحسب الفيلم.',
-    quote: 'اخترت فيلم حماية الطلاء من Avery Dennison لسيارتي.',
+    body: 'يبدأ ضمان أفلام حماية الطلاء من خمس سنوات وتختلف مدّته بحسب الفيلم.',
+    quote: 'ركّبت فيلم حماية للطلاء وظلّلت الزجاج، وكانت النتيجة بلا عيوب.',
     author: 'Salim Sali',
   },
   {
@@ -203,7 +204,7 @@ export const statsAr = [
 ];
 
 export const aboutChecklistAr = [
-  'أفلام STEK الأصلية لحماية الطلاء (تقنية الإصلاح الذاتي)',
+  `أفلام حماية الطلاء ذاتية الإصلاح من ${ppfBrandList('ar')}`,
   'ضمان فيلم حماية الطلاء يبدأ من خمس سنوات بحسب الفيلم',
   'طلاء البوروفين لهيكل السيارة والزجاج والجنوط',
   'غسيل يدوي آمن باستخدام مياه مفلترة منزوعة الأيونات',

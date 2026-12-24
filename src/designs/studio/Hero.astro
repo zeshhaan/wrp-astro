@@ -4,6 +4,7 @@ import Icon from './Icon.astro';
 import { proof, whatsappQuote } from './content';
 import { rating, reviewCount, whatsappQuote as whatsappQuoteAr } from './contentAr';
 import { heroVideo as hv } from './heroVideo';
+import { ppfBrandList } from '../ppf-brands';
 import type { Locale } from '@/i18n/translations';
 
 interface Props {
@@ -13,14 +14,15 @@ interface Props {
 }
 const { locale = 'en', link = (href: string) => href } = Astro.props;
 const ar = locale === 'ar';
+const brands = ppfBrandList(locale);
 const w = ar
   ? {
       pause: 'إيقاف الفيديو في الخلفية',
       play: 'تشغيل الفيديو في الخلفية',
       eyebrow: 'القصيص، دبي',
       title: 'حماية الطلاء PPF والسيراميك والعناية بالسيارات في دبي',
-      lede: 'نركّب أفلام STEK وAvery Dennison لحماية الطلاء، ونقدّم طلاء السيراميك وتظليل الزجاج وتجديد المقصورة. أخبرنا بنوع سيارتك وما تحتاجه لتحصل على السعر من فريقنا في القصيص.',
-      short: 'نركّب أفلام الحماية ونلمّع الطلاء ونعتني بمقصورة سيارتك في القصيص.',
+      lede: `نركّب أفلام حماية الطلاء من ${brands}، ونقدّم طلاء السيراميك وتظليل الزجاج وتجديد المقصورة. أخبرنا بنوع سيارتك وما تحتاجه لتحصل على السعر من فريقنا في القصيص.`,
+      short: `نركّب أفلام حماية الطلاء من ${brands}.`,
       quote: 'اطلب عرض سعر',
       whatsapp: 'راسلنا على واتساب',
       services: 'الخدمات والأسعار',
@@ -33,8 +35,8 @@ const w = ar
       play: 'Play background video',
       eyebrow: 'Al Qusais, Dubai',
       title: 'PPF, ceramic coating & car detailing in Dubai',
-      lede: 'From self-healing STEK and Avery Dennison PPF installations to advanced ceramic coatings, multi-stage paint correction, and interior restoration, we do every detail right and deliver on time at our studio in Al Qusais Industrial Area 1.',
-      short: 'Premium Protection. Expert Installation. Lasting Results.',
+      lede: `We install self-healing PPF from ${brands} at our studio in Al Qusais Industrial Area 1. We also offer ceramic coating, multi-stage paint correction and interior restoration.`,
+      short: `We install ${brands} PPF.`,
       quote: 'Get a quick quote',
       whatsapp: 'WhatsApp us',
       services: 'See services & prices',

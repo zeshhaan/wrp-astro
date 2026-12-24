@@ -77,8 +77,8 @@ const excerpts = new Map<string, string>([
     "أخذت سيارتي إليهم لتركيب فيلم حماية وتظليل الزجاج والدعّاسات. كل شيء خرج بمستوى ممتاز. التركيب مضبوط ومن دون عيوب.",
   ],
   [
-    "I choose avery dennison ppf for my car The team explained everything clearly and delivered on time. My car looks brand new and so easy to maintain now.",
-    "اخترت فيلم حماية Avery Dennison لسيارتي. شرح لي الفريق كل شيء بوضوح وسلّموني في الموعد. تبدو سيارتي الآن كالجديدة وأصبحت العناية بها أسهل بكثير.",
+    "My car looks brand new and so easy to maintain now. Highly recommended !",
+    "تبدو سيارتي الآن كالجديدة وأصبحت العناية بها سهلة جداً. أنصح بهم بشدّة!",
   ],
   [
     "Got my car detailed at WRP, and they did an amazing job honestly. The car was super dirty when i dropped it off and they made it look brand new inside and out.",
