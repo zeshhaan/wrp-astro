@@ -2,7 +2,8 @@
 import { studioQuoteHref } from './site/routes';
 import Picture from '../shared/Picture.astro';
 import Icon from './Icon.astro';
-import { proof, stats, whatsappQuote } from './content';
+import { stats, whatsappQuote } from './content';
+import { ppfBrandList, ppfBrands } from '../ppf-brands';
 import { statsAr, whatsappQuote as whatsappQuoteAr } from './contentAr';
 import type { Locale } from '@/i18n/translations';
 
@@ -10,6 +11,7 @@ interface Props {
   locale?: Locale;
 }
 const { locale = 'en' } = Astro.props;
+const brands = ppfBrandList(locale);
 const w =
   locale === 'ar'
     ? {
@@ -17,9 +19,8 @@ const w =
         caption: 'غرفة المواد: عينات الأفلام والجلود والدواسات تراها بنفسك قبل أن تختار.',
         eyebrow: 'الأفلام والضمانات',
         title: 'حماية تثق بها',
-        text: 'نركّب أفلام حماية طلاء ذاتية الإصلاح من علامات عالمية موثوقة، STEK وAvery Dennison. تبدأ مدة الضمان من خمس سنوات وتصل إلى عشر سنوات لأفلام محددة. زُر استوديونا في القصيص لتعاين العينات بنفسك قبل أن تقرر.',
+        text: `نركّب أفلام حماية الطلاء من ${brands}. يبدأ الضمان من خمس سنوات ويصل إلى عشر سنوات لأفلام محدّدة. زُر استوديونا في القصيص لتقارن بين العيّنات اللامعة والمطفية قبل أن تختار.`,
         films: 'الأفلام التي نركّبها',
-        finish: (f: string) => (f === 'Gloss or matte' ? 'لامع أو مطفي' : f),
         stats: statsAr,
         quote: 'اطلب عرض سعر',
         whatsapp: 'راسلنا على واتساب',
@@ -30,9 +31,8 @@ const w =
         caption: 'The materials room: film, leather and mat samples you can see before you choose.',
         eyebrow: 'Films and warranties',
         title: 'Protection you can trust',
-        text: 'We fit self-healing paint protection film from trusted global brands, STEK and Avery Dennison. Film warranties start at five years and extend to ten on selected films. Visit our Al Qusais studio to inspect physical samples before deciding.',
+        text: `We install paint protection film from ${brands}. Warranties start at five years and extend to ten on selected films. Visit our Al Qusais studio to compare gloss and matte samples before you choose.`,
         films: 'Films we fit',
-        finish: (f: string) => f,
         stats,
         quote: 'Get a quick quote',
         whatsapp: 'WhatsApp us',
@@ -56,13 +56,9 @@ const w =
       <p>{w.text}</p>
       <ul class="films" role="list" aria-label={w.films}>
         {
-          proof.films.map((f) => (
+          ppfBrands.map((brand) => (
             <li class="film">
-              <span class="film__logo">
-                <img src={f.logo} alt={f.name} width="160" height="48" loading="lazy" decoding="async" />
-              </span>
-              <span class="film__lines" dir="ltr">{f.lines.join(' · ')}</span>
-              {f.finishes && <span class="film__finish">{w.finish(f.finishes)}</span>}
+              <img src={brand.logo} alt={brand.name} width="160" height="48" loading="lazy" decoding="async" />
             </li>
           ))
         }
@@ -110,41 +106,28 @@ const w =
     max-inline-size: 36rem;
   }
   .films {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 1rem 1.5rem;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    background: var(--st-white);
     margin: 0;
-    padding: 0;
+    padding: 0.75rem 0;
     list-style: none;
   }
   .film {
     display: grid;
-    align-content: start;
-    gap: 0.35rem;
-  }
-  .film__logo {
-    justify-self: start;
-    display: grid;
     place-items: center;
-    padding: 0.75rem 1.1rem;
-    background: var(--st-white);
-    min-inline-size: 9rem;
-    margin-block-end: 0.25rem;
   }
-  .film__lines {
-    color: var(--st-white);
-    font-weight: 600;
-    font-size: 0.9375rem;
-  }
-  .film__finish {
-    color: var(--st-mute);
-    font-size: 0.8125rem;
+  .film + .film {
+    border-inline-start: 1px solid var(--st-line-light);
   }
   .films img {
-    block-size: 2rem;
-    inline-size: auto;
-    max-inline-size: 9rem;
+    inline-size: min(74%, 8.5rem);
+    block-size: clamp(2rem, 5vw, 3.5rem);
     object-fit: contain;
+  }
+  /* The Sirius artwork includes clear space around its wordmark. */
+  .films img[alt='Sirius'] {
+    inline-size: min(96%, 11rem);
   }
   .stats {
     display: grid;

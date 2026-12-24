@@ -4,6 +4,7 @@
  * Client-safe: no DOM at module level, no imports beyond the shared contract.
  */
 import type { Locale } from '@/i18n/translations';
+import { ppfBrands } from '../../ppf-brands';
 import { latinDigits, quoteAmount, quoteLabel, quoteNumber } from './labels';
 import { bodyTypes, panels, tintOptions, type BodyType, type PanelId } from './panels';
 
@@ -36,12 +37,6 @@ export type Catalog = {
     schedule: { open: string; close: string; closedDays: number[]; timeZone: string };
   };
 };
-
-export const ppfBrands = [
-  { id: 'sirius', name: 'Sirius' },
-  { id: 'stek', name: 'STEK' },
-  { id: 'tinybot', name: 'Tinybot' },
-] as const;
 
 type PpfFilm = (typeof ppfBrands)[number]['id'] | 'recommend';
 

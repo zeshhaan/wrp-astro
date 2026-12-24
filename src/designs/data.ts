@@ -7,6 +7,7 @@
  * Where a service has no published starting price we say so rather than invent one.
  */
 import { getBusiness, getDisplayCount } from '@/lib/reviews';
+import { ppfBrandList } from './ppf-brands';
 
 // Contact links go through WRP's dub.sh short links, as on the live site, so
 // clicks are counted in Dub and analytics (src/components/Analytics.astro).
@@ -62,7 +63,7 @@ export const services: Service[] = [
     from: 5999,
     time: '2–4 days',
     minutes: 2 * 24 * 60,
-    facts: ['Self-healing top coat', 'Avery Dennison & STEK films', 'Warranty from 5 years'],
+    facts: ['Self-healing top coat', `${ppfBrandList('en')} films`, 'Warranty from 5 years'],
     image: '/ppf-coverage-hero',
     imageAlt: 'Installers stretching clear paint protection film across a bonnet',
     pillar: 'Wrap',
@@ -248,13 +249,6 @@ export const proof = {
   reviewCount: business.totalReviews,
   reviewCountDisplay: getDisplayCount(),
   reviewsUrl: '/reviews/',
-  // The films WRP fits, as confirmed by the owner on 2026-10-29, spelled as the
-  // makers spell them (DYNOmatte is STEK's matte DYNOshield). Supreme Defense is
-  // Avery Dennison's, never list it under STEK.
-  films: [
-    { name: 'Avery Dennison', logo: '/logos/avery-dennison.png', lines: ['Supreme Defense'] },
-    { name: 'STEK', logo: '/logos/stek.png', lines: ['DYNOshield', 'DYNOmatte', 'FORCEshield', 'C-Clear'], finishes: 'Gloss or matte' },
-  ] as { name: string; logo: string; lines: string[]; finishes?: string }[],
 };
 
 export type Quote = { text: string; author: string; service?: string; photo?: string };
