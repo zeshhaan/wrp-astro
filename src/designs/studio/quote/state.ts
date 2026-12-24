@@ -26,8 +26,6 @@ export type Catalog = {
   }[];
   ppf: {
     presets: { id: string; name: string; panels: PanelId[]; partial?: PanelId[]; note: string; features: string[] }[];
-    facts: string[];
-    films: { name: string; logo: string; lines: string[]; finishes?: string }[];
   };
   polish: { packages: { name: string; features: string[] }[] };
   wash: { levels: { level: 1 | 2 | 3; name: string; tagline: string; sedan: number; suv: number; features: string[] }[] };
@@ -38,6 +36,18 @@ export type Catalog = {
     schedule: { open: string; close: string; closedDays: number[]; timeZone: string };
   };
 };
+
+export const ppfBrands = [
+  { id: 'sirius', name: 'Sirius' },
+  { id: 'stek', name: 'STEK' },
+  { id: 'tinybot', name: 'Tinybot' },
+] as const;
+
+type PpfFilm = (typeof ppfBrands)[number]['id'] | 'recommend';
+
+export function ppfFilmChoice(value: string): PpfFilm {
+  return ppfBrands.find((brand) => brand.id === value)?.id ?? 'recommend';
+}
 
 export const paintChips = [
   { id: 'white', label: 'White', hex: '#eeeeeb' },
@@ -95,7 +105,7 @@ export type QuoteState = {
   paint: string | null;
   paintOther: string;
   services: ServiceId[];
-  ppf: { preset: string | null; panels: PanelId[]; finish: 'gloss' | 'matte' | 'colour'; film: 'avery' | 'stek' | 'recommend'; ceramicTop: boolean };
+  ppf: { preset: string | null; panels: PanelId[]; finish: 'gloss' | 'matte' | 'colour'; film: PpfFilm; ceramicTop: boolean };
   ceramic: { wheelsGlass: boolean; pkg?: string }; // Older drafts may include a requested package.
   polish: { condition: string | null };
   wash: { level: 1 | 2 | 3 | null };
@@ -155,6 +165,8 @@ export function loadDraft(key = KEY): QuoteState | null {
       (merged as Record<string, unknown>)[k] = { ...base[k], ...(parsed[k] ?? {}) };
     }
     const known = new Set(panels.map((p) => p.id));
+    // A retired brand in an older draft should never select a different brand.
+    merged.ppf.film = ppfFilmChoice(merged.ppf.film);
     merged.ppf.panels = merged.ppf.panels.filter((p) => known.has(p));
     merged.wrap.parts = merged.wrap.parts.filter((p) => known.has(p));
     const selected = new Set((parsed.services ?? []).map((id) => id === 'borophene' ? 'ceramic' : id));
@@ -251,8 +263,9 @@ export function lines(s: QuoteState, c: Catalog, verbose = false): Line[] {
         else detail.push(ar ? 'لم تُحدَّد التغطية' : 'Coverage to choose');
         const finishes = { gloss: ar ? 'لمسة لامعة' : 'Gloss finish', matte: ar ? 'لمسة مطفية' : 'Matte finish', colour: ar ? 'فيلم ملوّن' : 'Colour film' };
         detail.push(finishes[s.ppf.finish]);
-        const film = { avery: ar ? 'فيلم Avery Dennison' : 'Avery Dennison film', stek: ar ? 'فيلم STEK' : 'STEK film', recommend: ar ? 'نوع الفيلم حسب توصيتكم' : 'Film: recommend for me' };
-        detail.push(film[s.ppf.film]);
+        const brand = ppfBrands.find((item) => item.id === s.ppf.film);
+        if (brand) detail.push(ar ? `فيلم ${brand.name}` : `${brand.name} film`);
+        else detail.push(ar ? 'نوع الفيلم حسب توصيتكم' : 'Film: recommend for me');
         if (s.ppf.ceramicTop) detail.push((ar ? 'إضافة سيراميك فوق الفيلم' : '+ ceramic coating on the film'));
         break;
       }

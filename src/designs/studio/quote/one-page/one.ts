@@ -19,6 +19,7 @@ import {
   freshState,
   loadDraft,
   paintChips,
+  ppfFilmChoice,
   priceClass,
   problem,
   quoteLeadFields,
@@ -190,7 +191,7 @@ function onChange(e: Event) {
       S.ppf.finish = v as QuoteState['ppf']['finish'];
       break;
     case 'ppfFilm':
-      S.ppf.film = v as 'avery' | 'stek' | 'recommend';
+      S.ppf.film = ppfFilmChoice(v);
       break;
     case 'ppfCeramic':
       S.ppf.ceramicTop = t.checked;

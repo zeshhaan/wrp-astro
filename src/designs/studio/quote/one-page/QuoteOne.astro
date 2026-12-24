@@ -12,7 +12,7 @@ import QIcon from '../QIcon.astro';
 import EnquiryReview from '../EnquiryReview.astro';
 import { buildCatalog } from '../catalog';
 import { bodyTypes, panels, wrapParts } from '../panels';
-import { interiorItems, interiorMaterials, paintChips, polishConditions, slots, wrapFinishes } from '../state';
+import { interiorItems, interiorMaterials, paintChips, polishConditions, ppfBrands, slots, wrapFinishes } from '../state';
 import { carModels } from '../models';
 import type { Locale } from '@/i18n/translations';
 import { quoteLabel, quoteAmount, quoteNumber } from '../labels';
@@ -214,14 +214,13 @@ const panelGroups = [
               </div>
             </fieldset>
             <fieldset class="qo-field">
-              <legend class="qo-legend">{t("Film", "نوع الفيلم")}</legend>
+              <legend class="qo-legend">{t("Film brand", "ماركة الفيلم")}</legend>
               <div class="qo-chips">
-                <label class="qo-chip"><input class="visually-hidden" type="radio" name="ppfFilm" value="recommend" /><span>{t("Recommend for me", "أرغب في توصيتكم")}</span></label>
-                {catalog.ppf.films.map((f, i) => (
-                  <label class="qo-chip"><input class="visually-hidden" type="radio" name="ppfFilm" value={i === 0 ? 'avery' : 'stek'} /><span>{f.name}</span></label>
+                {ppfBrands.map((brand) => (
+                  <label class="qo-chip"><input class="visually-hidden" type="radio" name="ppfFilm" value={brand.id} /><span>{brand.name}</span></label>
                 ))}
+                <label class="qo-chip"><input class="visually-hidden" type="radio" name="ppfFilm" value="recommend" /><span>{t("Recommend for me", "أرغب في توصيتكم")}</span></label>
               </div>
-              <p class="qo-help">{catalog.ppf.films.map((f) => `${f.name}: ${f.lines.join(', ')}.`).join(' ')}</p>
             </fieldset>
             <label class="qo-toggle">
               <input type="checkbox" name="ppfCeramic" />
